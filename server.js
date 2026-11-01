@@ -5,6 +5,8 @@ const { pool, testConnection } = require("./src/db");
 const authRoutes = require("./src/routes/auth.routes");
 const courseRoutes = require("./src/routes/courses.routes");
 const progressRoutes = require("./src/routes/progress.routes");
+const quizRoutes = require("./src/routes/quiz.routes");
+const masteryRoutes = require("./src/routes/mastery.routes");
 const ragRoutes = require("./src/routes/rag.routes");
 const adminRoutes = require("./src/routes/admin.routes");
 
@@ -27,6 +29,8 @@ app.get("/api/health", async (_request, response) => {
 app.use("/api/auth", authRoutes);
 app.use("/api/courses", courseRoutes);
 app.use("/api/progress", progressRoutes);
+app.use("/api/quizzes", quizRoutes);
+app.use("/api/mastery", masteryRoutes);
 app.use("/api/rag", ragRoutes);
 app.use("/api/admin", adminRoutes);
 app.use(express.static(publicDirectory));

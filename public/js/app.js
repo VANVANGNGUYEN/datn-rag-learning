@@ -36,15 +36,18 @@ const demoAccounts = {
 const navigationByRole = {
   student: [
     ["dashboard", "⌂", "Tổng quan"], ["courses", "▤", "Khóa học"],
-    ["progress", "↗", "Tiến độ"], ["rag", "✦", "Hỏi đáp RAG"]
+    ["progress", "↗", "Tiến độ"], ["quizzes", "✓", "Bài kiểm tra"],
+    ["mastery", "◌", "Nắm vững chủ đề"], ["rag", "✦", "Hỏi đáp RAG"]
   ],
   teacher: [
     ["dashboard", "⌂", "Tổng quan giảng dạy"], ["courses", "▤", "Khóa học phụ trách"],
-    ["manage", "＋", "Soạn nội dung"], ["rag", "✦", "Kiểm tra RAG"]
+    ["manage", "＋", "Soạn nội dung"], ["questions", "?", "Ngân hàng câu hỏi"],
+    ["quizzes", "✓", "Bài kiểm tra"], ["rag", "✦", "Kiểm tra RAG"]
   ],
   admin: [
     ["dashboard", "⌂", "Tổng quan hệ thống"], ["users", "◎", "Tài khoản"],
     ["courses", "▤", "Toàn bộ khóa học"], ["manage", "＋", "Nội dung hệ thống"],
+    ["questions", "?", "Ngân hàng câu hỏi"], ["quizzes", "✓", "Bài kiểm tra"],
     ["rag", "✦", "Kiểm tra RAG"]
   ]
 };
@@ -54,7 +57,10 @@ const pageInformation = {
   progress: ["Tiến độ", "THEO DÕI HỌC TẬP"],
   rag: ["Hỏi đáp RAG", "TRỢ LÝ THEO HỌC LIỆU"],
   manage: ["Soạn nội dung", "DÀNH CHO GIẢNG VIÊN"],
-  users: ["Quản lý tài khoản", "DÀNH CHO QUẢN TRỊ VIÊN"]
+  users: ["Quản lý tài khoản", "DÀNH CHO QUẢN TRỊ VIÊN"],
+  questions: ["Ngân hàng câu hỏi", "QUẢN LÝ CÂU HỎI"],
+  quizzes: ["Bài kiểm tra", "KIỂM TRA VÀ ĐÁNH GIÁ"],
+  mastery: ["Mức độ nắm vững", "THEO DÕI THEO CHỦ ĐỀ"]
 };
 
 function escapeHtml(value) {
@@ -161,6 +167,9 @@ async function navigate(view) {
     if (view === "rag") await renderRag();
     if (view === "manage") await renderManagement();
     if (view === "users") await renderUsers();
+    if (view === "questions") await renderQuestionBank();
+    if (view === "quizzes") await renderQuizzes();
+    if (view === "mastery") await renderMastery();
   } catch (error) {
     elements.pageContent.innerHTML = `<div class="panel empty-state"><h3>Không tải được dữ liệu</h3><p>${escapeHtml(error.message)}</p></div>`;
   }
@@ -521,6 +530,131 @@ async function updateProgress(lessonId, currentProgress) {
   } catch (error) { showToast(error.message, "error"); }
 }
 
+function difficultyLabel(value) {
+  return { easy: "Dễ", medium: "Trung bình", hard: "Khó" }[value] || value;
+}
+
+function masteryLabel(value) {
+  return {
+    urgent_review: "Cần ôn ngay", reinforce: "Cần củng cố",
+    achieved: "Đạt yêu cầu", mastered: "Nắm vững"
+  }[value] || value;
+}
+
+async function renderQuestionBank(courseId) {
+  const courses = await loadCourses(true);
+  if (!courses.length) {
+    elements.pageContent.innerHTML = '<div class="panel empty-state">Chưa có khóa học để tạo câu hỏi.</div>';
+    return;
+  }
+  const selectedCourseId = Number(courseId) || Number(courses[0].courseId);
+  const [topicData, questionData] = await Promise.all([
+    api(`/courses/${selectedCourseId}/topics`), api(`/quizzes/questions?courseId=${selectedCourseId}`)
+  ]);
+  const courseOptions = courses.map(course => `<option value="${course.courseId}" ${Number(course.courseId) === selectedCourseId ? "selected" : ""}>${escapeHtml(course.courseCode)} — ${escapeHtml(course.title)}</option>`).join("");
+  const topicOptions = topicData.topics.map(topic => `<option value="${topic.topicId}">${escapeHtml(topic.title)}</option>`).join("");
+  const rows = questionData.questions.map(question => `
+    <div class="question-row"><div><span class="tag difficulty-${question.difficulty}">${difficultyLabel(question.difficulty)}</span><h4>${escapeHtml(question.questionText)}</h4><p>${escapeHtml(question.topicTitle)} · ${question.optionCount} phương án</p></div><span class="question-status">${escapeHtml(question.status)}</span></div>`).join("");
+  elements.pageContent.innerHTML = `
+    <section class="page-intro"><div><h2>Ngân hàng câu hỏi</h2><p>Thêm câu hỏi trắc nghiệm theo từng chủ đề để sử dụng khi tạo bài kiểm tra.</p></div></section>
+    <section class="panel selector-panel"><label class="field"><span>Khóa học</span><select id="question-course">${courseOptions}</select></label></section>
+    <section class="management-grid">
+      <article class="panel"><div class="panel-header"><div><h3>Thêm câu hỏi</h3><p>Câu hỏi mới được duyệt để đưa vào bài kiểm tra.</p></div></div>
+        <form id="question-form" class="form-grid">
+          <label class="field field-full"><span>Chủ đề</span><select name="topicId" required>${topicOptions}</select></label>
+          <label class="field"><span>Độ khó</span><select name="difficulty"><option value="easy">Dễ</option><option value="medium" selected>Trung bình</option><option value="hard">Khó</option></select></label>
+          <label class="field"><span>Đáp án đúng</span><select name="correctIndex"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></label>
+          <label class="field field-full"><span>Nội dung câu hỏi</span><textarea name="questionText" required placeholder="Nhập nội dung câu hỏi"></textarea></label>
+          <label class="field"><span>Phương án A</span><input name="optionA" required></label><label class="field"><span>Phương án B</span><input name="optionB" required></label>
+          <label class="field"><span>Phương án C</span><input name="optionC" required></label><label class="field"><span>Phương án D</span><input name="optionD" required></label>
+          <label class="field field-full"><span>Giải thích sau khi chấm (không bắt buộc)</span><textarea name="explanation" placeholder="Nêu ngắn gọn lý do đáp án đúng"></textarea></label>
+          <button class="button button-primary field-full" type="submit">Lưu câu hỏi</button>
+        </form>
+      </article>
+      <article class="panel"><div class="panel-header"><div><h3>Câu hỏi hiện có</h3><p>${questionData.questions.length} câu trong khóa học này</p></div></div><div class="question-list">${rows || '<div class="empty-state">Chưa có câu hỏi.</div>'}</div></article>
+    </section>`;
+  document.querySelector("#question-course").addEventListener("change", event => renderQuestionBank(event.target.value));
+  document.querySelector("#question-form").addEventListener("submit", async event => {
+    event.preventDefault();
+    const form = Object.fromEntries(new FormData(event.currentTarget));
+    form.courseId = selectedCourseId;
+    form.options = [form.optionA, form.optionB, form.optionC, form.optionD];
+    try {
+      await api("/quizzes/questions", { method: "POST", body: JSON.stringify(form) });
+      showToast("Đã thêm câu hỏi.");
+      await renderQuestionBank(selectedCourseId);
+    } catch (error) { showToast(error.message, "error"); }
+  });
+}
+
+function quizCard(quiz, student = false) {
+  const extra = student ? `<span>${quiz.attemptCount}/${quiz.maxAttempts} lượt đã làm</span>` : `<span>${quiz.status}</span>`;
+  return `<article class="quiz-card"><div><span class="tag">${escapeHtml(quiz.courseCode)}</span><h3>${escapeHtml(quiz.title)}</h3><p>${escapeHtml(quiz.description || "Bài kiểm tra theo các chủ đề đã học.")}</p></div><div class="quiz-meta"><span>${quiz.questionCount} câu hỏi</span><span>${quiz.timeLimitMinutes ? `${quiz.timeLimitMinutes} phút` : "Không giới hạn thời gian"}</span>${extra}</div>${student ? `<button class="button button-primary" data-open-quiz="${quiz.quizId}">Làm bài</button>` : ""}</article>`;
+}
+
+async function renderQuizzes(courseId) {
+  const quizData = await api("/quizzes");
+  if (state.user.role === "student") {
+    const historyData = await api("/quizzes/history/mine");
+    const history = historyData.attempts.map(item => `<div class="history-row"><div><strong>${escapeHtml(item.quizTitle)}</strong><span>${escapeHtml(item.courseTitle)} · Lần ${item.attemptNumber}</span></div><b>${Number(item.score)}/${Number(item.maxScore)} điểm (${Number(item.percentage)}%)</b></div>`).join("");
+    elements.pageContent.innerHTML = `
+      <section class="page-intro"><div><h2>Bài kiểm tra</h2><p>Làm bài theo khóa học; kết quả sẽ được lưu để đánh giá mức độ nắm vững từng chủ đề.</p></div></section>
+      <section class="quiz-grid">${quizData.quizzes.map(quiz => quizCard(quiz, true)).join("") || '<div class="panel empty-state">Chưa có bài kiểm tra được công bố.</div>'}</section>
+      <section class="panel history-panel"><div class="panel-header"><div><h3>Lịch sử làm bài</h3><p>Điểm số của các lần đã nộp bài.</p></div></div><div class="history-list">${history || '<div class="empty-state">Chưa có lượt làm bài nào.</div>'}</div></section>`;
+    return;
+  }
+
+  const courses = await loadCourses(true);
+  if (!courses.length) { elements.pageContent.innerHTML = '<div class="panel empty-state">Chưa có khóa học để tạo bài kiểm tra.</div>'; return; }
+  const selectedCourseId = Number(courseId) || Number(courses[0].courseId);
+  const questionData = await api(`/quizzes/questions?courseId=${selectedCourseId}`);
+  const courseOptions = courses.map(course => `<option value="${course.courseId}" ${Number(course.courseId) === selectedCourseId ? "selected" : ""}>${escapeHtml(course.courseCode)} — ${escapeHtml(course.title)}</option>`).join("");
+  const questionChoices = questionData.questions.map(question => `<label class="check-row"><input type="checkbox" name="questionId" value="${question.questionId}"><span><strong>${escapeHtml(question.questionText)}</strong><small>${escapeHtml(question.topicTitle)} · ${difficultyLabel(question.difficulty)}</small></span></label>`).join("");
+  const ownQuizzes = quizData.quizzes.filter(quiz => Number(quiz.courseId) === selectedCourseId).map(quiz => quizCard(quiz)).join("");
+  elements.pageContent.innerHTML = `
+    <section class="page-intro"><div><h2>Tạo bài kiểm tra</h2><p>Chọn câu hỏi đã được duyệt từ ngân hàng để công bố cho học viên.</p></div></section>
+    <section class="panel selector-panel"><label class="field"><span>Khóa học</span><select id="quiz-course">${courseOptions}</select></label></section>
+    <section class="management-grid"><article class="panel"><div class="panel-header"><div><h3>Bài kiểm tra mới</h3><p>Cần chọn ít nhất một câu hỏi.</p></div></div>
+      <form id="quiz-form" class="form-grid"><label class="field field-full"><span>Tên bài kiểm tra</span><input name="title" required placeholder="Kiểm tra JavaScript cơ bản"></label><label class="field field-full"><span>Mô tả</span><textarea name="description" placeholder="Phạm vi câu hỏi và yêu cầu làm bài"></textarea></label><label class="field"><span>Thời gian (phút)</span><input name="timeLimitMinutes" type="number" min="1" max="300" placeholder="15"></label><label class="field"><span>Số lần được làm</span><input name="maxAttempts" type="number" min="1" max="10" value="2"></label><div class="field field-full"><span>Chọn câu hỏi</span><div class="question-check-list">${questionChoices || '<p class="muted">Chưa có câu hỏi để chọn.</p>'}</div></div><button class="button button-primary field-full" type="submit">Tạo và công bố</button></form>
+    </article><article class="panel"><div class="panel-header"><div><h3>Bài kiểm tra đã tạo</h3><p>${ownQuizzes ? "Danh sách theo khóa học đang chọn." : "Chưa có bài kiểm tra."}</p></div></div><div class="quiz-list">${ownQuizzes || '<div class="empty-state">Chưa có bài kiểm tra.</div>'}</div></article></section>`;
+  document.querySelector("#quiz-course").addEventListener("change", event => renderQuizzes(event.target.value));
+  document.querySelector("#quiz-form").addEventListener("submit", async event => {
+    event.preventDefault();
+    const form = Object.fromEntries(new FormData(event.currentTarget));
+    form.courseId = selectedCourseId;
+    form.questionIds = [...event.currentTarget.querySelectorAll('input[name="questionId"]:checked')].map(input => Number(input.value));
+    try {
+      await api("/quizzes", { method: "POST", body: JSON.stringify(form) });
+      showToast("Đã tạo và công bố bài kiểm tra.");
+      await renderQuizzes(selectedCourseId);
+    } catch (error) { showToast(error.message, "error"); }
+  });
+}
+
+async function openQuiz(quizId) {
+  setLoading();
+  const data = await api(`/quizzes/${quizId}`);
+  const questionForms = data.questions.map((question, index) => `<article class="quiz-question"><div class="question-number">Câu ${index + 1}</div><h3>${escapeHtml(question.questionText)}</h3><p>${escapeHtml(question.topicTitle)} · ${question.points} điểm</p><div class="option-list">${question.options.map(option => `<label><input type="radio" name="question-${question.questionId}" value="${option.optionId}"><span><b>${option.optionLabel}.</b> ${escapeHtml(option.optionText)}</span></label>`).join("")}</div></article>`).join("");
+  elements.pageTitle.textContent = data.quiz.title;
+  elements.pageKicker.textContent = "LÀM BÀI KIỂM TRA";
+  elements.pageContent.innerHTML = `<section class="course-detail-head"><button class="back-button" type="button" data-back-quizzes>← Trở lại</button><div><span class="tag">${escapeHtml(data.quiz.courseCode || "Bài kiểm tra")}</span><h2>${escapeHtml(data.quiz.title)}</h2><p class="muted">${escapeHtml(data.quiz.description || "Chọn đáp án phù hợp nhất rồi nộp bài.")}</p></div></section><form id="take-quiz-form" class="take-quiz-form">${questionForms}<button class="button button-primary" type="submit">Nộp bài và chấm điểm</button></form>`;
+  document.querySelector("#take-quiz-form").addEventListener("submit", async event => {
+    event.preventDefault();
+    const answers = data.questions.map(question => ({ questionId: question.questionId, optionId: Number(event.currentTarget.querySelector(`input[name="question-${question.questionId}"]:checked`)?.value) || null }));
+    try {
+      const result = await api(`/quizzes/${quizId}/submit`, { method: "POST", body: JSON.stringify({ answers }) });
+      showToast(`Đã chấm điểm: ${result.score}/${result.maxScore} (${result.percentage}%).`);
+      await renderQuizzes();
+    } catch (error) { showToast(error.message, "error"); }
+  });
+}
+
+async function renderMastery() {
+  const data = await api("/mastery");
+  const cards = data.mastery.map(item => `<article class="mastery-card"><div class="mastery-card-head"><div><h3>${escapeHtml(item.topicTitle)}</h3><p>${escapeHtml(item.courseTitle)}</p></div><span class="mastery-tag ${item.classification}">${masteryLabel(item.classification)}</span></div><div class="mastery-score"><strong>${Number(item.masteryScore).toFixed(0)}%</strong><div class="progress-track progress-large"><div class="progress-fill" style="width:${Math.min(100, Number(item.masteryScore))}%"></div></div></div><div class="mastery-detail"><span>Độ chính xác: ${Number(item.accuracyPercent)}%</span><span>Độ khó: ${Number(item.difficultyPercent)}%</span><span>Số lần luyện: ${Number(item.repetitionPercent)}%</span></div></article>`).join("");
+  elements.pageContent.innerHTML = `<section class="page-intro"><div><h2>Mức độ nắm vững theo chủ đề</h2><p>Điểm được tổng hợp từ độ chính xác, độ khó câu hỏi, số lần luyện và kết quả gần đây.</p></div><button class="button button-secondary" data-view="quizzes">Làm bài kiểm tra</button></section><section class="mastery-grid">${cards || '<div class="panel empty-state">Hãy hoàn thành ít nhất một bài kiểm tra để hệ thống tính mức độ nắm vững.</div>'}</section>`;
+}
+
 elements.loginForm.addEventListener("submit", async event => {
   event.preventDefault();
   elements.loginError.textContent = "";
@@ -582,6 +716,12 @@ document.addEventListener("click", async event => {
     return;
   }
   if (event.target.closest("[data-back-courses]")) return renderCourses();
+  if (event.target.closest("[data-back-quizzes]")) return renderQuizzes();
+  const quizButton = event.target.closest("[data-open-quiz]");
+  if (quizButton) {
+    try { await openQuiz(quizButton.dataset.openQuiz); } catch (error) { showToast(error.message, "error"); }
+    return;
+  }
   const progressButton = event.target.closest("[data-update-progress]");
   if (progressButton) return updateProgress(Number(progressButton.dataset.updateProgress), Number(progressButton.dataset.currentProgress));
   const suggestion = event.target.closest("[data-suggestion]");
