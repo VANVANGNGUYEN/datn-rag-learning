@@ -37,7 +37,7 @@ const navigationByRole = {
   student: [
     ["dashboard", "⌂", "Tổng quan"], ["courses", "▤", "Khóa học"],
     ["progress", "↗", "Tiến độ"], ["quizzes", "✓", "Bài kiểm tra"],
-    ["mastery", "◌", "Nắm vững chủ đề"], ["rag", "✦", "Hỏi đáp RAG"]
+    ["mastery", "◌", "Nắm vững chủ đề"], ["review", "↻", "Ôn tập"], ["rag", "✦", "Hỏi đáp RAG"]
   ],
   teacher: [
     ["dashboard", "⌂", "Tổng quan giảng dạy"], ["courses", "▤", "Khóa học phụ trách"],
@@ -60,7 +60,8 @@ const pageInformation = {
   users: ["Quản lý tài khoản", "DÀNH CHO QUẢN TRỊ VIÊN"],
   questions: ["Ngân hàng câu hỏi", "QUẢN LÝ CÂU HỎI"],
   quizzes: ["Bài kiểm tra", "KIỂM TRA VÀ ĐÁNH GIÁ"],
-  mastery: ["Mức độ nắm vững", "THEO DÕI THEO CHỦ ĐỀ"]
+  mastery: ["Mức độ nắm vững", "THEO DÕI THEO CHỦ ĐỀ"],
+  review: ["Gợi ý ôn tập", "ÔN TẬP THEO CHỦ ĐỀ"]
 };
 
 function escapeHtml(value) {
@@ -87,7 +88,14 @@ function setLoading() {
   elements.pageContent.innerHTML = '<div class="loading" aria-label="Đang tải"></div>';
 }
 
+let refreshInProgress = null;
 async function refreshSession() {
+  if (refreshInProgress) return refreshInProgress;
+  refreshInProgress = refreshSessionOnce();
+  try { return await refreshInProgress; } finally { refreshInProgress = null; }
+}
+
+async function refreshSessionOnce() {
   const response = await fetch("/api/auth/refresh", { method: "POST", credentials: "same-origin" });
   if (!response.ok) return false;
   const data = await response.json();
@@ -170,6 +178,7 @@ async function navigate(view) {
     if (view === "questions") await renderQuestionBank();
     if (view === "quizzes") await renderQuizzes();
     if (view === "mastery") await renderMastery();
+    if (view === "review") await renderReview();
   } catch (error) {
     elements.pageContent.innerHTML = `<div class="panel empty-state"><h3>Không tải được dữ liệu</h3><p>${escapeHtml(error.message)}</p></div>`;
   }
@@ -409,17 +418,17 @@ async function renderRag() {
     topics: (await api(`/courses/${course.courseId}/topics`)).topics
   })));
   const options = topicGroups.flatMap(group => group.topics.map(topic =>
-    `<option value="${escapeHtml(topic.slug)}">${escapeHtml(group.course.courseCode)} — ${escapeHtml(topic.title)}</option>`
+    `<option value="${topic.topicId}">${escapeHtml(group.course.courseCode)} — ${escapeHtml(topic.title)}</option>`
   )).join("");
 
   elements.pageContent.innerHTML = `
     <section class="page-intro"><div><h2>Hỏi đáp theo học liệu</h2><p>Câu trả lời được tạo sau khi truy xuất các đoạn tài liệu liên quan và luôn hiển thị nguồn.</p></div></section>
     <section class="chat-layout">
       <article class="panel chat-panel">
-        <div id="chat-result" class="chat-welcome"><div class="chat-orb">RAG</div><h3>Bạn đang cần hiểu phần nào?</h3><p>Chọn chủ đề nếu muốn giới hạn phạm vi, sau đó đặt một câu hỏi ngắn và rõ.</p><div class="suggestions"><button data-suggestion="Sự khác nhau giữa let và const là gì?">let và const</button><button data-suggestion="Promise dùng để làm gì?">Promise</button><button data-suggestion="Khi nào nên dùng map thay vì forEach?">map và forEach</button></div></div>
+        <div id="chat-result" class="chat-welcome"><div class="chat-orb">RAG</div><h3>Bạn đang cần hiểu phần nào?</h3><p>Chọn chủ đề rồi đặt câu hỏi ngắn và rõ.</p><div class="suggestions"><button data-suggestion="Sự khác nhau giữa let và const là gì?">let và const</button><button data-suggestion="Promise dùng để làm gì?">Promise</button><button data-suggestion="Khi nào nên dùng map thay vì forEach?">map và forEach</button></div></div>
         <form id="rag-form" class="chat-form"><input id="rag-question" maxlength="1000" placeholder="Nhập câu hỏi về JavaScript..." required><button class="button button-primary" type="submit">Gửi câu hỏi →</button></form>
       </article>
-      <aside class="panel"><div class="panel-header"><div><h3>Phạm vi nguồn</h3><p>Không chọn để tìm toàn bộ học liệu</p></div></div><label class="field"><span>Chủ đề</span><select id="rag-topic"><option value="">Tất cả chủ đề</option>${options}</select></label><div id="rag-sources" class="source-list"><div class="empty-state">Nguồn tham chiếu sẽ xuất hiện tại đây.</div></div></aside>
+      <aside class="panel"><div class="panel-header"><div><h3>Phạm vi nguồn</h3><p>Chọn chủ đề thuộc khóa học của bạn</p></div></div><label class="field"><span>Chủ đề</span><select id="rag-topic"><option value="">Chọn chủ đề</option>${options}</select></label><div id="rag-sources" class="source-list"><div class="empty-state">Nguồn tham chiếu sẽ xuất hiện tại đây.</div></div></aside>
     </section>`;
 
   document.querySelector("#rag-form").addEventListener("submit", handleRagQuestion);
@@ -429,6 +438,7 @@ async function handleRagQuestion(event) {
   event.preventDefault();
   const input = document.querySelector("#rag-question");
   const topicId = document.querySelector("#rag-topic").value;
+  if (!topicId) { showToast("Vui lòng chọn chủ đề.", "error"); return; }
   const question = input.value.trim();
   if (!question) return;
   const resultContainer = document.querySelector("#chat-result");
@@ -651,8 +661,66 @@ async function openQuiz(quizId) {
 
 async function renderMastery() {
   const data = await api("/mastery");
-  const cards = data.mastery.map(item => `<article class="mastery-card"><div class="mastery-card-head"><div><h3>${escapeHtml(item.topicTitle)}</h3><p>${escapeHtml(item.courseTitle)}</p></div><span class="mastery-tag ${item.classification}">${masteryLabel(item.classification)}</span></div><div class="mastery-score"><strong>${Number(item.masteryScore).toFixed(0)}%</strong><div class="progress-track progress-large"><div class="progress-fill" style="width:${Math.min(100, Number(item.masteryScore))}%"></div></div></div><div class="mastery-detail"><span>Độ chính xác: ${Number(item.accuracyPercent)}%</span><span>Độ khó: ${Number(item.difficultyPercent)}%</span><span>Số lần luyện: ${Number(item.repetitionPercent)}%</span></div></article>`).join("");
-  elements.pageContent.innerHTML = `<section class="page-intro"><div><h2>Mức độ nắm vững theo chủ đề</h2><p>Điểm được tổng hợp từ độ chính xác, độ khó câu hỏi, số lần luyện và kết quả gần đây.</p></div><button class="button button-secondary" data-view="quizzes">Làm bài kiểm tra</button></section><section class="mastery-grid">${cards || '<div class="panel empty-state">Hãy hoàn thành ít nhất một bài kiểm tra để hệ thống tính mức độ nắm vững.</div>'}</section>`;
+  const cards = data.mastery.map(item => `<article class="mastery-card"><div class="mastery-card-head"><div><h3>${escapeHtml(item.topicTitle)}</h3><p>${escapeHtml(item.courseTitle)}</p></div><span class="mastery-tag ${item.classification}">${masteryLabel(item.classification)}</span></div><div class="mastery-score"><strong>${Number(item.masteryScore).toFixed(0)}%</strong><div class="progress-track progress-large"><div class="progress-fill" style="width:${Math.min(100, Number(item.masteryScore))}%"></div></div></div><div class="mastery-detail"><span>Độ chính xác: ${Number(item.accuracyPercent)}%</span><span>Theo độ khó: ${Number(item.difficultyPercent)}%</span><span>Hạn chế sai lặp: ${Number(item.repetitionPercent)}%</span></div></article>`).join("");
+  elements.pageContent.innerHTML = `<section class="page-intro"><div><h2>Mức độ nắm vững theo chủ đề</h2><p>Điểm được tổng hợp từ độ chính xác, độ khó, lỗi sai lặp, kết quả gần đây và thời gian học.</p></div><button class="button button-secondary" data-view="quizzes">Làm bài kiểm tra</button></section><section class="mastery-grid">${cards || '<div class="panel empty-state">Hãy hoàn thành ít nhất một bài kiểm tra để hệ thống tính mức độ nắm vững.</div>'}</section>`;
+}
+
+function renderReviewAnswer(result) {
+  const sources = result.sources.map(source => `<li>${escapeHtml(source.heading)} — ${escapeHtml(source.source)}</li>`).join("");
+  return `<p class="review-answer">${escapeHtml(result.answer)}</p>${sources ? `<p><strong>Nguồn tham khảo:</strong></p><ul>${sources}</ul>` : "<p>Không có nguồn phù hợp để tham khảo.</p>"}`;
+}
+
+async function renderReview() {
+  const { recommendations } = await api("/review");
+  elements.pageContent.innerHTML = `<section class="page-intro"><div><h2>Gợi ý ôn tập</h2><p>Chủ đề được xếp theo mức nắm vững, số lỗi lặp lại và thời gian làm bài gần nhất.</p></div></section><section class="progress-list">${recommendations.map((item, index) => `<article class="panel"><div class="panel-header"><div><span class="tag">Ưu tiên ${index + 1}</span><h3>${escapeHtml(item.topicTitle)}</h3><p>${escapeHtml(item.courseTitle)}${item.lessonTitle ? ` · Bài học: ${escapeHtml(item.lessonTitle)}` : ""}</p></div><strong>${item.masteryScore == null ? "Chưa đánh giá" : `${Number(item.masteryScore).toFixed(0)}%`}</strong></div><p class="muted">${escapeHtml(item.reason)}</p><div class="review-actions"><button class="button button-primary" data-practice-topic="${item.topicId}">Luyện tập</button><button class="button button-secondary" data-explain-topic="${item.topicId}">Giải thích theo tài liệu</button><button class="button button-secondary" data-generate-topic="${item.topicId}">Tạo câu hỏi tham khảo</button></div><div id="review-result-${item.topicId}"></div></article>`).join("") || '<div class="panel empty-state">Chưa có chủ đề để ôn tập.</div>'}</section>`;
+}
+
+async function openPractice(topicId) {
+  const target = document.querySelector(`#review-result-${topicId}`);
+  target.innerHTML = '<p class="muted">Đang tải câu hỏi...</p>';
+  try {
+    const data = await api(`/review/${topicId}/practice`);
+    target.innerHTML = data.questions.length ? `<div class="review-practice">${data.questions.map((q, i) => `<form class="review-question" data-practice-form="${topicId}" data-question-id="${q.questionId}"><h4>Câu ${i + 1}. ${escapeHtml(q.questionText)}</h4><div class="option-list">${q.options.map(o => `<label><input type="radio" name="optionId" value="${o.optionId}" required><span>${escapeHtml(o.label)}. ${escapeHtml(o.text)}</span></label>`).join("")}</div><button type="submit" class="button button-secondary">Kiểm tra đáp án</button><div class="practice-result" aria-live="polite"></div></form>`).join("")}</div>` : '<p class="muted">Chưa có câu hỏi luyện tập cho chủ đề này.</p>';
+  } catch (error) { target.innerHTML = `<p class="form-error">${escapeHtml(error.message)}</p>`; }
+}
+
+document.addEventListener("submit", async event => {
+  const form = event.target.closest("[data-practice-form]");
+  if (!form) return;
+  event.preventDefault();
+  const button = form.querySelector("button[type=submit]");
+  const target = form.querySelector(".practice-result");
+  button.disabled = true;
+  target.innerHTML = '<p class="muted">Đang kiểm tra...</p>';
+  try {
+    const result = await api(`/review/${form.dataset.practiceForm}/practice/check`, { method: "POST", body: JSON.stringify({ questionId: Number(form.dataset.questionId), optionId: Number(new FormData(form).get("optionId")) }) });
+    target.innerHTML = `<p><strong>${result.isCorrect ? "Đúng" : "Chưa đúng"}.</strong> Đáp án: ${escapeHtml(result.correctAnswer)}</p>${result.explanation ? `<p>${escapeHtml(result.explanation)}</p>` : ""}${renderReviewAnswer(result.rag)}`;
+  } catch (error) { target.innerHTML = `<p class="form-error">${escapeHtml(error.message)}</p>`; }
+  finally { button.disabled = false; }
+});
+
+async function explainReview(topicId) {
+  const target = document.querySelector(`#review-result-${topicId}`);
+  target.innerHTML = '<p class="muted">Đang tìm nội dung trong học liệu...</p>';
+  try {
+    const result = await api(`/review/${topicId}/explain`, { method: "POST" });
+    target.innerHTML = `<div class="review-explanation">${result.question ? `<p><strong>Câu đã trả lời sai:</strong> ${escapeHtml(result.question)}</p><p><strong>Đáp án:</strong> ${escapeHtml(result.correctAnswer)}</p>` : "<p>Chưa có câu trả lời sai; hiển thị nội dung liên quan đến chủ đề.</p>"}${renderReviewAnswer(result.rag)}</div>`;
+  } catch (error) { target.innerHTML = `<p class="form-error">${escapeHtml(error.message)}</p>`; }
+}
+
+async function generateReviewQuestion(topicId) {
+  const target = document.querySelector(`#review-result-${topicId}`);
+  target.innerHTML = '<p class="muted">Đang tìm tài liệu...</p>';
+  try {
+    const result = await api(`/review/${topicId}/generate`, { method: "POST" });
+    if (result.rag.mode === "extractive-fallback") {
+      target.innerHTML = '<p class="muted">Chưa cấu hình mô hình sinh câu hỏi. Bạn có thể dùng nút Luyện tập để làm câu hỏi có sẵn.</p>';
+    } else if (result.rag.mode === "no-context") {
+      target.innerHTML = `<p class="muted">${escapeHtml(result.rag.answer)}</p>`;
+    } else {
+      target.innerHTML = `<div class="review-explanation"><p>Câu hỏi tham khảo; hãy đối chiếu với tài liệu.</p>${renderReviewAnswer(result.rag)}</div>`;
+    }
+  } catch (error) { target.innerHTML = `<p class="form-error">${escapeHtml(error.message)}</p>`; }
 }
 
 elements.loginForm.addEventListener("submit", async event => {
@@ -708,6 +776,12 @@ document.querySelector("#menu-button").addEventListener("click", () => {
 elements.sidebarBackdrop.addEventListener("click", closeSidebar);
 
 document.addEventListener("click", async event => {
+  const practiceButton = event.target.closest("[data-practice-topic]");
+  if (practiceButton) return openPractice(practiceButton.dataset.practiceTopic);
+  const explainButton = event.target.closest("[data-explain-topic]");
+  if (explainButton) return explainReview(explainButton.dataset.explainTopic);
+  const generateButton = event.target.closest("[data-generate-topic]");
+  if (generateButton) return generateReviewQuestion(generateButton.dataset.generateTopic);
   const viewButton = event.target.closest("[data-view]");
   if (viewButton) return navigate(viewButton.dataset.view);
   const courseButton = event.target.closest("[data-open-course]");

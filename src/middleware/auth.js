@@ -1,7 +1,8 @@
 const { httpError } = require("../utils/http");
 const { verifyAccessToken } = require("../utils/tokens");
+const { pool } = require("../db");
 
-function requireAuth(request, _response, next) {
+async function requireAuth(request, _response, next) {
   const authorization = request.get("Authorization") || "";
   const [scheme, token] = authorization.split(" ");
   if (scheme !== "Bearer" || !token) {
@@ -10,15 +11,20 @@ function requireAuth(request, _response, next) {
 
   try {
     const payload = verifyAccessToken(token);
+    const [rows] = await pool.execute("SELECT role, status FROM users WHERE user_id = ? LIMIT 1", [Number(payload.sub)]);
+    if (!rows[0] || rows[0].status !== "active") return next(httpError(401, "Tài khoản không còn hoạt động."));
     request.user = {
       userId: Number(payload.sub),
       email: payload.email,
       fullName: payload.name,
-      role: payload.role
+      role: rows[0].role
     };
     return next();
-  } catch (_error) {
-    return next(httpError(401, "Phiên đăng nhập đã hết hạn hoặc không hợp lệ."));
+  } catch (error) {
+    if (error.name === "JsonWebTokenError" || error.name === "TokenExpiredError" || error.name === "NotBeforeError") {
+      return next(httpError(401, "Phiên đăng nhập đã hết hạn hoặc không hợp lệ."));
+    }
+    return next(error);
   }
 }
 

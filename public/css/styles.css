@@ -198,6 +198,13 @@ input:focus, textarea:focus, select:focus { border-color: var(--teal-600); box-s
 .source-card strong { display: block; font-size: 11px; }
 .source-card span { color: var(--muted); font-size: 10px; }
 .management-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 20px; }
+.review-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.review-practice { display: grid; gap: 16px; margin-top: 20px; }
+.review-question, .review-explanation { padding: 16px; border: 1px solid var(--border); border-radius: 12px; margin-top: 15px; }
+.review-question h4 { margin-top: 0; line-height: 1.5; }
+.review-question button { margin-top: 12px; }
+.practice-result, .review-explanation { font-size: 13px; line-height: 1.6; }
+.review-answer { white-space: pre-wrap; }
 .form-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 14px; }
 .field-full { grid-column: 1 / -1; }
 .selector-panel { margin-bottom: 20px; padding: 16px 20px; }

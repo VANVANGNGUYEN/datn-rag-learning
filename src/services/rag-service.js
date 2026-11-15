@@ -26,7 +26,8 @@ function createRagService(customConfig = config) {
       const queryVector = await embeddingService.embedOne(question);
       return vectorStore.search(queryVector, {
         topK: options.topK || customConfig.topK,
-        topicId: options.topicId
+        topicId: options.topicId,
+        allowedSources: options.allowedSources
       });
     },
 

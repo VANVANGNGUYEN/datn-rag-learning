@@ -39,6 +39,7 @@ class VectorStore {
 
     return indexData.chunks
       .filter(chunk => !topicId || chunk.metadata.topicId === topicId)
+      .filter(chunk => !options.allowedSources || options.allowedSources.includes(chunk.metadata.source))
       .map(chunk => ({
         id: chunk.id,
         text: chunk.text,

@@ -96,7 +96,7 @@ router.get("/:courseId/lessons", asyncHandler(async (request, response) => {
      FROM lessons l
      LEFT JOIN topics t ON t.topic_id = l.topic_id
      LEFT JOIN learning_progress lp ON lp.lesson_id = l.lesson_id AND lp.student_id = ?
-     WHERE l.course_id = ?
+     WHERE l.course_id = ? ${request.user.role === "student" ? "AND l.status = 'published'" : ""}
      ORDER BY l.sort_order`,
     [studentId, request.params.courseId]
   );
@@ -111,6 +111,11 @@ router.post("/:courseId/lessons", allowRoles("teacher", "admin"), asyncHandler(a
   const topicId = Number(request.body.topicId) || null;
   if (title.length < 3 || !/^[a-z0-9-]{2,120}$/.test(slug)) {
     throw httpError(400, "Tên bài học hoặc slug không hợp lệ.");
+  }
+
+  if (topicId) {
+    const [topics] = await pool.execute("SELECT topic_id FROM topics WHERE topic_id = ? AND course_id = ?", [topicId, request.params.courseId]);
+    if (!topics.length) throw httpError(400, "Chủ đề không thuộc khóa học này.");
   }
 
   const [orderRows] = await pool.execute(
@@ -151,14 +156,25 @@ router.post("/:courseId/documents", allowRoles("teacher", "admin"), asyncHandler
     throw httpError(400, "Tên tài liệu, tên file và đường dẫn nguồn là bắt buộc.");
   }
 
+  const topicId = Number(request.body.topicId) || null;
+  const lessonId = Number(request.body.lessonId) || null;
+  if (topicId) {
+    const [topics] = await pool.execute("SELECT topic_id FROM topics WHERE topic_id = ? AND course_id = ?", [topicId, request.params.courseId]);
+    if (!topics.length) throw httpError(400, "Chủ đề không thuộc khóa học này.");
+  }
+  if (lessonId) {
+    const [lessons] = await pool.execute("SELECT lesson_id FROM lessons WHERE lesson_id = ? AND course_id = ?", [lessonId, request.params.courseId]);
+    if (!lessons.length) throw httpError(400, "Bài học không thuộc khóa học này.");
+  }
+
   const [result] = await pool.execute(
     `INSERT INTO documents
        (course_id, lesson_id, topic_id, uploaded_by, title, file_name, source_path, file_type)
      VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
     [
       request.params.courseId,
-      Number(request.body.lessonId) || null,
-      Number(request.body.topicId) || null,
+      lessonId,
+      topicId,
       request.user.userId,
       title,
       fileName,

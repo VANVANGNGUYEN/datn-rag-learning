@@ -261,7 +261,7 @@ router.post("/:quizId/submit", allowRoles("student"), asyncHandler(async (reques
     let score = 0;
     for (const question of questions) {
       const submitted = answersByQuestion.get(question.questionId) || {};
-      const selectedOptionId = Number(submitted.optionId) || null;
+      let selectedOptionId = Number(submitted.optionId) || null;
       const answerText = String(submitted.answerText || "").trim() || null;
       let isCorrect = false;
       if (question.questionType === "multiple_choice" || question.questionType === "true_false") {
@@ -271,6 +271,7 @@ router.post("/:quizId/submit", allowRoles("student"), asyncHandler(async (reques
              WHERE option_id = ? AND question_id = ? LIMIT 1`,
             [selectedOptionId, question.questionId]
           );
+          if (!optionRows.length) throw httpError(400, "Đáp án không thuộc câu hỏi được chọn.");
           isCorrect = Number(optionRows[0]?.isCorrect) === 1;
         }
       } else {
