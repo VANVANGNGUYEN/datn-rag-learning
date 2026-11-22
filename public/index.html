@@ -55,14 +55,15 @@
           </button>
         </form>
 
-        <div class="demo-box">
-          <p><strong>Tài khoản demo cục bộ</strong></p>
-          <div class="demo-buttons">
-            <button type="button" data-demo-role="student">Học viên</button>
-            <button type="button" data-demo-role="teacher">Giảng viên</button>
-            <button type="button" data-demo-role="admin">Quản trị</button>
-          </div>
-        </div>
+        <p class="muted">Chưa có tài khoản? <button type="button" class="link-button" id="show-register">Đăng ký học viên</button></p>
+        <form id="register-form" class="form-stack" hidden>
+          <label><span>Họ và tên</span><input name="fullName" required minlength="2" maxlength="120" autocomplete="name"></label>
+          <label><span>Email</span><input name="email" type="email" required autocomplete="email"></label>
+          <label><span>Mật khẩu (ít nhất 8 ký tự)</span><input name="password" type="password" minlength="8" required autocomplete="new-password"></label>
+          <p id="register-error" class="form-error" role="alert"></p>
+          <button class="button button-primary" type="submit">Tạo tài khoản học viên</button>
+        </form>
+
       </div>
     </main>
   </div>
@@ -76,7 +77,7 @@
       <nav id="main-navigation" class="main-nav" aria-label="Điều hướng chính"></nav>
       <div class="sidebar-note">
         <span class="status-dot"></span>
-        <div><strong>RAG sẵn sàng</strong><small>74 đoạn học liệu</small></div>
+        <div><strong>Học tập theo chủ đề</strong><small>Tra cứu trong học liệu</small></div>
       </div>
       <button id="logout-button" class="logout-button" type="button"><span>↪</span> Đăng xuất</button>
     </aside>

@@ -139,6 +139,81 @@ router.post("/questions", allowRoles("teacher", "admin"), asyncHandler(async (re
   }
 }));
 
+router.get("/questions/:questionId", allowRoles("teacher", "admin"), asyncHandler(async (request, response) => {
+  const [[question]] = await pool.execute(`SELECT q.question_id AS questionId, t.course_id AS courseId,
+    q.question_text AS questionText, q.difficulty, q.explanation, q.status
+    FROM question_bank q JOIN topics t ON t.topic_id = q.topic_id WHERE q.question_id = ?`, [request.params.questionId]);
+  if (!question) throw httpError(404, "Không tìm thấy câu hỏi.");
+  await requireCourseAccess(pool, request.user, question.courseId, { manage: true });
+  const [options] = await pool.execute("SELECT option_id AS optionId, option_label AS label, option_text AS text, is_correct AS isCorrect FROM question_options WHERE question_id = ? ORDER BY option_label", [question.questionId]);
+  response.json({ question, options });
+}));
+
+router.patch("/questions/:questionId", allowRoles("teacher", "admin"), asyncHandler(async (request, response) => {
+  const [[question]] = await pool.execute(`SELECT q.question_id AS questionId, t.course_id AS courseId
+    FROM question_bank q JOIN topics t ON t.topic_id = q.topic_id WHERE q.question_id = ?`, [request.params.questionId]);
+  if (!question) throw httpError(404, "Không tìm thấy câu hỏi.");
+  await requireCourseAccess(pool, request.user, question.courseId, { manage: true });
+  const status = String(request.body.status || "");
+  if (!["draft", "approved", "inactive"].includes(status)) throw httpError(400, "Trạng thái không hợp lệ.");
+  if (request.body.questionText !== undefined) {
+    const text = String(request.body.questionText || "").trim();
+    const difficulty = String(request.body.difficulty || "");
+    const options = Array.isArray(request.body.options) ? request.body.options.map(item => String(item || "").trim()) : [];
+    const correctIndex = Number(request.body.correctIndex);
+    if (!text || text.length > 5000 || !["easy", "medium", "hard"].includes(difficulty) || options.length < 2 || options.length > 6 || options.some(item => !item) || !Number.isInteger(correctIndex) || correctIndex < 0 || correctIndex >= options.length) throw httpError(400, "Nội dung, độ khó hoặc đáp án không hợp lệ.");
+    const connection = await pool.getConnection();
+    try {
+      await connection.beginTransaction();
+      await connection.execute("SELECT question_id FROM question_bank WHERE question_id = ? FOR UPDATE", [question.questionId]);
+      const [[used]] = await connection.execute("SELECT COUNT(*) AS count FROM quiz_questions WHERE question_id = ?", [question.questionId]);
+      if (Number(used.count)) throw httpError(409, "Câu hỏi đã được dùng trong bài kiểm tra; chỉ có thể đổi trạng thái để giữ nguyên lịch sử.");
+      const [[practiceTable]] = await connection.execute("SELECT COUNT(*) AS count FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = 'practice_answers'");
+      if (Number(practiceTable.count)) {
+        const [[practice]] = await connection.execute("SELECT COUNT(*) AS count FROM practice_answers WHERE question_id = ?", [question.questionId]);
+        if (Number(practice.count)) throw httpError(409, "Câu hỏi đã được dùng khi luyện tập; chỉ có thể đổi trạng thái để giữ nguyên lịch sử.");
+      }
+      const [currentOptions] = await connection.execute("SELECT option_id FROM question_options WHERE question_id = ? ORDER BY option_label", [question.questionId]);
+      if (currentOptions.length !== options.length) throw httpError(400, "Số phương án phải giữ nguyên.");
+      await connection.execute("UPDATE question_bank SET question_text = ?, difficulty = ?, correct_answer = ?, explanation = ?, status = ? WHERE question_id = ?", [text, difficulty, options[correctIndex], String(request.body.explanation || "").trim() || null, status, question.questionId]);
+      for (const [index, option] of currentOptions.entries()) await connection.execute("UPDATE question_options SET option_text = ?, is_correct = ? WHERE option_id = ?", [options[index], index === correctIndex, option.option_id]);
+      await connection.commit();
+    } catch (error) { await connection.rollback(); throw error; } finally { connection.release(); }
+  } else {
+    await pool.execute("UPDATE question_bank SET status = ? WHERE question_id = ?", [status, question.questionId]);
+  }
+  response.json({ message: "Đã cập nhật trạng thái câu hỏi." });
+}));
+
+router.patch("/:quizId", allowRoles("teacher", "admin"), asyncHandler(async (request, response) => {
+  const quiz = await getQuizAndCheckAccess(pool, request.user, request.params.quizId, { manage: true });
+  const title = String(request.body.title || "").trim();
+  const description = String(request.body.description || "").trim();
+  const status = String(request.body.status || "");
+  if (title.length < 3 || title.length > 180 || !["draft", "published", "closed"].includes(status)) throw httpError(400, "Tên hoặc trạng thái bài kiểm tra không hợp lệ.");
+  await pool.execute("UPDATE quizzes SET title = ?, description = ?, status = ? WHERE quiz_id = ?", [title, description || null, status, quiz.quizId]);
+  response.json({ message: "Đã cập nhật bài kiểm tra." });
+}));
+
+router.put("/:quizId/questions", allowRoles("teacher", "admin"), asyncHandler(async (request, response) => {
+  const quiz = await getQuizAndCheckAccess(pool, request.user, request.params.quizId, { manage: true });
+  const ids = Array.isArray(request.body.questionIds) ? request.body.questionIds.map(Number) : [];
+  if (!ids.length || ids.length > 100 || ids.some(id => !Number.isSafeInteger(id) || id < 1) || new Set(ids).size !== ids.length) throw httpError(400, "Chọn từ 1 đến 100 câu hỏi không trùng nhau.");
+  const connection = await pool.getConnection();
+  try {
+    await connection.beginTransaction();
+    await connection.execute("SELECT quiz_id FROM quizzes WHERE quiz_id = ? FOR UPDATE", [quiz.quizId]);
+    const [[attempts]] = await connection.execute("SELECT COUNT(*) AS total FROM quiz_attempts WHERE quiz_id = ?", [quiz.quizId]);
+    if (Number(attempts.total)) throw httpError(409, "Bài kiểm tra đã có lượt làm; không thể thay câu hỏi để giữ nguyên lịch sử.");
+    const [questions] = await connection.execute(`SELECT qb.question_id FROM question_bank qb JOIN topics t ON t.topic_id = qb.topic_id WHERE t.course_id = ? AND qb.status = 'approved' AND qb.question_id IN (${ids.map(() => '?').join(',')})`, [quiz.courseId, ...ids]);
+    if (questions.length !== ids.length) throw httpError(400, "Có câu hỏi chưa được duyệt hoặc không thuộc khóa học.");
+    await connection.execute("DELETE FROM quiz_questions WHERE quiz_id = ?", [quiz.quizId]);
+    for (const [index, id] of ids.entries()) await connection.execute("INSERT INTO quiz_questions (quiz_id, question_id, sort_order, points) VALUES (?, ?, ?, 1)", [quiz.quizId, id, index + 1]);
+    await connection.commit();
+    response.json({ message: "Đã cập nhật câu hỏi trong bài kiểm tra." });
+  } catch (error) { await connection.rollback(); throw error; } finally { connection.release(); }
+}));
+
 router.post("/", allowRoles("teacher", "admin"), asyncHandler(async (request, response) => {
   const courseId = Number(request.body.courseId);
   const title = String(request.body.title || "").trim();
@@ -193,6 +268,14 @@ router.post("/", allowRoles("teacher", "admin"), asyncHandler(async (request, re
 
 router.get("/:quizId", asyncHandler(async (request, response) => {
   const quiz = await getQuizAndCheckAccess(pool, request.user, request.params.quizId);
+  if (request.user.role === "student") {
+    const [[attempt]] = await pool.execute(
+      `SELECT TIMESTAMPDIFF(SECOND, started_at, UTC_TIMESTAMP()) AS elapsed
+       FROM quiz_attempts WHERE quiz_id = ? AND student_id = ? AND status = 'in_progress'
+       ORDER BY attempt_number DESC LIMIT 1`, [quiz.quizId, request.user.userId]);
+    if (!attempt) throw httpError(403, "Hãy bắt đầu lượt làm bài để xem câu hỏi.");
+    if (quiz.timeLimitMinutes && Number(attempt.elapsed) >= Number(quiz.timeLimitMinutes) * 60) throw httpError(403, "Lượt làm bài đã hết thời gian.");
+  }
   const [questions] = await pool.execute(
     `SELECT qb.question_id AS questionId, qb.question_text AS questionText, qb.question_type AS questionType,
             qb.difficulty, qb.explanation, qb.correct_answer AS correctAnswer,
@@ -228,20 +311,60 @@ router.get("/:quizId", asyncHandler(async (request, response) => {
   });
 }));
 
-router.post("/:quizId/submit", allowRoles("student"), asyncHandler(async (request, response) => {
-  const submittedAnswers = Array.isArray(request.body.answers) ? request.body.answers : [];
-  const answersByQuestion = new Map(submittedAnswers.map(answer => [Number(answer.questionId), answer]));
+router.post("/:quizId/start", allowRoles("student"), asyncHandler(async (request, response) => {
   const connection = await pool.getConnection();
   try {
     await connection.beginTransaction();
+    await connection.execute("SELECT user_id FROM users WHERE user_id = ? FOR UPDATE", [request.user.userId]);
+    let quiz = await getQuizAndCheckAccess(connection, request.user, request.params.quizId);
+    await connection.execute("SELECT quiz_id FROM quizzes WHERE quiz_id = ? FOR UPDATE", [quiz.quizId]);
+    quiz = await getQuizAndCheckAccess(connection, request.user, request.params.quizId);
+    const [pending] = await connection.execute(
+      `SELECT attempt_id AS attemptId, TIMESTAMPDIFF(SECOND, started_at, UTC_TIMESTAMP()) AS elapsed
+       FROM quiz_attempts WHERE quiz_id = ? AND student_id = ? AND status = 'in_progress'
+       ORDER BY attempt_number DESC LIMIT 1 FOR UPDATE`, [quiz.quizId, request.user.userId]);
+    let attempt = pending[0];
+    if (attempt && quiz.timeLimitMinutes && Number(attempt.elapsed) >= Number(quiz.timeLimitMinutes) * 60) {
+      await connection.execute("UPDATE quiz_attempts SET status = 'graded', score = 0, submitted_at = UTC_TIMESTAMP() WHERE attempt_id = ?", [attempt.attemptId]);
+      attempt = null;
+    }
+    if (!attempt) {
+      const [[count]] = await connection.execute("SELECT COUNT(*) AS total FROM quiz_attempts WHERE quiz_id = ? AND student_id = ? AND status = 'graded'", [quiz.quizId, request.user.userId]);
+      if (Number(count.total) >= Number(quiz.maxAttempts)) {
+        await connection.commit();
+        return response.status(400).json({ error: "Bạn đã dùng hết số lần làm bài cho phép." });
+      }
+      const [[points]] = await connection.execute("SELECT COALESCE(SUM(points), 0) AS total FROM quiz_questions WHERE quiz_id = ?", [quiz.quizId]);
+      if (!Number(points.total)) throw httpError(400, "Bài kiểm tra chưa có câu hỏi.");
+      const [created] = await connection.execute(
+        "INSERT INTO quiz_attempts (quiz_id, student_id, attempt_number, status, max_score, started_at) VALUES (?, ?, ?, 'in_progress', ?, UTC_TIMESTAMP())",
+        [quiz.quizId, request.user.userId, Number(count.total) + 1, points.total]);
+      attempt = { attemptId: created.insertId, elapsed: 0 };
+    }
+    await connection.commit();
+    response.json({ attemptId: attempt.attemptId, remainingSeconds: quiz.timeLimitMinutes ? Math.max(0, Number(quiz.timeLimitMinutes) * 60 - Number(attempt.elapsed)) : null });
+  } catch (error) { await connection.rollback(); throw error; } finally { connection.release(); }
+}));
+
+router.post("/:quizId/submit", allowRoles("student"), asyncHandler(async (request, response) => {
+  const submittedAnswers = Array.isArray(request.body.answers) ? request.body.answers : [];
+  const answersByQuestion = new Map(submittedAnswers.map(answer => [Number(answer.questionId), answer]));
+  const attemptId = Number(request.body.attemptId);
+  if (!Number.isInteger(attemptId) || attemptId < 1) throw httpError(400, "Hãy bắt đầu bài kiểm tra trước khi nộp bài.");
+  const connection = await pool.getConnection();
+  try {
+    await connection.beginTransaction();
+    await connection.execute("SELECT user_id FROM users WHERE user_id = ? FOR UPDATE", [request.user.userId]);
     const quiz = await getQuizAndCheckAccess(connection, request.user, request.params.quizId);
-    const [[attemptInfo]] = await connection.execute(
-      `SELECT COUNT(*) AS attemptCount FROM quiz_attempts
-       WHERE quiz_id = ? AND student_id = ? AND status = 'graded'`,
-      [quiz.quizId, request.user.userId]
-    );
-    if (Number(attemptInfo.attemptCount) >= Number(quiz.maxAttempts)) {
-      throw httpError(400, "Bạn đã dùng hết số lần làm bài cho phép.");
+    const [[attempt]] = await connection.execute(
+      `SELECT attempt_id AS attemptId, status, TIMESTAMPDIFF(SECOND, started_at, UTC_TIMESTAMP()) AS elapsed
+       FROM quiz_attempts WHERE attempt_id = ? AND quiz_id = ? AND student_id = ? FOR UPDATE`,
+      [attemptId, quiz.quizId, request.user.userId]);
+    if (!attempt || attempt.status !== "in_progress") throw httpError(400, "Lượt làm bài không hợp lệ hoặc đã được nộp.");
+    if (quiz.timeLimitMinutes && Number(attempt.elapsed) >= Number(quiz.timeLimitMinutes) * 60) {
+      await connection.execute("UPDATE quiz_attempts SET status = 'graded', score = 0, submitted_at = UTC_TIMESTAMP() WHERE attempt_id = ?", [attemptId]);
+      await connection.commit();
+      return response.status(400).json({ error: "Đã hết thời gian làm bài. Lượt này được ghi nhận 0 điểm." });
     }
 
     const [questions] = await connection.execute(
@@ -252,11 +375,6 @@ router.post("/:quizId/submit", allowRoles("student"), asyncHandler(async (reques
       [quiz.quizId]
     );
     const maxScore = questions.reduce((sum, question) => sum + Number(question.points), 0);
-    const [attemptResult] = await connection.execute(
-      `INSERT INTO quiz_attempts (quiz_id, student_id, attempt_number, status, max_score)
-       VALUES (?, ?, ?, 'in_progress', ?)`,
-      [quiz.quizId, request.user.userId, Number(attemptInfo.attemptCount) + 1, maxScore]
-    );
 
     let score = 0;
     for (const question of questions) {
@@ -283,18 +401,18 @@ router.post("/:quizId/submit", allowRoles("student"), asyncHandler(async (reques
         `INSERT INTO attempt_answers
            (attempt_id, question_id, selected_option_id, answer_text, is_correct, awarded_points)
          VALUES (?, ?, ?, ?, ?, ?)`,
-        [attemptResult.insertId, question.questionId, selectedOptionId, answerText, isCorrect, awardedPoints]
+        [attemptId, question.questionId, selectedOptionId, answerText, isCorrect, awardedPoints]
       );
     }
     await connection.execute(
       `UPDATE quiz_attempts SET status = 'graded', score = ?, submitted_at = UTC_TIMESTAMP()
        WHERE attempt_id = ?`,
-      [score, attemptResult.insertId]
+      [score, attemptId]
     );
     await recalculateMastery(connection, request.user.userId, quiz.courseId);
     await connection.commit();
     response.status(201).json({
-      attemptId: attemptResult.insertId,
+      attemptId,
       score,
       maxScore,
       percentage: maxScore ? Math.round(score / maxScore * 100) : 0,
@@ -322,6 +440,25 @@ router.get("/history/mine", allowRoles("student"), asyncHandler(async (request, 
     [request.user.userId]
   );
   response.json({ attempts });
+}));
+
+router.get("/history/:attemptId", allowRoles("student"), asyncHandler(async (request, response) => {
+  const attemptId = Number(request.params.attemptId);
+  if (!Number.isInteger(attemptId) || attemptId < 1) throw httpError(400, "Lượt làm bài không hợp lệ.");
+  const [[attempt]] = await pool.execute(
+    `SELECT qa.attempt_id AS attemptId, qa.score, qa.max_score AS maxScore, q.title AS quizTitle
+     FROM quiz_attempts qa JOIN quizzes q ON q.quiz_id = qa.quiz_id
+     JOIN enrollments e ON e.course_id = q.course_id AND e.student_id = qa.student_id AND e.status = 'active'
+     WHERE qa.attempt_id = ? AND qa.student_id = ? AND qa.status = 'graded'`, [attemptId, request.user.userId]);
+  if (!attempt) throw httpError(404, "Không tìm thấy kết quả.");
+  const [answers] = await pool.execute(
+    `SELECT qb.question_text AS questionText, t.title AS topicTitle, aa.is_correct AS isCorrect,
+            COALESCE(o.option_text, aa.answer_text) AS selectedAnswer,
+            qb.correct_answer AS correctAnswer, qb.explanation
+     FROM attempt_answers aa JOIN question_bank qb ON qb.question_id = aa.question_id
+     JOIN topics t ON t.topic_id = qb.topic_id LEFT JOIN question_options o ON o.option_id = aa.selected_option_id
+     WHERE aa.attempt_id = ? ORDER BY aa.answer_id`, [attemptId]);
+  response.json({ attempt, answers });
 }));
 
 module.exports = router;

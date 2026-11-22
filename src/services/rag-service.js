@@ -2,6 +2,7 @@ const config = require("../config");
 const { createEmbeddingService } = require("./embedding-service");
 const { VectorStore } = require("./vector-store");
 const { answerQuestion } = require("./llm-service");
+const fs = require("fs");
 
 function validateEmbeddingCompatibility(indexData, embeddingService) {
   const indexed = indexData.embedding;
@@ -20,9 +21,16 @@ function createRagService(customConfig = config) {
   const vectorStore = new VectorStore(customConfig.paths.vectorIndex);
   const indexData = vectorStore.load();
   validateEmbeddingCompatibility(indexData, embeddingService);
+  let indexModified = fs.statSync(customConfig.paths.vectorIndex).mtimeMs;
 
   return {
     async retrieve(question, options = {}) {
+      const modified = fs.statSync(customConfig.paths.vectorIndex).mtimeMs;
+      if (modified !== indexModified) {
+        const updated = vectorStore.load();
+        validateEmbeddingCompatibility(updated, embeddingService);
+        indexModified = modified;
+      }
       const queryVector = await embeddingService.embedOne(question);
       return vectorStore.search(queryVector, {
         topK: options.topK || customConfig.topK,

@@ -1,0 +1,448 @@
+{
+  "evaluated_at": "2026-11-21T03:28:49.357Z",
+  "dataset": "Lịch sử làm bài mô phỏng, nhãn kỳ vọng thiết lập trước",
+  "summary": {
+    "scenarios": 6,
+    "top1_correct": 6,
+    "order_correct": 6
+  },
+  "results": [
+    {
+      "scenario_id": "weak-one",
+      "description": "Một chủ đề yếu rõ rệt",
+      "expected_order": [
+        "A",
+        "B"
+      ],
+      "actual_order": [
+        "A",
+        "B"
+      ],
+      "top1_correct": true,
+      "order_correct": true,
+      "input": [
+        {
+          "id": "A",
+          "answers": [
+            [
+              0,
+              "easy",
+              "a1"
+            ],
+            [
+              0,
+              "easy",
+              "a2"
+            ],
+            [
+              0,
+              "easy",
+              "a3"
+            ]
+          ]
+        },
+        {
+          "id": "B",
+          "answers": [
+            [
+              1,
+              "easy",
+              "b1"
+            ],
+            [
+              1,
+              "easy",
+              "b2"
+            ],
+            [
+              1,
+              "easy",
+              "b3"
+            ]
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "id": "A",
+          "score": 25,
+          "classification": "urgent_review"
+        },
+        {
+          "id": "B",
+          "score": 100,
+          "classification": "mastered"
+        }
+      ]
+    },
+    {
+      "scenario_id": "repeated-errors",
+      "description": "Sai lặp lại cùng câu hỏi",
+      "expected_order": [
+        "A",
+        "B"
+      ],
+      "actual_order": [
+        "A",
+        "B"
+      ],
+      "top1_correct": true,
+      "order_correct": true,
+      "input": [
+        {
+          "id": "A",
+          "answers": [
+            [
+              0,
+              "easy",
+              "a1"
+            ],
+            [
+              0,
+              "easy",
+              "a1"
+            ],
+            [
+              0,
+              "easy",
+              "a1"
+            ]
+          ]
+        },
+        {
+          "id": "B",
+          "answers": [
+            [
+              0,
+              "easy",
+              "b1"
+            ],
+            [
+              0,
+              "easy",
+              "b2"
+            ],
+            [
+              0,
+              "easy",
+              "b3"
+            ]
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "id": "A",
+          "score": 15,
+          "classification": "urgent_review"
+        },
+        {
+          "id": "B",
+          "score": 25,
+          "classification": "urgent_review"
+        }
+      ]
+    },
+    {
+      "scenario_id": "hard-errors",
+      "description": "Sai câu khó với cùng tỷ lệ đúng",
+      "expected_order": [
+        "A",
+        "B"
+      ],
+      "actual_order": [
+        "A",
+        "B"
+      ],
+      "top1_correct": true,
+      "order_correct": true,
+      "input": [
+        {
+          "id": "A",
+          "answers": [
+            [
+              1,
+              "easy",
+              "a1"
+            ],
+            [
+              0,
+              "hard",
+              "a2"
+            ]
+          ]
+        },
+        {
+          "id": "B",
+          "answers": [
+            [
+              1,
+              "hard",
+              "b1"
+            ],
+            [
+              0,
+              "easy",
+              "b2"
+            ]
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "id": "A",
+          "score": 60.83,
+          "classification": "reinforce"
+        },
+        {
+          "id": "B",
+          "score": 67.5,
+          "classification": "reinforce"
+        }
+      ]
+    },
+    {
+      "scenario_id": "recent-improvement",
+      "description": "Kết quả gần đây cải thiện",
+      "expected_order": [
+        "B",
+        "A"
+      ],
+      "actual_order": [
+        "B",
+        "A"
+      ],
+      "top1_correct": true,
+      "order_correct": true,
+      "input": [
+        {
+          "id": "A",
+          "answers": [
+            [
+              1,
+              "medium",
+              "a1"
+            ],
+            [
+              1,
+              "medium",
+              "a2"
+            ],
+            [
+              0,
+              "medium",
+              "a3"
+            ],
+            [
+              0,
+              "medium",
+              "a4"
+            ]
+          ]
+        },
+        {
+          "id": "B",
+          "answers": [
+            [
+              0,
+              "medium",
+              "b1"
+            ],
+            [
+              0,
+              "medium",
+              "b2"
+            ],
+            [
+              1,
+              "medium",
+              "b3"
+            ],
+            [
+              1,
+              "medium",
+              "b4"
+            ]
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "id": "B",
+          "score": 58.5,
+          "classification": "reinforce"
+        },
+        {
+          "id": "A",
+          "score": 66.5,
+          "classification": "reinforce"
+        }
+      ]
+    },
+    {
+      "scenario_id": "long-unreviewed",
+      "description": "Cùng kết quả nhưng một chủ đề lâu chưa học",
+      "expected_order": [
+        "A",
+        "B"
+      ],
+      "actual_order": [
+        "A",
+        "B"
+      ],
+      "top1_correct": true,
+      "order_correct": true,
+      "input": [
+        {
+          "id": "A",
+          "daysAgo": 29,
+          "answers": [
+            [
+              1,
+              "easy",
+              "a1"
+            ],
+            [
+              1,
+              "easy",
+              "a2"
+            ],
+            [
+              1,
+              "easy",
+              "a3"
+            ]
+          ]
+        },
+        {
+          "id": "B",
+          "daysAgo": 0,
+          "answers": [
+            [
+              1,
+              "easy",
+              "b1"
+            ],
+            [
+              1,
+              "easy",
+              "b2"
+            ],
+            [
+              1,
+              "easy",
+              "b3"
+            ]
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "id": "A",
+          "score": 90.33,
+          "classification": "mastered"
+        },
+        {
+          "id": "B",
+          "score": 100,
+          "classification": "mastered"
+        }
+      ]
+    },
+    {
+      "scenario_id": "multiple-weak",
+      "description": "Hai chủ đề cùng yếu",
+      "expected_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "actual_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "top1_correct": true,
+      "order_correct": true,
+      "input": [
+        {
+          "id": "A",
+          "answers": [
+            [
+              0,
+              "easy",
+              "a1"
+            ],
+            [
+              0,
+              "easy",
+              "a2"
+            ],
+            [
+              0,
+              "easy",
+              "a3"
+            ]
+          ]
+        },
+        {
+          "id": "B",
+          "answers": [
+            [
+              1,
+              "easy",
+              "b1"
+            ],
+            [
+              0,
+              "easy",
+              "b2"
+            ],
+            [
+              0,
+              "easy",
+              "b3"
+            ]
+          ]
+        },
+        {
+          "id": "C",
+          "answers": [
+            [
+              1,
+              "easy",
+              "c1"
+            ],
+            [
+              1,
+              "easy",
+              "c2"
+            ],
+            [
+              1,
+              "easy",
+              "c3"
+            ]
+          ]
+        }
+      ],
+      "topics": [
+        {
+          "id": "A",
+          "score": 25,
+          "classification": "urgent_review"
+        },
+        {
+          "id": "B",
+          "score": 52.67,
+          "classification": "reinforce"
+        },
+        {
+          "id": "C",
+          "score": 100,
+          "classification": "mastered"
+        }
+      ]
+    }
+  ]
+}

@@ -1,4 +1,7 @@
 const crypto = require("crypto");
+const fs = require("fs");
+const path = require("path");
+const pdfParse = require("pdf-parse");
 const config = require("../config");
 const { createDocumentChunks } = require("../lib/text");
 const { loadDocuments } = require("../services/document-service");
@@ -7,6 +10,22 @@ const { VectorStore } = require("../services/vector-store");
 
 async function main() {
   const documents = loadDocuments(config);
+  if (fs.existsSync(config.paths.vectorIndex)) {
+    const previous = JSON.parse(fs.readFileSync(config.paths.vectorIndex, "utf8"));
+    const uploaded = new Map();
+    for (const chunk of previous.chunks || []) {
+      if (chunk.metadata.source.startsWith("documents/uploads/")) uploaded.set(chunk.metadata.source, chunk.metadata);
+    }
+    for (const [source, metadata] of uploaded) {
+      const root = fs.realpathSync(path.join(config.projectRoot, "documents", "uploads"));
+      const file = fs.realpathSync(path.resolve(config.projectRoot, source));
+      if (!file.toLowerCase().startsWith(root.toLowerCase() + path.sep)) throw new Error("Đường dẫn tài liệu tải lên không hợp lệ.");
+      const data = fs.readFileSync(file);
+      const content = path.extname(file).toLowerCase() === ".pdf" ? (await pdfParse(data)).text : new TextDecoder("utf-8", { fatal: true }).decode(data);
+      if (!content.trim()) throw new Error(`Tài liệu ${source} không có văn bản để lập chỉ mục.`);
+      documents.push({ topicId: metadata.topicId, title: metadata.topicTitle, source, content });
+    }
+  }
   const chunks = documents.flatMap(document =>
     createDocumentChunks(document, {
       chunkSize: config.chunkSize,
@@ -35,6 +54,7 @@ async function main() {
     chunkCount: chunks.length,
     chunks: chunks.map((chunk, index) => ({
       ...chunk,
+      id: `${crypto.createHash("sha256").update(chunk.metadata.source).digest("hex").slice(0, 12)}-${chunk.metadata.chunkIndex}`,
       contentHash: crypto.createHash("sha256").update(chunk.text).digest("hex"),
       vector: vectors[index]
     }))

@@ -185,13 +185,12 @@ async function main() {
       const databaseTopic = topicBySlug.get(topic.id);
       if (!databaseTopic) throw new Error(`Thiếu topic trong MySQL: ${topic.id}`);
       const lessonSlug = `bai-${String(databaseTopic.sort_order).padStart(2, "0")}-${topic.id}`;
-      const summary = `Bài học ${databaseTopic.sort_order}: ${topic.title}. Nội dung chi tiết được lấy từ học liệu ${topic.source}.`;
+      const summary = fs.readFileSync(require("path").join(config.projectRoot, topic.source), "utf8")
+        .replace(/^#{1,6}\s+/gm, "").replace(/^```[^\n]*$/gm, "").replace(/`([^`\n]+)`/g, "$1").trim();
       await connection.execute(
         `INSERT INTO lessons (course_id, topic_id, slug, title, content, sort_order, status)
          VALUES (?, ?, ?, ?, ?, ?, 'published')
-         ON DUPLICATE KEY UPDATE
-           topic_id = VALUES(topic_id), title = VALUES(title), content = VALUES(content),
-           sort_order = VALUES(sort_order), status = 'published'`,
+         ON DUPLICATE KEY UPDATE lesson_id = lesson_id`,
         [courseId, databaseTopic.topic_id, lessonSlug, topic.title, summary, databaseTopic.sort_order]
       );
       const [lessonRows] = await connection.execute(

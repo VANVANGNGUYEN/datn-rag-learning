@@ -90,7 +90,13 @@ function createEmbeddingService(config) {
   if (provider === "api") {
     return {
       info: { provider: "api", model: config.model, dimensions: null },
-      embedMany: async texts => apiEmbeddings(texts, config),
+      embedMany: async texts => {
+        const vectors = [];
+        for (let index = 0; index < texts.length; index += 8) {
+          vectors.push(...await apiEmbeddings(texts.slice(index, index + 8), config));
+        }
+        return vectors;
+      },
       embedOne: async text => (await apiEmbeddings([text], config))[0]
     };
   }

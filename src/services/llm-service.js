@@ -86,7 +86,9 @@ function apiEndpoint(baseUrl, route) {
 
 async function requestLlm(question, context, config, options = {}) {
   const useContext = options.useContext !== false;
-  const systemMessage = useContext
+  const systemMessage = options.comparison
+    ? "Bạn là trợ lý học JavaScript cho sinh viên. Trả lời bằng tiếng Việt, ngắn gọn và dễ hiểu. Khi có ngữ cảnh, chỉ dựa trên ngữ cảnh; nếu không đủ dữ liệu, hãy nói rõ và không tự tạo nguồn."
+    : useContext
     ? [
         "Bạn là trợ lý học JavaScript cho sinh viên.",
         "Chỉ trả lời dựa trên NGỮ CẢNH được cung cấp.",

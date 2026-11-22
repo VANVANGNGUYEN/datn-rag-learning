@@ -1,0 +1,76 @@
+{
+  "created_at": "2026-11-21T07:59:32.033Z",
+  "note": "Mã băm cho dữ liệu và mã nguồn được sử dụng trong lần chạy; không chứa mật khẩu hoặc khóa API.",
+  "results_sha256": "3e9d32edc3e5bb5d042e72d2e70fa2704cb53ffef3bde0492bd0ba60c5fc6173",
+  "manual_template_sha256": "03f03ad640c9b3eab69642f9eaa6ab6a178d664ece9ceb528d741b78772c23cd",
+  "files": [
+    {
+      "path": "src/scripts/evaluate-generation.js",
+      "sha256": "1a3068f9d077ea6cc37568a4544bf928c4b6b92c03663b9e7943a169e3fe3109"
+    },
+    {
+      "path": "src/services/llm-service.js",
+      "sha256": "92efb60c9f7d3afe1016a0c46b2df9c3b4bef6731172e48631328951cb558936"
+    },
+    {
+      "path": "src/services/rag-service.js",
+      "sha256": "dd6d9bb101b689005f7ebab30cc3ef659eea9f897e84523ecbdc329cb2fd6acf"
+    },
+    {
+      "path": "src/services/embedding-service.js",
+      "sha256": "90e977225728f97f9e26bbf9fd4162a7fe8696ca81596e5c3fa95c8c8c5d0fe3"
+    },
+    {
+      "path": "src/lib/metrics.js",
+      "sha256": "35f4c905b963cbca7ab8d43e45929015faa2525885641fe8b7990d05837701d2"
+    },
+    {
+      "path": "data/generated/rag-test-v2.json",
+      "sha256": "93d19c81b8b2f8c4c2e53dd23f3b26139c253dfa7535928fac1fd89c2e194324"
+    },
+    {
+      "path": "data/vector-store/index.json",
+      "sha256": "5913bd6e5eb7a455c961af03bcb9f13cfe6ed58111a25b1d7ad38ac73d929177"
+    },
+    {
+      "path": "documents/01-bien-va-kieu-du-lieu.md",
+      "sha256": "5ead8d00b8f9ab90c06f1c8176e102af66ca96cf0d92b55471358b06e511a9e2"
+    },
+    {
+      "path": "documents/02-cau-lenh-dieu-kien.md",
+      "sha256": "e455ca9aa8e3aef5d39ad486aa05181f48860518e98b664adb0ae92a0df4b861"
+    },
+    {
+      "path": "documents/03-vong-lap.md",
+      "sha256": "a5a3528fa7f33c32a6b6582dde7e09b14e14ae61eba430157056a2fa70cc1a14"
+    },
+    {
+      "path": "documents/04-ham.md",
+      "sha256": "dd85a4b682ddc64545ea4452fd5efdbfde7c50b3a7f363f17989b6aee9a7b64c"
+    },
+    {
+      "path": "documents/05-mang.md",
+      "sha256": "558380ee0388bce06980a26de1dcddf11329447ceecd63845c3a593a5bc58c2a"
+    },
+    {
+      "path": "documents/06-doi-tuong.md",
+      "sha256": "3f527aaa59a56bca4f1f9cc9e4ae4da73b8f4c948deefba818cdf88c578d45cd"
+    },
+    {
+      "path": "documents/07-lop-va-huong-doi-tuong.md",
+      "sha256": "67e958542077307007e825e72b1fbc65e72dff7fcec75abf6fefb31385b3e525"
+    },
+    {
+      "path": "documents/08-bat-dong-bo.md",
+      "sha256": "bb13199e78aca7f0baee569d40c9863af075568670fc16044ac511f574965c1b"
+    },
+    {
+      "path": "documents/09-module.md",
+      "sha256": "2c5a7d0a5e42d9f091054de2ee7501a44d7e722acc2cf6c0cd247802518ddc3d"
+    },
+    {
+      "path": "documents/10-dom-va-su-kien.md",
+      "sha256": "d9d5af892440d7d037309016a07e01026dac955048d21b2b1d54b4a0ff884aef"
+    }
+  ]
+}

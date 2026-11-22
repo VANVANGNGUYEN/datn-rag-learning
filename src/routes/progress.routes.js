@@ -37,7 +37,7 @@ router.put("/:lessonId", asyncHandler(async (request, response) => {
     `SELECT l.lesson_id
      FROM lessons l
      JOIN enrollments e ON e.course_id = l.course_id
-     WHERE l.lesson_id = ? AND e.student_id = ? AND e.status = 'active'`,
+     WHERE l.lesson_id = ? AND e.student_id = ? AND e.status = 'active' AND l.status = 'published'`,
     [lessonId, request.user.userId]
   );
   if (!accessRows[0]) throw httpError(403, "Bạn chưa tham gia khóa học chứa bài học này.");

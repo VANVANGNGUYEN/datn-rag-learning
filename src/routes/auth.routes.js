@@ -44,6 +44,23 @@ function readCookie(request, name) {
   return null;
 }
 
+router.post("/register", asyncHandler(async (request, response) => {
+  const fullName = String(request.body.fullName || "").trim();
+  const email = String(request.body.email || "").trim().toLowerCase();
+  const password = String(request.body.password || "");
+  if (fullName.length < 2 || fullName.length > 120) throw httpError(400, "Họ tên phải từ 2 đến 120 ký tự.");
+  if (email.length > 191 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw httpError(400, "Email không hợp lệ.");
+  if (password.length < 8 || Buffer.byteLength(password, "utf8") > 72) throw httpError(400, "Mật khẩu phải có ít nhất 8 ký tự và không vượt quá 72 byte.");
+  const hash = await bcrypt.hash(password, 12);
+  try {
+    await pool.execute("INSERT INTO users (email, password_hash, full_name, role, status) VALUES (?, ?, ?, 'student', 'active')", [email, hash, fullName]);
+  } catch (error) {
+    if (error.code === "ER_DUP_ENTRY") throw httpError(409, "Email đã được sử dụng.");
+    throw error;
+  }
+  response.status(201).json({ message: "Đăng ký thành công. Hãy đăng nhập để tiếp tục." });
+}));
+
 router.post("/login", asyncHandler(async (request, response) => {
   const email = String(request.body.email || "").trim().toLowerCase();
   const password = String(request.body.password || "");

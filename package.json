@@ -11,11 +11,15 @@
     "seed:demo": "node src/scripts/seed-demo-data.js",
     "generate:data": "node src/scripts/generate-data.js",
     "validate:data": "node src/scripts/validate-data.js",
+    "check:questions": "node src/scripts/check-question-bank.js",
+    "import:questions": "node src/scripts/import-question-bank.js",
     "index": "node src/scripts/index-documents.js",
     "ask": "node src/scripts/ask.js",
     "check:models": "node src/scripts/check-model-services.js",
     "eval:retrieval": "node src/scripts/evaluate-retrieval.js",
     "eval:generation": "node src/scripts/evaluate-generation.js",
+    "eval:mastery": "node src/scripts/evaluate-mastery.js",
+    "test:mastery": "node --test tests/mastery.test.js",
     "setup": "npm run generate:data && npm run validate:data && npm run index",
     "test": "npm run setup && npm run eval:retrieval"
   },
@@ -27,6 +31,8 @@
     "bcryptjs": "^3.0.3",
     "express": "^5.3.0",
     "jsonwebtoken": "^9.0.3",
-    "mysql2": "^3.24.6"
+    "multer": "^2.5.0",
+    "mysql2": "^3.24.6",
+    "pdf-parse": "^1.1.1"
   }
 }

@@ -67,4 +67,14 @@ router.patch("/users/:userId/status", asyncHandler(async (request, response) => 
   response.json({ message: "Đã cập nhật trạng thái tài khoản." });
 }));
 
+router.patch("/users/:userId/role", asyncHandler(async (request, response) => {
+  const userId = Number(request.params.userId);
+  const role = String(request.body.role || "");
+  if (!Number.isInteger(userId) || userId < 1 || !["student", "teacher", "admin"].includes(role)) throw httpError(400, "Người dùng hoặc vai trò không hợp lệ.");
+  if (userId === request.user.userId) throw httpError(400, "Không thể thay đổi vai trò của chính mình.");
+  const [result] = await pool.execute("UPDATE users SET role = ? WHERE user_id = ?", [role, userId]);
+  if (!result.affectedRows) throw httpError(404, "Không tìm thấy người dùng.");
+  response.json({ message: "Đã cập nhật vai trò." });
+}));
+
 module.exports = router;
