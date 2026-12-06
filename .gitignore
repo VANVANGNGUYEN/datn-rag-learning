@@ -1,10 +1,15 @@
 .env
 docs/
+documents/uploads/
 database/create-app-user.sql
 node_modules/
 data/vector-store/*.json
+data/vector-store/*.bak
+data/vector-store/*.tmp
 data/evaluation/*.json
 data/evaluation/*.csv
+data/evaluation/runs/
+data/rag-logs/
 !data/vector-store/.gitkeep
 !data/evaluation/.gitkeep
 !data/evaluation/retrieval-dev-results.json

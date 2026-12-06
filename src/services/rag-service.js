@@ -2,6 +2,7 @@ const config = require("../config");
 const { createEmbeddingService } = require("./embedding-service");
 const { VectorStore } = require("./vector-store");
 const { answerQuestion } = require("./llm-service");
+const fs = require("fs");
 
 function validateEmbeddingCompatibility(indexData, embeddingService) {
   const indexed = indexData.embedding;
@@ -13,6 +14,7 @@ function validateEmbeddingCompatibility(indexData, embeddingService) {
       `nhưng cấu hình hiện tại là ${current.provider}/${current.model}. Hãy chạy lại npm run index.`
     );
   }
+  if (current.dimensions && indexed.dimensions !== current.dimensions) throw new Error("Số chiều embedding không khớp chỉ mục; cần lập chỉ mục lại.");
 }
 
 function createRagService(customConfig = config) {
@@ -20,9 +22,16 @@ function createRagService(customConfig = config) {
   const vectorStore = new VectorStore(customConfig.paths.vectorIndex);
   const indexData = vectorStore.load();
   validateEmbeddingCompatibility(indexData, embeddingService);
+  let indexModified = fs.statSync(customConfig.paths.vectorIndex).mtimeMs;
 
   return {
     async retrieve(question, options = {}) {
+      const modified = fs.statSync(customConfig.paths.vectorIndex).mtimeMs;
+      if (modified !== indexModified) {
+        const updated = vectorStore.load();
+        validateEmbeddingCompatibility(updated, embeddingService);
+        indexModified = modified;
+      }
       const queryVector = await embeddingService.embedOne(question);
       return vectorStore.search(queryVector, {
         topK: options.topK || customConfig.topK,
@@ -46,7 +55,8 @@ function createRagService(customConfig = config) {
         };
       }
 
-      const result = await answerQuestion(question, relevantChunks, customConfig.llm);
+      const prompt = options.answerInstruction ? `${options.answerInstruction}\n\nCâu hỏi của học viên: ${question}` : question;
+      const result = await answerQuestion(prompt, relevantChunks, customConfig.llm);
       return { ...result, retrieved: rankedChunks };
     }
   };

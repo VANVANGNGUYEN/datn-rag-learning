@@ -8,6 +8,7 @@ const progressRoutes = require("./src/routes/progress.routes");
 const quizRoutes = require("./src/routes/quiz.routes");
 const masteryRoutes = require("./src/routes/mastery.routes");
 const ragRoutes = require("./src/routes/rag.routes");
+const chatRoutes = require("./src/routes/chat.routes");
 const reviewRoutes = require("./src/routes/review.routes");
 const adminRoutes = require("./src/routes/admin.routes");
 
@@ -33,6 +34,7 @@ app.use("/api/progress", progressRoutes);
 app.use("/api/quizzes", quizRoutes);
 app.use("/api/mastery", masteryRoutes);
 app.use("/api/rag", ragRoutes);
+app.use("/api/chat", chatRoutes);
 app.use("/api/review", reviewRoutes);
 app.use("/api/admin", adminRoutes);
 app.use(express.static(publicDirectory));
@@ -51,6 +53,8 @@ app.use((request, response, next) => {
 });
 
 app.use((error, _request, response, _next) => {
+  if (error.code === "LIMIT_FILE_SIZE") return response.status(413).json({ error: "Tệp vượt quá giới hạn 5 MB." });
+  if (error.name === "MulterError") return response.status(400).json({ error: "Tệp tải lên không hợp lệ." });
   const status = error.status || (error.code === "ER_DUP_ENTRY" ? 409 : 500);
   const message = status === 500 ? "Hệ thống gặp lỗi khi xử lý yêu cầu." : error.message;
   if (status === 500) console.error(error);

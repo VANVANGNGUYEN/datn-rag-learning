@@ -4,7 +4,8 @@ const { requireAuth, allowRoles } = require("../middleware/auth");
 const { requireCourseAccess } = require("../utils/course-access");
 const { asyncHandler, httpError } = require("../utils/http");
 const { askForTopic } = require("./rag.routes");
-const { refreshStudentMastery } = require("../services/mastery-service");
+const { refreshStudentMastery, recalculateMastery } = require("../services/mastery-service");
+const { sortRecommendations, buildReviewSchedule } = require("../services/recommendation-service");
 
 const router = express.Router();
 router.use(requireAuth, allowRoles("student"));
@@ -20,10 +21,13 @@ async function topicForStudent(user, id) {
 
 router.get("/", asyncHandler(async (request, response) => {
   await refreshStudentMastery(pool, request.user.userId);
+  const [[tableInfo]] = await pool.execute("SELECT COUNT(*) AS count FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = 'practice_answers'");
   const [rows] = await pool.execute(
-    `SELECT t.topic_id AS topicId, t.title AS topicTitle, c.title AS courseTitle,
+    `SELECT t.topic_id AS topicId, t.title AS topicTitle, t.sort_order AS sortOrder, c.course_id AS courseId, c.title AS courseTitle,
             tm.mastery_score AS masteryScore, tm.classification,
             (SELECT l.title FROM lessons l WHERE l.topic_id = t.topic_id AND l.status = 'published' ORDER BY l.sort_order LIMIT 1) AS lessonTitle,
+            (SELECT l.lesson_id FROM lessons l WHERE l.topic_id = t.topic_id AND l.status = 'published' ORDER BY l.sort_order LIMIT 1) AS lessonId,
+            (SELECT MAX(lp.last_accessed_at) FROM learning_progress lp JOIN lessons l ON l.lesson_id = lp.lesson_id WHERE lp.student_id = ? AND l.topic_id = t.topic_id) AS lastLessonAt,
             COUNT(aa.answer_id) AS answerCount,
             COALESCE(SUM(aa.is_correct = 0), 0) AS wrongCount,
             MAX(aa.answered_at) AS lastAnsweredAt,
@@ -43,19 +47,65 @@ router.get("/", asyncHandler(async (request, response) => {
      WHERE e.student_id = ? AND e.status = 'active'
      GROUP BY t.topic_id, c.course_id, tm.mastery_id
      ORDER BY FLOOR(COALESCE(tm.mastery_score, 0) / 5), COALESCE(repeatedWrong, 0) DESC, lastAnsweredAt ASC, t.sort_order`,
-    [request.user.userId, request.user.userId]
+    [request.user.userId, request.user.userId, request.user.userId]
   );
-  response.json({ recommendations: rows.map(row => ({ ...row, masteryScore: Number(row.answerCount) === 0 ? null : row.masteryScore, reason: Number(row.answerCount) === 0
+  if (Number(tableInfo.count)) {
+    const [practice] = await pool.execute(
+      `SELECT qb.topic_id AS topicId, pa.question_id AS questionId, pa.is_correct AS isCorrect, pa.answered_at AS answeredAt
+       FROM practice_answers pa JOIN question_bank qb ON qb.question_id = pa.question_id WHERE pa.student_id = ?`, [request.user.userId]);
+    const [wrongByQuestion] = await pool.execute(
+      `SELECT qb.topic_id AS topicId, aa.question_id AS questionId, COUNT(*) AS wrongCount
+       FROM attempt_answers aa JOIN quiz_attempts qa ON qa.attempt_id = aa.attempt_id
+       JOIN question_bank qb ON qb.question_id = aa.question_id
+       WHERE qa.student_id = ? AND qa.status = 'graded' AND aa.is_correct = 0 GROUP BY qb.topic_id, aa.question_id`, [request.user.userId]);
+    const counts = new Map(wrongByQuestion.map(item => [`${item.topicId}:${item.questionId}`, Number(item.wrongCount)]));
+    for (const answer of practice) {
+      const row = rows.find(item => Number(item.topicId) === Number(answer.topicId));
+      if (!row) continue;
+      row.answerCount = Number(row.answerCount) + 1;
+      if (!Number(answer.isCorrect)) {
+        row.wrongCount = Number(row.wrongCount) + 1;
+        const key = `${answer.topicId}:${answer.questionId}`;
+        counts.set(key, (counts.get(key) || 0) + 1);
+        row.repeatedWrong = Math.max(Number(row.repeatedWrong) || 0, counts.get(key));
+      }
+      if (!row.lastAnsweredAt || new Date(answer.answeredAt) > new Date(row.lastAnsweredAt)) row.lastAnsweredAt = answer.answeredAt;
+    }
+  }
+  for (const row of rows) {
+    const dates = [row.lastLessonAt, row.lastAnsweredAt].filter(Boolean).map(value => new Date(value).getTime()).filter(Number.isFinite);
+    row.lastActivityAt = dates.length ? new Date(Math.max(...dates)) : null;
+  }
+  sortRecommendations(rows);
+  response.json({ recommendations: rows.map(row => ({ ...row, schedule: buildReviewSchedule(row), masteryScore: Number(row.answerCount) === 0 ? null : row.masteryScore, reason: Number(row.answerCount) === 0
     ? "Chưa có kết quả làm bài cho chủ đề này."
     : `Mức nắm vững ${row.masteryScore ?? 0}%; đã trả lời sai ${row.wrongCount} lượt${Number(row.repeatedWrong) > 1 ? `, có câu sai lặp lại ${row.repeatedWrong} lần` : ""}.` })) });
 }));
 
 router.get("/:topicId/practice", asyncHandler(async (request, response) => {
   const topic = await topicForStudent(request.user, request.params.topicId);
+  const wrongOnly = request.query.wrongOnly === '1';
+  const adaptive = request.query.adaptive === '1' && !wrongOnly;
+  const [[table]] = (wrongOnly || adaptive) ? await pool.execute("SELECT COUNT(*) AS count FROM information_schema.tables WHERE table_schema=DATABASE() AND table_name='practice_answers'") : [[{ count: 0 }]];
+  const wrongClause = wrongOnly ? `AND (EXISTS (SELECT 1 FROM attempt_answers aa JOIN quiz_attempts qa ON qa.attempt_id=aa.attempt_id
+    WHERE aa.question_id=qb.question_id AND aa.is_correct=0 AND qa.student_id=? AND qa.status='graded')
+    ${Number(table.count) ? "OR EXISTS (SELECT 1 FROM practice_answers pa WHERE pa.question_id=qb.question_id AND pa.is_correct=0 AND pa.student_id=?)" : ""})` : '';
+  const params = [topic.topicId, ...(wrongOnly ? [request.user.userId, ...(Number(table.count) ? [request.user.userId] : [])] : [])];
+  let preferredDifficulty = null;
+  if (adaptive) {
+    const [[mastery]] = await pool.execute(`SELECT tm.mastery_score AS score FROM topic_mastery tm
+      WHERE tm.student_id=? AND tm.topic_id=? AND
+      (EXISTS (SELECT 1 FROM attempt_answers aa JOIN quiz_attempts qa ON qa.attempt_id=aa.attempt_id
+        JOIN question_bank q ON q.question_id=aa.question_id WHERE qa.student_id=tm.student_id AND q.topic_id=tm.topic_id AND qa.status='graded')
+      ${Number(table.count) ? "OR EXISTS (SELECT 1 FROM practice_answers pa JOIN question_bank q ON q.question_id=pa.question_id WHERE pa.student_id=tm.student_id AND q.topic_id=tm.topic_id)" : ''})`, [request.user.userId, topic.topicId]);
+    if (mastery) preferredDifficulty = Number(mastery.score) < 50 ? 'easy' : Number(mastery.score) < 85 ? 'medium' : 'hard';
+  }
+  const sort = preferredDifficulty ? 'CASE WHEN qb.difficulty=? THEN 0 ELSE 1 END, RAND()' : 'RAND()';
+  if (preferredDifficulty) params.push(preferredDifficulty);
   const [questions] = await pool.execute(
-    `SELECT question_id AS questionId, question_text AS questionText, difficulty
-     FROM question_bank WHERE topic_id = ? AND status = 'approved' AND question_type = 'multiple_choice'
-     ORDER BY RAND() LIMIT 5`, [topic.topicId]
+    `SELECT qb.question_id AS questionId, qb.question_text AS questionText, qb.difficulty
+     FROM question_bank qb WHERE qb.topic_id = ? AND qb.status = 'approved' AND qb.question_type = 'multiple_choice'
+     ${wrongClause} ORDER BY ${sort} LIMIT 5`, params
   );
   for (const question of questions) {
     const [options] = await pool.execute(
@@ -64,7 +114,7 @@ router.get("/:topicId/practice", asyncHandler(async (request, response) => {
     );
     question.options = options;
   }
-  response.json({ topic, questions });
+  response.json({ topic, questions, preferredDifficulty });
 }));
 
 router.post("/:topicId/practice/check", asyncHandler(async (request, response) => {
@@ -80,19 +130,41 @@ router.post("/:topicId/practice/check", asyncHandler(async (request, response) =
     [topic.topicId, questionId, optionId]
   );
   if (!row) throw httpError(400, "Câu hỏi hoặc đáp án không hợp lệ.");
-  const result = await askForTopic(request.user, topic.topicId, `${row.questionText} ${row.correctAnswer}`);
-  response.json({ isCorrect: Boolean(row.isCorrect), correctAnswer: row.correctAnswer, explanation: row.explanation, rag: result });
+  let rag;
+  try { rag = await askForTopic(request.user, topic.topicId, `${row.questionText} ${row.correctAnswer}`); }
+  catch (error) {
+    if (![429, 503].includes(error.status)) throw error;
+    rag = { answer: error.status === 429 ? "Bạn đang gửi yêu cầu AI quá nhanh. Vui lòng thử lại sau." : "Không thể truy xuất tài liệu lúc này.", mode: "error", sources: [] };
+  }
+  const connection = await pool.getConnection();
+  try {
+    await connection.beginTransaction();
+    await connection.execute("INSERT INTO practice_answers (student_id, question_id, selected_option_id, is_correct) VALUES (?, ?, ?, ?)", [request.user.userId, questionId, optionId, Boolean(row.isCorrect)]);
+    await recalculateMastery(connection, request.user.userId, topic.courseId);
+    await connection.commit();
+  } catch (error) {
+    await connection.rollback();
+    if (error.code === "ER_NO_SUCH_TABLE") throw httpError(503, "Cần chạy database/practice-migration.sql bằng tài khoản MySQL quản trị trước khi lưu lượt luyện tập.");
+    throw error;
+  } finally { connection.release(); }
+  response.json({ isCorrect: Boolean(row.isCorrect), correctAnswer: row.correctAnswer, explanation: row.explanation, rag });
 }));
 
 router.post("/:topicId/explain", asyncHandler(async (request, response) => {
   const topic = await topicForStudent(request.user, request.params.topicId);
+  const [[tableInfo]] = await pool.execute("SELECT COUNT(*) AS count FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = 'practice_answers'");
   const [[wrong]] = await pool.execute(
-    `SELECT qb.question_text AS questionText, qb.correct_answer AS correctAnswer
-     FROM attempt_answers aa JOIN quiz_attempts qa ON qa.attempt_id = aa.attempt_id
-     JOIN question_bank qb ON qb.question_id = aa.question_id
-     WHERE qa.student_id = ? AND qa.status = 'graded' AND aa.is_correct = 0 AND qb.topic_id = ?
-     ORDER BY aa.answered_at DESC, aa.answer_id DESC LIMIT 1`,
-    [request.user.userId, topic.topicId]
+    `SELECT questionText, correctAnswer FROM (
+       SELECT qb.question_text AS questionText, qb.correct_answer AS correctAnswer, aa.answered_at AS answeredAt
+       FROM attempt_answers aa JOIN quiz_attempts qa ON qa.attempt_id = aa.attempt_id
+       JOIN question_bank qb ON qb.question_id = aa.question_id
+       WHERE qa.student_id = ? AND qa.status = 'graded' AND aa.is_correct = 0 AND qb.topic_id = ?
+       ${Number(tableInfo.count) ? `UNION ALL
+       SELECT qb.question_text, qb.correct_answer, pa.answered_at
+       FROM practice_answers pa JOIN question_bank qb ON qb.question_id = pa.question_id
+       WHERE pa.student_id = ? AND pa.is_correct = 0 AND qb.topic_id = ?` : ""}
+     ) answers ORDER BY answeredAt DESC LIMIT 1`,
+    Number(tableInfo.count) ? [request.user.userId, topic.topicId, request.user.userId, topic.topicId] : [request.user.userId, topic.topicId]
   );
   const query = wrong ? `${wrong.questionText} ${wrong.correctAnswer}` : `Giải thích kiến thức ${topic.title}`;
   const rag = await askForTopic(request.user, topic.topicId, query);

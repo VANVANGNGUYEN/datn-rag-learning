@@ -2,6 +2,7 @@ const fs = require("fs");
 const path = require("path");
 const config = require("../config");
 const knowledge = require("../../data/seed/topic-knowledge");
+const scenarios = require("../../data/seed/question-scenarios");
 
 const optionLabels = ["A", "B", "C", "D"];
 
@@ -19,11 +20,14 @@ function difficultyForFact(index) {
 }
 
 function buildConceptQuestion(topic, topicIndex, fact, factIndex) {
-  const correctAnswer = fact[1];
+  const textOf = item => topic.id === "mang" && item[0] === "filter"
+    ? "filter tạo mảng mới gồm các phần tử có kết quả callback là giá trị truthy."
+    : item[1];
+  const correctAnswer = textOf(fact);
   const offsets = [1, 3, 6];
   const distractors = offsets.map(offset => {
     const otherIndex = (factIndex + offset) % topic.facts.length;
-    return topic.facts[otherIndex][1];
+    return textOf(topic.facts[otherIndex]);
   });
   const correctPosition = (topicIndex + factIndex) % 4;
   const options = new Array(4);
@@ -41,7 +45,7 @@ function buildConceptQuestion(topic, topicIndex, fact, factIndex) {
     question_id: `Q-T${String(topicIndex + 1).padStart(2, "0")}-${String(factIndex + 1).padStart(3, "0")}`,
     topic: topic.id,
     difficulty: difficultyForFact(factIndex),
-    question_text: `Mô tả nào đúng nhất về “${fact[0]}” trong JavaScript?`,
+    question_text: scenarios[topic.id]?.[factIndex - 4] || `Mô tả nào đúng nhất về “${fact[0]}” trong JavaScript?`,
     options,
     correct_option: optionLabels[correctPosition],
     correct_answer: correctAnswer,

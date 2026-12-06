@@ -1,5 +1,5 @@
 const { httpError } = require("../utils/http");
-const { verifyAccessToken } = require("../utils/tokens");
+const { verifyAccessToken, matchesPasswordFingerprint } = require("../utils/tokens");
 const { pool } = require("../db");
 
 async function requireAuth(request, _response, next) {
@@ -11,8 +11,9 @@ async function requireAuth(request, _response, next) {
 
   try {
     const payload = verifyAccessToken(token);
-    const [rows] = await pool.execute("SELECT role, status FROM users WHERE user_id = ? LIMIT 1", [Number(payload.sub)]);
+    const [rows] = await pool.execute("SELECT role, status, password_hash FROM users WHERE user_id = ? LIMIT 1", [Number(payload.sub)]);
     if (!rows[0] || rows[0].status !== "active") return next(httpError(401, "Tài khoản không còn hoạt động."));
+    if (!matchesPasswordFingerprint(payload.pv, rows[0].password_hash)) return next(httpError(401, "Phiên đăng nhập không còn hợp lệ. Vui lòng đăng nhập lại."));
     request.user = {
       userId: Number(payload.sub),
       email: payload.email,

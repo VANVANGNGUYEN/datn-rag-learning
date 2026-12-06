@@ -67,7 +67,7 @@
     "question_id": "Q-T01-005",
     "topic": "bien-va-kieu-du-lieu",
     "difficulty": "medium",
-    "question_text": "Mô tả nào đúng nhất về “kiểu nguyên thủy” trong JavaScript?",
+    "question_text": "Một chương trình lưu tên dạng chuỗi, điểm dạng số và trạng thái đúng/sai. Mô tả nào giúp phân loại các giá trị này?",
     "options": [
       "Các kiểu nguyên thủy gồm string, number, boolean, undefined, null, bigint và symbol.",
       "undefined thường biểu diễn một biến hoặc thuộc tính chưa được gán giá trị.",
@@ -83,7 +83,7 @@
     "question_id": "Q-T01-006",
     "topic": "bien-va-kieu-du-lieu",
     "difficulty": "medium",
-    "question_text": "Mô tả nào đúng nhất về “undefined” trong JavaScript?",
+    "question_text": "Sau `let score;`, đọc `score` trước khi gán sẽ nhận giá trị gì và vì sao? Chọn mô tả phù hợp.",
     "options": [
       "null là giá trị được gán chủ động để biểu diễn không có dữ liệu.",
       "undefined thường biểu diễn một biến hoặc thuộc tính chưa được gán giá trị.",
@@ -99,7 +99,7 @@
     "question_id": "Q-T01-007",
     "topic": "bien-va-kieu-du-lieu",
     "difficulty": "medium",
-    "question_text": "Mô tả nào đúng nhất về “null” trong JavaScript?",
+    "question_text": "Sau khi xóa lựa chọn, chương trình chủ động gán `selectedUser = null`. Mô tả nào giải thích ý nghĩa của giá trị này?",
     "options": [
       "typeof trả về tên kiểu dưới dạng chuỗi, nhưng typeof null có kết quả lịch sử là object.",
       "Template literal dùng dấu backtick và chèn biểu thức bằng cú pháp ${...}.",
@@ -115,7 +115,7 @@
     "question_id": "Q-T01-008",
     "topic": "bien-va-kieu-du-lieu",
     "difficulty": "medium",
-    "question_text": "Mô tả nào đúng nhất về “typeof” trong JavaScript?",
+    "question_text": "Một đoạn kiểm tra nhận kết quả `typeof null` là `object`. Mô tả nào giải thích kết quả này?",
     "options": [
       "Toán tử === so sánh cả giá trị và kiểu mà không tự chuyển kiểu trước khi so sánh.",
       "let khai báo biến có phạm vi khối và cho phép gán lại giá trị.",
@@ -131,7 +131,7 @@
     "question_id": "Q-T01-009",
     "topic": "bien-va-kieu-du-lieu",
     "difficulty": "hard",
-    "question_text": "Mô tả nào đúng nhất về “so sánh nghiêm ngặt” trong JavaScript?",
+    "question_text": "Với `const a = '5'; const b = 5;`, điều kiện `a === b` không chạy nhánh đúng. Mô tả nào giải thích việc so sánh cả kiểu và giá trị?",
     "options": [
       "Toán tử === so sánh cả giá trị và kiểu mà không tự chuyển kiểu trước khi so sánh.",
       "Template literal dùng dấu backtick và chèn biểu thức bằng cú pháp ${...}.",
@@ -147,7 +147,7 @@
     "question_id": "Q-T01-010",
     "topic": "bien-va-kieu-du-lieu",
     "difficulty": "hard",
-    "question_text": "Mô tả nào đúng nhất về “template literal” trong JavaScript?",
+    "question_text": "Cần ghép tên và điểm vào chuỗi `` `Học viên ${name}: ${score}` `` sau khi đã tính điểm. Mô tả nào giải thích cách chèn hai biểu thức vào chuỗi?",
     "options": [
       "let khai báo biến có phạm vi khối và cho phép gán lại giá trị.",
       "Template literal dùng dấu backtick và chèn biểu thức bằng cú pháp ${...}.",
@@ -259,7 +259,7 @@
     "question_id": "Q-T02-005",
     "topic": "cau-lenh-dieu-kien",
     "difficulty": "medium",
-    "question_text": "Mô tả nào đúng nhất về “toán tử &&” trong JavaScript?",
+    "question_text": "Với `user && user.name`, nếu `user` là `null`, biểu thức dừng tại `null`. Mô tả nào giải thích kết quả?",
     "options": [
       "Toán tử || trả toán hạng truthy đầu tiên và có thể thay cả 0 hoặc chuỗi rỗng bằng giá trị mặc định.",
       "Toán tử && trả toán hạng falsy đầu tiên hoặc toán hạng cuối nếu tất cả đều truthy.",
@@ -275,7 +275,7 @@
     "question_id": "Q-T02-006",
     "topic": "cau-lenh-dieu-kien",
     "difficulty": "medium",
-    "question_text": "Mô tả nào đúng nhất về “toán tử ||” trong JavaScript?",
+    "question_text": "Với `pageSize = 0`, biểu thức `pageSize || 20` cho kết quả 20. Mô tả nào giải thích vì sao số 0 bị thay thế?",
     "options": [
       "Toán tử ?? chỉ lấy vế phải khi vế trái là null hoặc undefined.",
       "Toán tử điều kiện có dạng condition ? valueIfTrue : valueIfFalse và phù hợp cho lựa chọn ngắn.",
@@ -291,7 +291,7 @@
     "question_id": "Q-T02-007",
     "topic": "cau-lenh-dieu-kien",
     "difficulty": "medium",
-    "question_text": "Mô tả nào đúng nhất về “toán tử ??” trong JavaScript?",
+    "question_text": "Với `pageSize = 0`, biểu thức `pageSize ?? 20` vẫn giữ số 0. Mô tả nào giải thích kết quả?",
     "options": [
       "switch phù hợp khi so sánh một biểu thức với nhiều giá trị xác định và thường cần break ở mỗi case.",
       "Guard clause xử lý trường hợp không hợp lệ và return sớm để giảm các tầng if lồng nhau.",
@@ -307,7 +307,7 @@
     "question_id": "Q-T02-008",
     "topic": "cau-lenh-dieu-kien",
     "difficulty": "medium",
-    "question_text": "Mô tả nào đúng nhất về “switch” trong JavaScript?",
+    "question_text": "Cần chọn thông báo theo các mã trạng thái cố định `pending`, `done`, `error`. Mô tả nào phù hợp với cấu trúc so sánh nhiều trường hợp?",
     "options": [
       "switch phù hợp khi so sánh một biểu thức với nhiều giá trị xác định và thường cần break ở mỗi case.",
       "Toán tử điều kiện có dạng condition ? valueIfTrue : valueIfFalse và phù hợp cho lựa chọn ngắn.",
@@ -323,7 +323,7 @@
     "question_id": "Q-T02-009",
     "topic": "cau-lenh-dieu-kien",
     "difficulty": "hard",
-    "question_text": "Mô tả nào đúng nhất về “toán tử ba ngôi” trong JavaScript?",
+    "question_text": "Sau khi kiểm tra cả điểm và số lần nộp bằng `score >= 5 && attempts < 3`, chương trình cần chọn một trong hai chuỗi bằng biểu thức ngắn. Mô tả nào phù hợp?",
     "options": [
       "Guard clause xử lý trường hợp không hợp lệ và return sớm để giảm các tầng if lồng nhau.",
       "Toán tử điều kiện có dạng condition ? valueIfTrue : valueIfFalse và phù hợp cho lựa chọn ngắn.",
@@ -339,7 +339,7 @@
     "question_id": "Q-T02-010",
     "topic": "cau-lenh-dieu-kien",
     "difficulty": "hard",
-    "question_text": "Mô tả nào đúng nhất về “guard clause” trong JavaScript?",
+    "question_text": "Trong hàm nộp bài, lần lượt kiểm tra thiếu học viên và thiếu câu trả lời rồi `return` sớm trước khi chấm điểm. Mô tả nào giải thích cách tổ chức này?",
     "options": [
       "if chạy khối lệnh khi biểu thức điều kiện được chuyển thành true.",
       "Giá trị truthy là giá trị được chuyển thành true khi đặt trong ngữ cảnh boolean.",
@@ -451,7 +451,7 @@
     "question_id": "Q-T03-005",
     "topic": "vong-lap",
     "difficulty": "medium",
-    "question_text": "Mô tả nào đúng nhất về “for...in” trong JavaScript?",
+    "question_text": "Cần xem tên các thuộc tính có thể liệt kê của đối tượng `student`. Mô tả nào phù hợp với vòng lặp được chọn?",
     "options": [
       "break kết thúc ngay vòng lặp gần nhất.",
       "forEach gọi callback cho từng phần tử, không tạo mảng mới và không hỗ trợ break để dừng sớm.",
@@ -467,7 +467,7 @@
     "question_id": "Q-T03-006",
     "topic": "vong-lap",
     "difficulty": "medium",
-    "question_text": "Mô tả nào đúng nhất về “break” trong JavaScript?",
+    "question_text": "Trong vòng lặp duyệt bài học, khi tìm thấy bài cần tìm thì chương trình dừng ngay vòng lặp hiện tại. Mô tả nào giải thích lệnh dừng?",
     "options": [
       "continue bỏ qua phần còn lại của lần lặp hiện tại và chuyển sang lần tiếp theo.",
       "Hai vòng lặp mỗi vòng chạy n lần có thể tạo gần n bình phương lượt xử lý.",
@@ -483,7 +483,7 @@
     "question_id": "Q-T03-007",
     "topic": "vong-lap",
     "difficulty": "medium",
-    "question_text": "Mô tả nào đúng nhất về “continue” trong JavaScript?",
+    "question_text": "Khi duyệt điểm, chương trình bỏ qua một điểm không hợp lệ nhưng vẫn xử lý các điểm tiếp theo. Mô tả nào giải thích lệnh được dùng?",
     "options": [
       "continue bỏ qua phần còn lại của lần lặp hiện tại và chuyển sang lần tiếp theo.",
       "forEach gọi callback cho từng phần tử, không tạo mảng mới và không hỗ trợ break để dừng sớm.",
@@ -499,7 +499,7 @@
     "question_id": "Q-T03-008",
     "topic": "vong-lap",
     "difficulty": "medium",
-    "question_text": "Mô tả nào đúng nhất về “forEach” trong JavaScript?",
+    "question_text": "Dùng `lessons.forEach(show)` để gọi hàm hiển thị cho mỗi bài. Mô tả nào nêu đúng đặc điểm và giới hạn của cách duyệt này?",
     "options": [
       "Hai vòng lặp mỗi vòng chạy n lần có thể tạo gần n bình phương lượt xử lý.",
       "forEach gọi callback cho từng phần tử, không tạo mảng mới và không hỗ trợ break để dừng sớm.",
@@ -515,7 +515,7 @@
     "question_id": "Q-T03-009",
     "topic": "vong-lap",
     "difficulty": "hard",
-    "question_text": "Mô tả nào đúng nhất về “vòng lặp lồng nhau” trong JavaScript?",
+    "question_text": "Một vòng lặp chạy n học viên; bên trong, vòng khác chạy n bài cho từng học viên. Mô tả nào giải thích số lượt xử lý tăng khi n tăng?",
     "options": [
       "Vòng lặp vô hạn xảy ra khi điều kiện dừng không bao giờ trở thành sai.",
       "while kiểm tra điều kiện trước mỗi lần lặp nên có thể không chạy lần nào.",
@@ -531,7 +531,7 @@
     "question_id": "Q-T03-010",
     "topic": "vong-lap",
     "difficulty": "hard",
-    "question_text": "Mô tả nào đúng nhất về “vòng lặp vô hạn” trong JavaScript?",
+    "question_text": "Trong `while (i < 10)`, biến `i` không được thay đổi và ban đầu bằng 0. Mô tả nào giải thích vì sao chương trình có thể không dừng?",
     "options": [
       "Vòng lặp for phù hợp khi cần phần khởi tạo, điều kiện dừng và bước cập nhật rõ ràng.",
       "do...while chạy phần thân ít nhất một lần rồi mới kiểm tra điều kiện.",
@@ -643,7 +643,7 @@
     "question_id": "Q-T04-005",
     "topic": "ham",
     "difficulty": "medium",
-    "question_text": "Mô tả nào đúng nhất về “rest parameter” trong JavaScript?",
+    "question_text": "Hàm `sum(...scores)` nhận số lượng điểm không cố định. Mô tả nào giải thích `scores` bên trong hàm?",
     "options": [
       "return kết thúc hàm và đưa giá trị về nơi gọi; không trả rõ ràng thì kết quả là undefined.",
       "Callback là hàm được truyền cho hàm khác để được gọi trong quá trình xử lý hoặc khi có kết quả.",
@@ -659,7 +659,7 @@
     "question_id": "Q-T04-006",
     "topic": "ham",
     "difficulty": "medium",
-    "question_text": "Mô tả nào đúng nhất về “return” trong JavaScript?",
+    "question_text": "Hàm kiểm tra dùng `return false` khi dữ liệu không hợp lệ và không chạy các lệnh sau đó. Mô tả nào giải thích tác dụng của `return`?",
     "options": [
       "return kết thúc hàm và đưa giá trị về nơi gọi; không trả rõ ràng thì kết quả là undefined.",
       "Closure cho phép hàm ghi nhớ và truy cập môi trường từ vựng nơi nó được tạo.",
@@ -675,7 +675,7 @@
     "question_id": "Q-T04-007",
     "topic": "ham",
     "difficulty": "medium",
-    "question_text": "Mô tả nào đúng nhất về “closure” trong JavaScript?",
+    "question_text": "`createCounter` tạo biến `count` và trả về hàm con; mỗi lần gọi hàm con, giá trị `count` vẫn được giữ. Mô tả nào giải thích hiện tượng này?",
     "options": [
       "Callback là hàm được truyền cho hàm khác để được gọi trong quá trình xử lý hoặc khi có kết quả.",
       "Closure cho phép hàm ghi nhớ và truy cập môi trường từ vựng nơi nó được tạo.",
@@ -691,7 +691,7 @@
     "question_id": "Q-T04-008",
     "topic": "ham",
     "difficulty": "medium",
-    "question_text": "Mô tả nào đúng nhất về “callback” trong JavaScript?",
+    "question_text": "`setTimeout(showMessage, 1000)` nhận hàm `showMessage` để gọi sau. Mô tả nào giải thích vai trò của hàm được truyền vào?",
     "options": [
       "Hàm bậc cao nhận hàm làm đối số hoặc trả về một hàm.",
       "Function declaration được hoisting nên có thể được gọi trước dòng khai báo trong cùng phạm vi.",
@@ -707,7 +707,7 @@
     "question_id": "Q-T04-009",
     "topic": "ham",
     "difficulty": "hard",
-    "question_text": "Mô tả nào đúng nhất về “hàm bậc cao” trong JavaScript?",
+    "question_text": "Hàm `makeMultiplier(factor)` trả về một hàm khác, còn `map(fn)` nhận một hàm để xử lý mảng. Mô tả nào bao quát đặc điểm chung của hai hàm ngoài?",
     "options": [
       "Hàm thuần cho cùng kết quả với cùng đầu vào và không tạo tác dụng phụ bên ngoài.",
       "Function expression gán một hàm vào biến và chỉ dùng được sau khi biến được khởi tạo.",
@@ -723,7 +723,7 @@
     "question_id": "Q-T04-010",
     "topic": "ham",
     "difficulty": "hard",
-    "question_text": "Mô tả nào đúng nhất về “hàm thuần” trong JavaScript?",
+    "question_text": "So sánh `add(a,b) { return a+b; }` với hàm vừa cộng vừa sửa biến toàn cục. Mô tả nào giải thích vì sao hàm đầu có thể là hàm thuần?",
     "options": [
       "Hàm thuần cho cùng kết quả với cùng đầu vào và không tạo tác dụng phụ bên ngoài.",
       "Function declaration được hoisting nên có thể được gọi trước dòng khai báo trong cùng phạm vi.",
@@ -776,7 +776,7 @@
       "Thuộc tính length cho biết số phần tử của mảng.",
       "push thêm phần tử vào cuối mảng, còn pop xóa và trả về phần tử cuối.",
       "slice trả về một mảng mới trong khoảng đã chọn và không thay đổi mảng gốc.",
-      "filter tạo mảng mới chỉ gồm các phần tử làm callback trả về true."
+      "filter tạo mảng mới gồm các phần tử có kết quả callback là giá trị truthy."
     ],
     "correct_option": "A",
     "correct_answer": "Thuộc tính length cho biết số phần tử của mảng.",
@@ -822,7 +822,7 @@
     "question_text": "Mô tả nào đúng nhất về “slice” trong JavaScript?",
     "options": [
       "splice thay đổi mảng gốc bằng cách xóa hoặc chèn phần tử tại vị trí xác định.",
-      "filter tạo mảng mới chỉ gồm các phần tử làm callback trả về true.",
+      "filter tạo mảng mới gồm các phần tử có kết quả callback là giá trị truthy.",
       "sort thay đổi mảng gốc và mặc định so sánh các phần tử theo chuỗi.",
       "slice trả về một mảng mới trong khoảng đã chọn và không thay đổi mảng gốc."
     ],
@@ -835,7 +835,7 @@
     "question_id": "Q-T05-005",
     "topic": "mang",
     "difficulty": "medium",
-    "question_text": "Mô tả nào đúng nhất về “splice” trong JavaScript?",
+    "question_text": "Muốn xóa một bài tại vị trí 2 và cập nhật trực tiếp mảng bài học hiện có. Mô tả nào giải thích phương thức phù hợp?",
     "options": [
       "splice thay đổi mảng gốc bằng cách xóa hoặc chèn phần tử tại vị trí xác định.",
       "map tạo mảng mới bằng cách biến đổi từng phần tử của mảng ban đầu.",
@@ -851,9 +851,9 @@
     "question_id": "Q-T05-006",
     "topic": "mang",
     "difficulty": "medium",
-    "question_text": "Mô tả nào đúng nhất về “map” trong JavaScript?",
+    "question_text": "Từ mảng điểm, cần tạo mảng mới chứa điểm sau khi cộng thêm 1 mà không thay mảng ban đầu. Mô tả nào phù hợp?",
     "options": [
-      "filter tạo mảng mới chỉ gồm các phần tử làm callback trả về true.",
+      "filter tạo mảng mới gồm các phần tử có kết quả callback là giá trị truthy.",
       "map tạo mảng mới bằng cách biến đổi từng phần tử của mảng ban đầu.",
       "find trả về phần tử đầu tiên thỏa điều kiện hoặc undefined nếu không tìm thấy.",
       "push thêm phần tử vào cuối mảng, còn pop xóa và trả về phần tử cuối."
@@ -867,23 +867,23 @@
     "question_id": "Q-T05-007",
     "topic": "mang",
     "difficulty": "medium",
-    "question_text": "Mô tả nào đúng nhất về “filter” trong JavaScript?",
+    "question_text": "Cần tạo mảng mới chỉ gồm học viên có điểm đạt điều kiện. Mô tả nào phù hợp với cách lọc?",
     "options": [
       "reduce gộp các phần tử thành một giá trị thông qua accumulator.",
       "sort thay đổi mảng gốc và mặc định so sánh các phần tử theo chuỗi.",
-      "filter tạo mảng mới chỉ gồm các phần tử làm callback trả về true.",
+      "filter tạo mảng mới gồm các phần tử có kết quả callback là giá trị truthy.",
       "shift xóa phần tử đầu, còn unshift thêm phần tử vào đầu mảng."
     ],
     "correct_option": "C",
-    "correct_answer": "filter tạo mảng mới chỉ gồm các phần tử làm callback trả về true.",
+    "correct_answer": "filter tạo mảng mới gồm các phần tử có kết quả callback là giá trị truthy.",
     "source": "documents/05-mang.md",
-    "explanation": "filter tạo mảng mới chỉ gồm các phần tử làm callback trả về true."
+    "explanation": "filter tạo mảng mới gồm các phần tử có kết quả callback là giá trị truthy."
   },
   {
     "question_id": "Q-T05-008",
     "topic": "mang",
     "difficulty": "medium",
-    "question_text": "Mô tả nào đúng nhất về “reduce” trong JavaScript?",
+    "question_text": "Cần cộng toàn bộ điểm trong mảng thành một tổng duy nhất, cập nhật giá trị tích lũy qua từng phần tử. Mô tả nào phù hợp?",
     "options": [
       "find trả về phần tử đầu tiên thỏa điều kiện hoặc undefined nếu không tìm thấy.",
       "Thuộc tính length cho biết số phần tử của mảng.",
@@ -899,7 +899,7 @@
     "question_id": "Q-T05-009",
     "topic": "mang",
     "difficulty": "hard",
-    "question_text": "Mô tả nào đúng nhất về “find” trong JavaScript?",
+    "question_text": "Trong danh sách có nhiều học viên đạt yêu cầu, cần lấy người đầu tiên; nếu không có thì xử lý `undefined`. Mô tả nào giải thích kết quả mong muốn?",
     "options": [
       "find trả về phần tử đầu tiên thỏa điều kiện hoặc undefined nếu không tìm thấy.",
       "sort thay đổi mảng gốc và mặc định so sánh các phần tử theo chuỗi.",
@@ -915,7 +915,7 @@
     "question_id": "Q-T05-010",
     "topic": "mang",
     "difficulty": "hard",
-    "question_text": "Mô tả nào đúng nhất về “sort” trong JavaScript?",
+    "question_text": "Sau `const sorted = values.sort()`, mảng gốc cũng đổi; đồng thời `[10, 2]` mặc định xếp thành `[10, 2]`. Mô tả nào giải thích cả hai hiện tượng?",
     "options": [
       "Thuộc tính length cho biết số phần tử của mảng.",
       "sort thay đổi mảng gốc và mặc định so sánh các phần tử theo chuỗi.",
@@ -1027,7 +1027,7 @@
     "question_id": "Q-T06-005",
     "topic": "doi-tuong",
     "difficulty": "medium",
-    "question_text": "Mô tả nào đúng nhất về “this” trong JavaScript?",
+    "question_text": "Với `student.show()`, method thông thường đọc `this.name`. Mô tả nào giải thích đối tượng mà `this` trỏ tới trong lời gọi này?",
     "options": [
       "Gán một đối tượng sang biến khác thường sao chép tham chiếu chứ không tạo đối tượng độc lập.",
       "Trong lời gọi object.method(), this của method thông thường thường là object đứng trước dấu chấm.",
@@ -1043,7 +1043,7 @@
     "question_id": "Q-T06-006",
     "topic": "doi-tuong",
     "difficulty": "medium",
-    "question_text": "Mô tả nào đúng nhất về “tham chiếu đối tượng” trong JavaScript?",
+    "question_text": "Sau `const b = a`, sửa `b.name` làm `a.name` đổi theo. Mô tả nào giải thích mối quan hệ giữa hai biến?",
     "options": [
       "Cú pháp {...source} tạo bản sao nông nên đối tượng lồng nhau vẫn có thể dùng chung tham chiếu.",
       "Object.entries trả về mảng các cặp [key, value] của thuộc tính trực tiếp có thể liệt kê.",
@@ -1059,7 +1059,7 @@
     "question_id": "Q-T06-007",
     "topic": "doi-tuong",
     "difficulty": "medium",
-    "question_text": "Mô tả nào đúng nhất về “object spread” trong JavaScript?",
+    "question_text": "Sau `const copy = {...original}`, sửa `copy.profile.name` cũng làm thay đổi `original.profile.name`. Mô tả nào giải thích?",
     "options": [
       "Object destructuring lấy thuộc tính theo tên và có thể đổi tên hoặc đặt giá trị mặc định.",
       "JSON.stringify tạo chuỗi JSON và JSON.parse chuyển chuỗi JSON hợp lệ thành dữ liệu JavaScript.",
@@ -1075,7 +1075,7 @@
     "question_id": "Q-T06-008",
     "topic": "doi-tuong",
     "difficulty": "medium",
-    "question_text": "Mô tả nào đúng nhất về “object destructuring” trong JavaScript?",
+    "question_text": "Với `const {name: displayName = 'Ẩn danh'} = user`, chương trình lấy `name`, đổi tên biến và đặt giá trị dự phòng. Mô tả nào phù hợp?",
     "options": [
       "Object destructuring lấy thuộc tính theo tên và có thể đổi tên hoặc đặt giá trị mặc định.",
       "Object.entries trả về mảng các cặp [key, value] của thuộc tính trực tiếp có thể liệt kê.",
@@ -1091,7 +1091,7 @@
     "question_id": "Q-T06-009",
     "topic": "doi-tuong",
     "difficulty": "hard",
-    "question_text": "Mô tả nào đúng nhất về “Object.entries” trong JavaScript?",
+    "question_text": "Để chuyển các thuộc tính trực tiếp có thể liệt kê của một đối tượng điểm thành các cặp tên–giá trị rồi duyệt chúng, mô tả nào phù hợp?",
     "options": [
       "JSON.stringify tạo chuỗi JSON và JSON.parse chuyển chuỗi JSON hợp lệ thành dữ liệu JavaScript.",
       "Object.entries trả về mảng các cặp [key, value] của thuộc tính trực tiếp có thể liệt kê.",
@@ -1107,7 +1107,7 @@
     "question_id": "Q-T06-010",
     "topic": "doi-tuong",
     "difficulty": "hard",
-    "question_text": "Mô tả nào đúng nhất về “JSON” trong JavaScript?",
+    "question_text": "Ứng dụng cần lưu đối tượng vào chuỗi rồi đọc lại thành dữ liệu JavaScript hợp lệ. Mô tả nào giải thích hai bước chuyển đổi cần dùng?",
     "options": [
       "Object literal dùng cặp ngoặc nhọn để tạo đối tượng gồm các cặp khóa và giá trị.",
       "Cú pháp ngoặc vuông dùng khi tên thuộc tính nằm trong biến hoặc được tạo động.",
@@ -1219,7 +1219,7 @@
     "question_id": "Q-T07-005",
     "topic": "lop-va-huong-doi-tuong",
     "difficulty": "medium",
-    "question_text": "Mô tả nào đúng nhất về “extends” trong JavaScript?",
+    "question_text": "Cần tạo `Admin` từ `User` để dùng lại hành vi của lớp cha. Mô tả nào giải thích quan hệ được khai báo?",
     "options": [
       "super gọi constructor hoặc method của lớp cha; trong constructor lớp con phải gọi trước khi dùng this.",
       "Tên bắt đầu bằng # tạo trường private chỉ truy cập được trong thân class.",
@@ -1235,7 +1235,7 @@
     "question_id": "Q-T07-006",
     "topic": "lop-va-huong-doi-tuong",
     "difficulty": "medium",
-    "question_text": "Mô tả nào đúng nhất về “super” trong JavaScript?",
+    "question_text": "Trong constructor của lớp con, cần khởi tạo phần lớp cha trước khi gán `this.name`. Mô tả nào giải thích thứ tự này?",
     "options": [
       "Thành viên static thuộc về class và được gọi qua tên class thay vì qua instance.",
       "Getter và setter kiểm soát cách đọc hoặc gán một giá trị theo cú pháp thuộc tính.",
@@ -1251,7 +1251,7 @@
     "question_id": "Q-T07-007",
     "topic": "lop-va-huong-doi-tuong",
     "difficulty": "medium",
-    "question_text": "Mô tả nào đúng nhất về “static” trong JavaScript?",
+    "question_text": "Phương thức `Score.isValid(value)` cần được gọi qua tên lớp mà không tạo đối tượng Score. Mô tả nào phù hợp?",
     "options": [
       "Thành viên static thuộc về class và được gọi qua tên class thay vì qua instance.",
       "Tên bắt đầu bằng # tạo trường private chỉ truy cập được trong thân class.",
@@ -1267,7 +1267,7 @@
     "question_id": "Q-T07-008",
     "topic": "lop-va-huong-doi-tuong",
     "difficulty": "medium",
-    "question_text": "Mô tả nào đúng nhất về “private field” trong JavaScript?",
+    "question_text": "Lớp lưu `#password`; mã bên ngoài không được truy cập trực tiếp trường đó. Mô tả nào giải thích phạm vi truy cập?",
     "options": [
       "Getter và setter kiểm soát cách đọc hoặc gán một giá trị theo cú pháp thuộc tính.",
       "Tên bắt đầu bằng # tạo trường private chỉ truy cập được trong thân class.",
@@ -1283,7 +1283,7 @@
     "question_id": "Q-T07-009",
     "topic": "lop-va-huong-doi-tuong",
     "difficulty": "hard",
-    "question_text": "Mô tả nào đúng nhất về “getter và setter” trong JavaScript?",
+    "question_text": "Lớp dùng cú pháp `get total()` để đọc và `set total(value)` để kiểm tra trước khi gán, trong khi bên ngoài vẫn viết `obj.total`. Mô tả nào phù hợp?",
     "options": [
       "instanceof kiểm tra prototype chain của đối tượng có chứa prototype của class hay không.",
       "constructor được gọi khi tạo instance bằng new và thường gán trạng thái ban đầu.",
@@ -1299,7 +1299,7 @@
     "question_id": "Q-T07-010",
     "topic": "lop-va-huong-doi-tuong",
     "difficulty": "hard",
-    "question_text": "Mô tả nào đúng nhất về “instanceof” trong JavaScript?",
+    "question_text": "Sau `class Child extends Parent {}`, kiểm tra `new Child() instanceof Parent` trả về true. Mô tả nào giải thích kết quả dựa vào chuỗi prototype?",
     "options": [
       "class mô tả cách tạo các đối tượng có cùng dữ liệu và hành vi.",
       "Toán tử new tạo instance, liên kết prototype và gọi constructor của class.",
@@ -1411,7 +1411,7 @@
     "question_id": "Q-T08-005",
     "topic": "bat-dong-bo",
     "difficulty": "medium",
-    "question_text": "Mô tả nào đúng nhất về “then catch finally” trong JavaScript?",
+    "question_text": "Một tác vụ Promise cần xử lý dữ liệu khi thành công, ghi lỗi khi thất bại và dọn dẹp ở cả hai trường hợp. Mô tả nào phù hợp?",
     "options": [
       "Hàm có từ khóa async luôn trả về một Promise.",
       "Promise.all chờ tất cả Promise thành công nhưng reject ngay khi một Promise reject.",
@@ -1427,7 +1427,7 @@
     "question_id": "Q-T08-006",
     "topic": "bat-dong-bo",
     "difficulty": "medium",
-    "question_text": "Mô tả nào đúng nhất về “async” trong JavaScript?",
+    "question_text": "Gọi hàm `async function getCount() { return 3; }` mà không `await` nhận được Promise. Mô tả nào giải thích?",
     "options": [
       "Hàm có từ khóa async luôn trả về một Promise.",
       "await chờ một Promise bên trong hàm async và ném lỗi nếu Promise bị từ chối.",
@@ -1443,7 +1443,7 @@
     "question_id": "Q-T08-007",
     "topic": "bat-dong-bo",
     "difficulty": "medium",
-    "question_text": "Mô tả nào đúng nhất về “await” trong JavaScript?",
+    "question_text": "Trong hàm async, `await loadData()` lấy kết quả khi thành công và chuyển lỗi sang `catch` khi Promise bị từ chối. Mô tả nào phù hợp?",
     "options": [
       "Promise.all chờ tất cả Promise thành công nhưng reject ngay khi một Promise reject.",
       "await chờ một Promise bên trong hàm async và ném lỗi nếu Promise bị từ chối.",
@@ -1459,7 +1459,7 @@
     "question_id": "Q-T08-008",
     "topic": "bat-dong-bo",
     "difficulty": "medium",
-    "question_text": "Mô tả nào đúng nhất về “Promise.all” trong JavaScript?",
+    "question_text": "Hai yêu cầu độc lập phải cùng thành công; nếu một yêu cầu thất bại thì toàn bộ thao tác báo lỗi sớm. Mô tả nào phù hợp?",
     "options": [
       "Promise.allSettled chờ tất cả Promise và trả trạng thái của từng tác vụ.",
       "Event loop đưa callback sẵn sàng vào thực thi khi call stack đã trống.",
@@ -1475,7 +1475,7 @@
     "question_id": "Q-T08-009",
     "topic": "bat-dong-bo",
     "difficulty": "hard",
-    "question_text": "Mô tả nào đúng nhất về “Promise.allSettled” trong JavaScript?",
+    "question_text": "Một trang cần chạy ba yêu cầu độc lập, đợi cả yêu cầu thành công lẫn thất bại rồi hiển thị trạng thái từng yêu cầu. Mô tả nào phù hợp?",
     "options": [
       "fetch không tự reject với mã HTTP 404 hoặc 500 nên cần kiểm tra response.ok.",
       "Callback bất đồng bộ là hàm được gọi sau khi một thao tác hoặc thời điểm đã hoàn thành.",
@@ -1491,7 +1491,7 @@
     "question_id": "Q-T08-010",
     "topic": "bat-dong-bo",
     "difficulty": "hard",
-    "question_text": "Mô tả nào đúng nhất về “response.ok” trong JavaScript?",
+    "question_text": "`fetch('/api')` nhận HTTP 500 nhưng vẫn vào nhánh `then`; chương trình phải tự quyết định có ném lỗi hay không. Mô tả nào giải thích hai bước xử lý?",
     "options": [
       "fetch không tự reject với mã HTTP 404 hoặc 500 nên cần kiểm tra response.ok.",
       "Event loop đưa callback sẵn sàng vào thực thi khi call stack đã trống.",
@@ -1603,7 +1603,7 @@
     "question_id": "Q-T09-005",
     "topic": "module",
     "difficulty": "medium",
-    "question_text": "Mô tả nào đúng nhất về “default export” trong JavaScript?",
+    "question_text": "Một file có một giá trị xuất chính; file nhập muốn đặt tên khác cho giá trị đó. Mô tả nào phù hợp?",
     "options": [
       "Mỗi module có tối đa một default export và bên import có thể tự đặt tên.",
       "Trên trình duyệt, thuộc tính type=module cho phép script dùng cú pháp import và export.",
@@ -1619,7 +1619,7 @@
     "question_id": "Q-T09-006",
     "topic": "module",
     "difficulty": "medium",
-    "question_text": "Mô tả nào đúng nhất về “script type module” trong JavaScript?",
+    "question_text": "Trang HTML cần dùng câu lệnh `import` trong một file script chạy trên trình duyệt. Mô tả nào chỉ ra cấu hình liên quan?",
     "options": [
       "Node.js nhận ES module qua đuôi .mjs hoặc package.json có type là module.",
       "Trên trình duyệt, thuộc tính type=module cho phép script dùng cú pháp import và export.",
@@ -1635,7 +1635,7 @@
     "question_id": "Q-T09-007",
     "topic": "module",
     "difficulty": "medium",
-    "question_text": "Mô tả nào đúng nhất về “ES module trong Node.js” trong JavaScript?",
+    "question_text": "Một dự án Node.js cần chạy file dùng cú pháp ES module. Mô tả nào nêu cách khai báo phù hợp?",
     "options": [
       "CommonJS dùng require và module.exports, phổ biến trong nhiều dự án Node.js.",
       "Circular dependency xảy ra khi các module phụ thuộc ngược lại nhau trực tiếp hoặc gián tiếp.",
@@ -1651,7 +1651,7 @@
     "question_id": "Q-T09-008",
     "topic": "module",
     "difficulty": "medium",
-    "question_text": "Mô tả nào đúng nhất về “CommonJS” trong JavaScript?",
+    "question_text": "Trong backend Node.js, một file dùng `module.exports` và file khác dùng `require`. Mô tả nào gọi đúng cơ chế này?",
     "options": [
       "import() trả về Promise và tải module khi chương trình cần đến.",
       "Module chia chương trình thành các file có trách nhiệm rõ và phạm vi riêng.",
@@ -1667,7 +1667,7 @@
     "question_id": "Q-T09-009",
     "topic": "module",
     "difficulty": "hard",
-    "question_text": "Mô tả nào đúng nhất về “dynamic import” trong JavaScript?",
+    "question_text": "Trang chỉ cần tải module biểu đồ khi người dùng mở báo cáo, rồi chờ module tải xong trước khi gọi hàm. Mô tả nào giải thích cơ chế phù hợp?",
     "options": [
       "import() trả về Promise và tải module khi chương trình cần đến.",
       "Circular dependency xảy ra khi các module phụ thuộc ngược lại nhau trực tiếp hoặc gián tiếp.",
@@ -1683,7 +1683,7 @@
     "question_id": "Q-T09-010",
     "topic": "module",
     "difficulty": "hard",
-    "question_text": "Mô tả nào đúng nhất về “circular dependency” trong JavaScript?",
+    "question_text": "Module A nhập B; B lại nhập A trước khi cả hai hoàn tất khởi tạo, gây khó theo dõi trạng thái phụ thuộc. Mô tả nào gọi đúng tình huống này?",
     "options": [
       "Module chia chương trình thành các file có trách nhiệm rõ và phạm vi riêng.",
       "Circular dependency xảy ra khi các module phụ thuộc ngược lại nhau trực tiếp hoặc gián tiếp.",
@@ -1795,7 +1795,7 @@
     "question_id": "Q-T10-005",
     "topic": "dom-va-su-kien",
     "difficulty": "medium",
-    "question_text": "Mô tả nào đúng nhất về “innerHTML” trong JavaScript?",
+    "question_text": "Ứng dụng gán văn bản do người dùng nhập vào `element.innerHTML`. Mô tả nào giải thích vì sao cần kiểm tra dữ liệu trước?",
     "options": [
       "document.createElement tạo một phần tử DOM mới nhưng chưa tự thêm vào trang.",
       "innerHTML phân tích chuỗi thành HTML và có rủi ro chèn mã nếu dùng dữ liệu chưa làm sạch.",
@@ -1811,7 +1811,7 @@
     "question_id": "Q-T10-006",
     "topic": "dom-va-su-kien",
     "difficulty": "medium",
-    "question_text": "Mô tả nào đúng nhất về “createElement” trong JavaScript?",
+    "question_text": "Sau `const item = document.createElement('li')`, trang chưa hiển thị phần tử đó. Mô tả nào giải thích trạng thái của phần tử?",
     "options": [
       "addEventListener đăng ký hàm xử lý sự kiện mà không ghi đè listener khác.",
       "preventDefault ngăn hành vi mặc định của sự kiện như gửi form hoặc mở liên kết.",
@@ -1827,7 +1827,7 @@
     "question_id": "Q-T10-007",
     "topic": "dom-va-su-kien",
     "difficulty": "medium",
-    "question_text": "Mô tả nào đúng nhất về “addEventListener” trong JavaScript?",
+    "question_text": "Một nút cần thêm nhiều hàm xử lý sự kiện độc lập mà không ghi đè hàm đã đăng ký. Mô tả nào phù hợp?",
     "options": [
       "event.target là nơi phát sinh sự kiện, còn currentTarget là phần tử đang chạy listener.",
       "Event delegation đặt listener ở phần tử cha và xử lý sự kiện nổi bọt từ phần tử con.",
@@ -1843,7 +1843,7 @@
     "question_id": "Q-T10-008",
     "topic": "dom-va-su-kien",
     "difficulty": "medium",
-    "question_text": "Mô tả nào đúng nhất về “target và currentTarget” trong JavaScript?",
+    "question_text": "Listener đặt ở danh sách cha nhưng người dùng nhấn nút con. Mô tả nào phân biệt phần tử phát sinh sự kiện và phần tử đang chạy listener?",
     "options": [
       "event.target là nơi phát sinh sự kiện, còn currentTarget là phần tử đang chạy listener.",
       "preventDefault ngăn hành vi mặc định của sự kiện như gửi form hoặc mở liên kết.",
@@ -1859,7 +1859,7 @@
     "question_id": "Q-T10-009",
     "topic": "dom-va-su-kien",
     "difficulty": "hard",
-    "question_text": "Mô tả nào đúng nhất về “preventDefault” trong JavaScript?",
+    "question_text": "Trong listener của form, chương trình cần tự kiểm tra dữ liệu và gửi bằng `fetch` thay vì để trình duyệt tự chuyển trang. Mô tả nào giải thích thao tác ngăn hành vi mặc định?",
     "options": [
       "Event delegation đặt listener ở phần tử cha và xử lý sự kiện nổi bọt từ phần tử con.",
       "preventDefault ngăn hành vi mặc định của sự kiện như gửi form hoặc mở liên kết.",
@@ -1875,7 +1875,7 @@
     "question_id": "Q-T10-010",
     "topic": "dom-va-su-kien",
     "difficulty": "hard",
-    "question_text": "Mô tả nào đúng nhất về “event delegation” trong JavaScript?",
+    "question_text": "Các nút bài học được thêm động sau khi trang tải; cần xử lý nhấp chuột bằng một listener chung ở danh sách cha. Mô tả nào giải thích cách này?",
     "options": [
       "DOM biểu diễn tài liệu HTML thành cây đối tượng mà JavaScript có thể đọc và thay đổi.",
       "querySelectorAll trả NodeList gồm tất cả phần tử khớp selector.",

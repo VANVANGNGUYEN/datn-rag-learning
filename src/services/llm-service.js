@@ -1,4 +1,5 @@
 const { splitIntoSentences, tokenize } = require("../lib/text");
+const { generateGemini } = require("./gemini-service");
 
 function buildContext(retrievedChunks) {
   return retrievedChunks
@@ -85,16 +86,19 @@ function apiEndpoint(baseUrl, route) {
 }
 
 async function requestLlm(question, context, config, options = {}) {
+  if (config.provider === "gemini") return generateGemini(question, context, config.gemini, options);
   const useContext = options.useContext !== false;
-  const systemMessage = useContext
+  const systemMessage = options.comparison
+    ? "Bạn là trợ lý học JavaScript cho sinh viên. Trả lời bằng tiếng Việt, ngắn gọn và dễ hiểu. Khi có ngữ cảnh, chỉ dựa trên ngữ cảnh; nếu không đủ dữ liệu, hãy nói rõ và không tự tạo nguồn."
+    : useContext
     ? [
-        "Bạn là trợ lý học JavaScript cho sinh viên.",
+        "Bạn là trợ lý học tập cho sinh viên.",
         "Chỉ trả lời dựa trên NGỮ CẢNH được cung cấp.",
         "Nếu ngữ cảnh không đủ, hãy nói rõ chưa đủ dữ liệu.",
         "Trả lời bằng tiếng Việt, ngắn gọn, dễ hiểu và không tự tạo nguồn."
       ].join(" ")
     : [
-        "Bạn là trợ lý học JavaScript cho sinh viên.",
+        "Bạn là trợ lý học tập cho sinh viên.",
         "Trả lời bằng kiến thức sẵn có, bằng tiếng Việt, ngắn gọn và dễ hiểu."
       ].join(" ");
   const userContent = useContext
@@ -130,14 +134,16 @@ async function requestLlm(question, context, config, options = {}) {
 
 async function answerQuestion(question, retrievedChunks, config) {
   const context = buildContext(retrievedChunks);
-  const canUseApi = Boolean(config.apiUrl && config.apiKey && config.model);
+  const canUseApi = config.provider === "gemini" || Boolean(config.apiUrl && config.apiKey && config.model);
+  let usage = null;
   const answer = canUseApi
-    ? await requestLlm(question, context, config)
+    ? await requestLlm(question, context, config, { onUsage: value => { usage = value; } })
     : extractiveAnswer(question, retrievedChunks);
 
   return {
     mode: canUseApi ? "llm-api" : "extractive-fallback",
     answer,
+    usage,
     context,
     sources: uniqueSources(retrievedChunks)
   };

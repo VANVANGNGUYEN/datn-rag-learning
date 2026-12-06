@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Hệ thống học tập trực tuyến tích hợp RAG hỗ trợ ôn tập JavaScript.">
-  <title>DATN Learning — Học JavaScript cùng RAG</title>
+  <meta name="description" content="Hệ thống học tập trực tuyến tích hợp RAG hỗ trợ ôn tập theo học liệu.">
+  <title>DATN Learning — Học tập cùng RAG</title>
   <link rel="stylesheet" href="/css/styles.css">
 </head>
 <body>
@@ -17,7 +17,7 @@
       <div class="intro-copy">
         <p class="eyebrow">ĐỒ ÁN TỐT NGHIỆP 2026</p>
         <h1 id="intro-title">Học đúng phần yếu,<br>ôn đúng tài liệu.</h1>
-        <p>Hệ thống học tập JavaScript tích hợp RAG, giúp câu trả lời bám sát học liệu và luôn đi kèm nguồn tham chiếu.</p>
+        <p>Hệ thống học tập trực tuyến tích hợp RAG, hỗ trợ trả lời câu hỏi dựa trên học liệu và cung cấp nguồn tham khảo.</p>
         <div class="intro-features" aria-label="Tính năng chính">
           <div><span>01</span><p>Học liệu được tổ chức theo 10 chủ đề</p></div>
           <div><span>02</span><p>Theo dõi tiến độ theo từng bài học</p></div>
@@ -40,7 +40,7 @@
         <form id="login-form" class="form-stack" novalidate>
           <label>
             <span>Email</span>
-            <input id="login-email" type="email" autocomplete="username" placeholder="hocvien@datn.local" required>
+            <input id="login-email" type="email" autocomplete="username" placeholder="Nhập email của bạn" required>
           </label>
           <label>
             <span>Mật khẩu</span>
@@ -55,14 +55,29 @@
           </button>
         </form>
 
-        <div class="demo-box">
-          <p><strong>Tài khoản demo cục bộ</strong></p>
-          <div class="demo-buttons">
-            <button type="button" data-demo-role="student">Học viên</button>
-            <button type="button" data-demo-role="teacher">Giảng viên</button>
-            <button type="button" data-demo-role="admin">Quản trị</button>
-          </div>
-        </div>
+        <p id="forgot-toggle-line"><button type="button" class="link-button" id="show-forgot-password">Quên mật khẩu?</button></p>
+        <form id="forgot-password-form" class="form-stack" hidden>
+          <label><span>Email đã đăng ký</span><input name="email" type="email" autocomplete="email" required></label>
+          <p id="forgot-password-message" class="muted" role="status"></p>
+          <button class="button button-secondary" type="submit">Gửi liên kết đặt lại</button>
+        </form>
+        <form id="reset-password-form" class="form-stack" hidden>
+          <h3>Đặt lại mật khẩu</h3>
+          <label><span>Mật khẩu mới</span><input name="newPassword" type="password" minlength="8" autocomplete="new-password" required></label>
+          <label><span>Nhập lại mật khẩu mới</span><input name="confirmPassword" type="password" minlength="8" autocomplete="new-password" required></label>
+          <p id="reset-password-error" class="form-error" role="alert"></p>
+          <button class="button button-primary" type="submit">Đặt lại mật khẩu</button>
+        </form>
+
+        <p class="muted" id="register-toggle-line">Chưa có tài khoản? <button type="button" class="link-button" id="show-register">Đăng ký học viên</button></p>
+        <form id="register-form" class="form-stack" hidden>
+          <label><span>Họ và tên</span><input name="fullName" required minlength="2" maxlength="120" autocomplete="name"></label>
+          <label><span>Email</span><input name="email" type="email" required autocomplete="email"></label>
+          <label><span>Mật khẩu (ít nhất 8 ký tự)</span><input name="password" type="password" minlength="8" required autocomplete="new-password"></label>
+          <p id="register-error" class="form-error" role="alert"></p>
+          <button class="button button-primary" type="submit">Tạo tài khoản học viên</button>
+        </form>
+
       </div>
     </main>
   </div>
@@ -76,7 +91,7 @@
       <nav id="main-navigation" class="main-nav" aria-label="Điều hướng chính"></nav>
       <div class="sidebar-note">
         <span class="status-dot"></span>
-        <div><strong>RAG sẵn sàng</strong><small>74 đoạn học liệu</small></div>
+        <div><strong>Học tập theo chủ đề</strong><small>Tra cứu trong học liệu</small></div>
       </div>
       <button id="logout-button" class="logout-button" type="button"><span>↪</span> Đăng xuất</button>
     </aside>
@@ -103,6 +118,14 @@
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/js/core.js" defer></script>
+  <script src="/js/dashboard.js" defer></script>
+  <script src="/js/courses.js" defer></script>
+  <script src="/js/users.js" defer></script>
+  <script src="/js/rag.js" defer></script>
+  <script src="/js/management.js" defer></script>
+  <script src="/js/quiz.js" defer></script>
+  <script src="/js/review.js" defer></script>
   <script src="/js/app.js" defer></script>
 </body>
 </html>

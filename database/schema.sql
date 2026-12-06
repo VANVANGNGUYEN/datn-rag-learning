@@ -238,6 +238,19 @@ CREATE TABLE IF NOT EXISTS attempt_answers (
     FOREIGN KEY (selected_option_id) REFERENCES question_options(option_id) ON DELETE SET NULL
 ) ENGINE=InnoDB;
 
+CREATE TABLE IF NOT EXISTS practice_answers (
+  practice_answer_id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  student_id BIGINT UNSIGNED NOT NULL,
+  question_id BIGINT UNSIGNED NOT NULL,
+  selected_option_id BIGINT UNSIGNED NOT NULL,
+  is_correct BOOLEAN NOT NULL,
+  answered_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_practice_student FOREIGN KEY (student_id) REFERENCES users(user_id) ON DELETE CASCADE,
+  CONSTRAINT fk_practice_question FOREIGN KEY (question_id) REFERENCES question_bank(question_id) ON DELETE RESTRICT,
+  CONSTRAINT fk_practice_option FOREIGN KEY (selected_option_id) REFERENCES question_options(option_id) ON DELETE RESTRICT,
+  INDEX idx_practice_student_question (student_id, question_id, answered_at)
+) ENGINE=InnoDB;
+
 CREATE TABLE IF NOT EXISTS learning_progress (
   progress_id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
   student_id BIGINT UNSIGNED NOT NULL,
@@ -365,4 +378,54 @@ CREATE TABLE IF NOT EXISTS rag_experiment_results (
   CONSTRAINT chk_manual_correctness CHECK (manual_correctness IS NULL OR manual_correctness BETWEEN 0 AND 2),
   CONSTRAINT chk_manual_groundedness CHECK (manual_groundedness IS NULL OR manual_groundedness BETWEEN 0 AND 2),
   CONSTRAINT chk_manual_completeness CHECK (manual_completeness IS NULL OR manual_completeness BETWEEN 0 AND 2)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS chat_conversations (
+  conversation_id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id BIGINT UNSIGNED NOT NULL,
+  title VARCHAR(120) NOT NULL DEFAULT 'Cuộc trò chuyện mới',
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT fk_chat_conversation_user FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE,
+  INDEX idx_chat_user_updated (user_id, updated_at)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS chat_turns (
+  turn_id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  conversation_id BIGINT UNSIGNED NOT NULL,
+  topic_id BIGINT UNSIGNED NULL,
+  question TEXT NOT NULL,
+  answer LONGTEXT NOT NULL,
+  answer_mode VARCHAR(40) NOT NULL,
+  sources_json JSON NOT NULL,
+  feedback ENUM('helpful', 'unhelpful') NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_chat_turn_conversation FOREIGN KEY (conversation_id) REFERENCES chat_conversations(conversation_id) ON DELETE CASCADE,
+  CONSTRAINT fk_chat_turn_topic FOREIGN KEY (topic_id) REFERENCES topics(topic_id) ON DELETE SET NULL,
+  INDEX idx_chat_turn_order (conversation_id, turn_id)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS password_reset_tokens (
+  reset_id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  user_id BIGINT UNSIGNED NOT NULL,
+  token_hash CHAR(64) NOT NULL,
+  expires_at DATETIME NOT NULL,
+  used_at DATETIME NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT uq_password_reset_hash UNIQUE (token_hash),
+  CONSTRAINT fk_password_reset_user FOREIGN KEY (user_id) REFERENCES users(user_id) ON DELETE CASCADE,
+  INDEX idx_password_reset_user (user_id, expires_at)
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS lesson_notes (
+  note_id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+  student_id BIGINT UNSIGNED NOT NULL,
+  lesson_id BIGINT UNSIGNED NOT NULL,
+  content TEXT NOT NULL,
+  is_favorite BOOLEAN NOT NULL DEFAULT FALSE,
+  updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  CONSTRAINT uq_lesson_note_student_lesson UNIQUE (student_id, lesson_id),
+  CONSTRAINT fk_lesson_note_student FOREIGN KEY (student_id) REFERENCES users(user_id) ON DELETE CASCADE,
+  CONSTRAINT fk_lesson_note_lesson FOREIGN KEY (lesson_id) REFERENCES lessons(lesson_id) ON DELETE CASCADE,
+  INDEX idx_lesson_notes_student (student_id, updated_at)
 ) ENGINE=InnoDB;

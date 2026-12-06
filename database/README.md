@@ -1,5 +1,7 @@
 # Khởi tạo MySQL
 
+Nếu đã tạo database trước đó, đăng nhập MySQL bằng tài khoản quản trị rồi chạy `SOURCE E:/datn/database/practice-migration.sql;` để bổ sung bảng lưu lượt luyện tập. Bước này không xóa dữ liệu hiện có.
+
 Yêu cầu: MySQL Server 8.0 trở lên đang chạy.
 
 ## Chạy trong MySQL Command Line Client
@@ -18,7 +20,7 @@ SHOW TABLES;
 Kết quả mong đợi:
 
 - Database `datn_learning` được tạo với bảng mã `utf8mb4`.
-- Có 21 bảng nghiệp vụ và thực nghiệm.
+- Có 22 bảng nghiệp vụ và thực nghiệm.
 - Khóa học `JS_BASIC` và 10 chủ đề được thêm.
 
 ## Tạo tài khoản cho ứng dụng

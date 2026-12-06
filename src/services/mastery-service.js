@@ -14,6 +14,9 @@ function difficultyWeight(difficulty) {
 }
 
 async function recalculateMastery(connection, studentId, courseId) {
+  const [[tableInfo]] = await connection.execute(
+    "SELECT COUNT(*) AS count FROM information_schema.tables WHERE table_schema = DATABASE() AND table_name = 'practice_answers'"
+  );
   const [topicRows] = await connection.execute(
     `SELECT topic_id AS topicId FROM topics WHERE course_id = ? ORDER BY sort_order`,
     [courseId]
@@ -31,6 +34,17 @@ async function recalculateMastery(connection, studentId, courseId) {
        ORDER BY aa.answered_at DESC, aa.answer_id DESC`,
       [courseId, studentId, topic.topicId]
     );
+
+    if (Number(tableInfo.count)) {
+      const [practiceRows] = await connection.execute(
+        `SELECT pa.is_correct AS isCorrect, pa.answered_at AS answeredAt, qb.difficulty,
+                CONCAT('practice-', pa.practice_answer_id) AS attemptId, qb.question_id AS questionId
+         FROM practice_answers pa JOIN question_bank qb ON qb.question_id = pa.question_id
+         WHERE pa.student_id = ? AND qb.topic_id = ?`, [studentId, topic.topicId]
+      );
+      answerRows.push(...practiceRows);
+      answerRows.sort((a, b) => new Date(b.answeredAt) - new Date(a.answeredAt));
+    }
 
     const totalAnswers = answerRows.length;
     const correctAnswers = answerRows.filter(row => Number(row.isCorrect) === 1).length;
