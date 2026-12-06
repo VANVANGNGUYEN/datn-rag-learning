@@ -1,0 +1,3118 @@
+{
+  "experiment_name": "baseline-vs-rag-2026-11-21T07-53-47-805Z",
+  "started_at": "2026-11-21T07:53:47.805Z",
+  "completed_at": "2026-11-21T07:59:17.666Z",
+  "dataset": "test-v2",
+  "evaluated_count": 50,
+  "target_count": 50,
+  "complete": true,
+  "configuration": {
+    "top_k": 3,
+    "chunk_size": 700,
+    "chunk_overlap": 120,
+    "embedding_provider": "api",
+    "embedding_model": "bge-m3",
+    "llm_model": "qwen2.5:3b",
+    "temperature": 0.1,
+    "min_similarity": 0.08,
+    "retrieval_scope": "course-topic",
+    "same_system_prompt": true,
+    "course_code": "JS_BASIC",
+    "allowed_sources_by_topic": {
+      "bien-va-kieu-du-lieu": [
+        "documents/01-bien-va-kieu-du-lieu.md"
+      ],
+      "cau-lenh-dieu-kien": [
+        "documents/02-cau-lenh-dieu-kien.md"
+      ],
+      "vong-lap": [
+        "documents/03-vong-lap.md"
+      ],
+      "ham": [
+        "documents/04-ham.md"
+      ],
+      "mang": [
+        "documents/05-mang.md"
+      ],
+      "doi-tuong": [
+        "documents/06-doi-tuong.md"
+      ],
+      "lop-va-huong-doi-tuong": [
+        "documents/07-lop-va-huong-doi-tuong.md"
+      ],
+      "bat-dong-bo": [
+        "documents/08-bat-dong-bo.md"
+      ],
+      "module": [
+        "documents/09-module.md"
+      ],
+      "dom-va-su-kien": [
+        "documents/10-dom-va-su-kien.md"
+      ]
+    },
+    "scope_note": "Lọc theo chủ đề và các tài liệu đã lập chỉ mục của khóa học trong MySQL, tương ứng phạm vi của website."
+  },
+  "summary": {
+    "baseline_average_token_f1": 0.175984,
+    "rag_average_token_f1": 0.261152,
+    "rag_average_groundedness": 0.624158,
+    "baseline_average_response_ms": 3107,
+    "rag_average_response_ms": 3488,
+    "retrieval_hit_at_k": 1,
+    "retrieval_mrr": 1,
+    "no_context_count": 0
+  },
+  "metric_note": "Token F1 và groundedness là chỉ số trùng từ tự động; không phải tỷ lệ trả lời đúng hay kết luận bám nguồn. Cần chấm thủ công.",
+  "results": [
+    {
+      "test_id": "RT-01-01",
+      "topic": "bien-va-kieu-du-lieu",
+      "question": "Trong JavaScript, “let” có ý nghĩa hoặc hoạt động như thế nào?",
+      "gold_answer": "let khai báo biến có phạm vi khối và cho phép gán lại giá trị.",
+      "gold_source": "documents/01-bien-va-kieu-du-lieu.md",
+      "baseline": {
+        "answer": "Trong JavaScript, từ khóa \"let\" được sử dụng để声明和初始化局部变量。与\"var\"不同的是，\"let\"只能在声明它的代码块内访问，这有助于避免变量冲突和意外的行为。",
+        "response_time_ms": 1430,
+        "token_f1": 0.125
+      },
+      "rag": {
+        "answer": "Trong JavaScript, `let` hoạt động như một từ khóa để khai báo biến. `let` có phạm vi khối, nghĩa là biến chỉ tồn tại trong khối mà nó được khai báo. `let` cũng cho phép gán lại giá trị cho biến đó. Điều này khác với `var`, trong đó biến có phạm vi toàn cục hoặc phạm vi hàm, và không cho phép gán lại giá trị.",
+        "response_time_ms": 2207,
+        "token_f1": 0.423077,
+        "groundedness": 0.829268,
+        "mode": "llm-rag",
+        "retrieval_hit": true,
+        "retrieval_rank": 1,
+        "all_retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/01-bien-va-kieu-du-lieu.md",
+            "heading": "Khai báo biến với let, const và var",
+            "score": 0.626119
+          },
+          {
+            "position": 2,
+            "source": "documents/01-bien-va-kieu-du-lieu.md",
+            "heading": "Kiểu dữ liệu nguyên thủy",
+            "score": 0.60946
+          },
+          {
+            "position": 3,
+            "source": "documents/01-bien-va-kieu-du-lieu.md",
+            "heading": "Phạm vi của biến",
+            "score": 0.580005
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/01-bien-va-kieu-du-lieu.md",
+            "heading": "Khai báo biến với let, const và var",
+            "score": 0.626119
+          },
+          {
+            "position": 2,
+            "source": "documents/01-bien-va-kieu-du-lieu.md",
+            "heading": "Kiểu dữ liệu nguyên thủy",
+            "score": 0.60946
+          },
+          {
+            "position": 3,
+            "source": "documents/01-bien-va-kieu-du-lieu.md",
+            "heading": "Phạm vi của biến",
+            "score": 0.580005
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "RT-01-02",
+      "topic": "bien-va-kieu-du-lieu",
+      "question": "Trong JavaScript, “var” có ý nghĩa hoặc hoạt động như thế nào?",
+      "gold_answer": "var có phạm vi hàm, cho phép khai báo lại và thường được hạn chế trong mã JavaScript hiện đại.",
+      "gold_source": "documents/01-bien-va-kieu-du-lieu.md",
+      "baseline": {
+        "answer": "Trong JavaScript, từ khóa \"var\" được sử dụng để声明和声明局部变量。使用var声明的变量是局部变量，意味着它们只在声明它们的函数或块作用域内可见和可访问。",
+        "response_time_ms": 1383,
+        "token_f1": 0.117647
+      },
+      "rag": {
+        "answer": "Trong JavaScript, biến khai báo bằng `var` có phạm vi toàn cục (tức là có thể sử dụng ở bất kỳ đâu trong mã) và cho phép khai báo lại. Tuy nhiên, mã hiện đại thường hạn chế sử dụng `var` vì nó có cơ chế hoisting và có thể gây ra lỗi nếu không cẩn thận.",
+        "response_time_ms": 2071,
+        "token_f1": 0.425532,
+        "groundedness": 0.647059,
+        "mode": "llm-rag",
+        "retrieval_hit": true,
+        "retrieval_rank": 1,
+        "all_retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/01-bien-va-kieu-du-lieu.md",
+            "heading": "Khai báo biến với let, const và var",
+            "score": 0.618695
+          },
+          {
+            "position": 2,
+            "source": "documents/01-bien-va-kieu-du-lieu.md",
+            "heading": "Kiểu dữ liệu nguyên thủy",
+            "score": 0.582126
+          },
+          {
+            "position": 3,
+            "source": "documents/01-bien-va-kieu-du-lieu.md",
+            "heading": "Phạm vi của biến",
+            "score": 0.552342
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/01-bien-va-kieu-du-lieu.md",
+            "heading": "Khai báo biến với let, const và var",
+            "score": 0.618695
+          },
+          {
+            "position": 2,
+            "source": "documents/01-bien-va-kieu-du-lieu.md",
+            "heading": "Kiểu dữ liệu nguyên thủy",
+            "score": 0.582126
+          },
+          {
+            "position": 3,
+            "source": "documents/01-bien-va-kieu-du-lieu.md",
+            "heading": "Phạm vi của biến",
+            "score": 0.552342
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "RT-01-03",
+      "topic": "bien-va-kieu-du-lieu",
+      "question": "Trong JavaScript, “kiểu nguyên thủy” có ý nghĩa hoặc hoạt động như thế nào?",
+      "gold_answer": "Các kiểu nguyên thủy gồm string, number, boolean, undefined, null, bigint và symbol.",
+      "gold_source": "documents/01-bien-va-kieu-du-lieu.md",
+      "baseline": {
+        "answer": "Trong JavaScript, “kiểu nguyên thủy” là những kiểu dữ liệu như số (number), chuỗi (string), và số thực (boolean). Chúng hoạt động như sau:\n\n- Số (number): Sử dụng để lưu trữ các số nguyên và số thập phân.\n- Chuỗi (string): Sử dụng để lưu trữ chuỗi ký tự.\n- Số thực (boolean): Sử dụng để lưu trữ hai giá trị: true hoặc false.\n\nKiểu nguyên thủy này không cần phải được định nghĩa trước khi sử dụng, và chúng có các phương thức và thuộc tính riêng biệt.",
+        "response_time_ms": 3063,
+        "token_f1": 0.176471
+      },
+      "rag": {
+        "answer": "Trong JavaScript, kiểu nguyên thủy bao gồm các kiểu như `string`, `number`, `boolean`, `undefined`, `null`, `bigint`, và `symbol`. Chúng hoạt động như những giá trị không tham chiếu, nghĩa là khi bạn tạo một kiểu nguyên thủy, bạn đang tạo một bản sao của giá trị đó. Điều này có nghĩa là nếu bạn thay đổi giá trị của một kiểu nguyên thủy, bạn sẽ không thay đổi giá trị gốc. Ví dụ, trong đoạn code bạn đưa ra, `message` chỉ tồn tại trong khối `if` và không tồn tại ngoài khối đó, do đó không thể truy cập đến nó sau khi khối `if` kết thúc.",
+        "response_time_ms": 5018,
+        "token_f1": 0.271605,
+        "groundedness": 0.6,
+        "mode": "llm-rag",
+        "retrieval_hit": true,
+        "retrieval_rank": 1,
+        "all_retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/01-bien-va-kieu-du-lieu.md",
+            "heading": "Kiểu dữ liệu nguyên thủy",
+            "score": 0.631758
+          },
+          {
+            "position": 2,
+            "source": "documents/01-bien-va-kieu-du-lieu.md",
+            "heading": "Giá trị và tham chiếu",
+            "score": 0.520552
+          },
+          {
+            "position": 3,
+            "source": "documents/01-bien-va-kieu-du-lieu.md",
+            "heading": "typeof, NaN và chuyển kiểu",
+            "score": 0.515344
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/01-bien-va-kieu-du-lieu.md",
+            "heading": "Kiểu dữ liệu nguyên thủy",
+            "score": 0.631758
+          },
+          {
+            "position": 2,
+            "source": "documents/01-bien-va-kieu-du-lieu.md",
+            "heading": "Giá trị và tham chiếu",
+            "score": 0.520552
+          },
+          {
+            "position": 3,
+            "source": "documents/01-bien-va-kieu-du-lieu.md",
+            "heading": "typeof, NaN và chuyển kiểu",
+            "score": 0.515344
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "RT-01-04",
+      "topic": "bien-va-kieu-du-lieu",
+      "question": "Trong JavaScript, “null” có ý nghĩa hoặc hoạt động như thế nào?",
+      "gold_answer": "null là giá trị được gán chủ động để biểu diễn không có dữ liệu.",
+      "gold_source": "documents/01-bien-va-kieu-du-lieu.md",
+      "baseline": {
+        "answer": "Trong JavaScript, \"null\" là một giá trị được sử dụng để chỉ một biến chưa được khởi tạo, hoặc một giá trị đã được đặt thành null. Nó khác với undefined, vì undefined chỉ đơn giản là không có giá trị.",
+        "response_time_ms": 1437,
+        "token_f1": 0.193548
+      },
+      "rag": {
+        "answer": "Trong JavaScript, `null` thường được sử dụng để biểu diễn không có dữ liệu hoặc một giá trị đã được gán nhưng sau đó đã được gán lại thành `null`. Lập trình viên chủ động sử dụng `null` khi muốn biểu thị rằng một biến không có giá trị. `typeof null` trả về `\"object\"`, mặc dù `null` không phải là một đối tượng.",
+        "response_time_ms": 4711,
+        "token_f1": 0.355556,
+        "groundedness": 0.833333,
+        "mode": "llm-rag",
+        "retrieval_hit": true,
+        "retrieval_rank": 1,
+        "all_retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/01-bien-va-kieu-du-lieu.md",
+            "heading": "Kiểu dữ liệu nguyên thủy",
+            "score": 0.642158
+          },
+          {
+            "position": 2,
+            "source": "documents/01-bien-va-kieu-du-lieu.md",
+            "heading": "typeof, NaN và chuyển kiểu",
+            "score": 0.574531
+          },
+          {
+            "position": 3,
+            "source": "documents/01-bien-va-kieu-du-lieu.md",
+            "heading": "Khai báo biến với let, const và var",
+            "score": 0.520535
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/01-bien-va-kieu-du-lieu.md",
+            "heading": "Kiểu dữ liệu nguyên thủy",
+            "score": 0.642158
+          },
+          {
+            "position": 2,
+            "source": "documents/01-bien-va-kieu-du-lieu.md",
+            "heading": "typeof, NaN và chuyển kiểu",
+            "score": 0.574531
+          },
+          {
+            "position": 3,
+            "source": "documents/01-bien-va-kieu-du-lieu.md",
+            "heading": "Khai báo biến với let, const và var",
+            "score": 0.520535
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "RT-01-05",
+      "topic": "bien-va-kieu-du-lieu",
+      "question": "Trong JavaScript, “so sánh nghiêm ngặt” có ý nghĩa hoặc hoạt động như thế nào?",
+      "gold_answer": "Toán tử === so sánh cả giá trị và kiểu mà không tự chuyển kiểu trước khi so sánh.",
+      "gold_source": "documents/01-bien-va-kieu-du-lieu.md",
+      "baseline": {
+        "answer": "Trong JavaScript, \"so sánh nghiêm ngặt\" thường được biểu hiện thông qua toán tử `===` và `!==`. \n\n- `===` (so sánh giá trị và kiểu dữ liệu) sẽ trả về `true` nếu giá trị và kiểu dữ liệu của hai đối tượng là giống nhau.\n- `!==` (không so sánh giá trị và kiểu dữ liệu) sẽ trả về `true` nếu giá trị hoặc kiểu dữ liệu của hai đối tượng không giống nhau.\n\nVí dụ:\n```javascript\nconsole.log(5 === 5); // true\nconsole.log(5 === \"5\"); // false\nconsole.log(5 !== 5); // false\nconsole.log(5 !== \"5\"); // true\n```\n\nĐây là cách mà so sánh nghiêm ngặt hoạt động trong JavaScript.",
+        "response_time_ms": 4413,
+        "token_f1": 0.227848
+      },
+      "rag": {
+        "answer": "Trong JavaScript, \"so sánh nghiêm ngặt\" được biểu hiện bằng toán tử `===` và `!==`. Chúng so sánh cả giá trị và kiểu dữ liệu của hai đối tượng. Nếu cả giá trị và kiểu đều giống nhau, thì `===` sẽ trả về `true`. Ngược lại, nếu bất kỳ giá trị nào khác cũng không giống nhau, `===` sẽ trả về `false`. Ngược lại, `!==` sẽ trả về `true` nếu cả giá trị và kiểu đều khác nhau.",
+        "response_time_ms": 3781,
+        "token_f1": 0.264706,
+        "groundedness": 0.509091,
+        "mode": "llm-rag",
+        "retrieval_hit": true,
+        "retrieval_rank": 1,
+        "all_retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/01-bien-va-kieu-du-lieu.md",
+            "heading": "Kiểu dữ liệu nguyên thủy",
+            "score": 0.510698
+          },
+          {
+            "position": 2,
+            "source": "documents/01-bien-va-kieu-du-lieu.md",
+            "heading": "typeof, NaN và chuyển kiểu",
+            "score": 0.492923
+          },
+          {
+            "position": 3,
+            "source": "documents/01-bien-va-kieu-du-lieu.md",
+            "heading": "So sánh và chuỗi mẫu",
+            "score": 0.461377
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/01-bien-va-kieu-du-lieu.md",
+            "heading": "Kiểu dữ liệu nguyên thủy",
+            "score": 0.510698
+          },
+          {
+            "position": 2,
+            "source": "documents/01-bien-va-kieu-du-lieu.md",
+            "heading": "typeof, NaN và chuyển kiểu",
+            "score": 0.492923
+          },
+          {
+            "position": 3,
+            "source": "documents/01-bien-va-kieu-du-lieu.md",
+            "heading": "So sánh và chuỗi mẫu",
+            "score": 0.461377
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "RT-02-01",
+      "topic": "cau-lenh-dieu-kien",
+      "question": "Trong JavaScript, “if” có ý nghĩa hoặc hoạt động như thế nào?",
+      "gold_answer": "if chạy khối lệnh khi biểu thức điều kiện được chuyển thành true.",
+      "gold_source": "documents/02-cau-lenh-dieu-kien.md",
+      "baseline": {
+        "answer": "Trong JavaScript, \"if\" là một câu lệnh điều kiện. Nó cho phép thực hiện một đoạn mã nhất định chỉ khi điều kiện bên trong \"if\" là true. Nếu điều kiện là false, đoạn mã bên trong \"if\" sẽ không được thực thi. Ví dụ: nếu một số là dương, bạn có thể thực hiện một số hành động.",
+        "response_time_ms": 2065,
+        "token_f1": 0.25
+      },
+      "rag": {
+        "answer": "Trong JavaScript, `if` hoạt động như một câu lệnh điều kiện. Nó sẽ chạy một khối lệnh (những dòng code được nhau dấu bằng `{}`) chỉ khi biểu thức điều kiện (bằng `if (score >= 8.5) {`) có giá trị là `true`. Nếu biểu thức điều kiện không đúng, `if` sẽ bỏ qua khối lệnh và đi đến `else if` hoặc `else` nếu có.",
+        "response_time_ms": 2409,
+        "token_f1": 0.375,
+        "groundedness": 0.675676,
+        "mode": "llm-rag",
+        "retrieval_hit": true,
+        "retrieval_rank": 1,
+        "all_retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/02-cau-lenh-dieu-kien.md",
+            "heading": "if, else if và else",
+            "score": 0.691891
+          },
+          {
+            "position": 2,
+            "source": "documents/02-cau-lenh-dieu-kien.md",
+            "heading": "Optional chaining và guard clause",
+            "score": 0.576768
+          },
+          {
+            "position": 3,
+            "source": "documents/02-cau-lenh-dieu-kien.md",
+            "heading": "Giá trị truthy và falsy",
+            "score": 0.574697
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/02-cau-lenh-dieu-kien.md",
+            "heading": "if, else if và else",
+            "score": 0.691891
+          },
+          {
+            "position": 2,
+            "source": "documents/02-cau-lenh-dieu-kien.md",
+            "heading": "Optional chaining và guard clause",
+            "score": 0.576768
+          },
+          {
+            "position": 3,
+            "source": "documents/02-cau-lenh-dieu-kien.md",
+            "heading": "Giá trị truthy và falsy",
+            "score": 0.574697
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "RT-02-02",
+      "topic": "cau-lenh-dieu-kien",
+      "question": "Trong JavaScript, “truthy” có ý nghĩa hoặc hoạt động như thế nào?",
+      "gold_answer": "Giá trị truthy là giá trị được chuyển thành true khi đặt trong ngữ cảnh boolean.",
+      "gold_source": "documents/02-cau-lenh-dieu-kien.md",
+      "baseline": {
+        "answer": "Trong JavaScript, \"truthy\" đề cập đến các giá trị mà khi kiểm tra bằng toán tử `!!` (double negation) sẽ trở thành `true`. Các giá trị \"truthy\" bao gồm:\n\n1. `true`\n2. `false`\n3. Các số nguyên khác nhau (không phải là 0)\n4. Các chuỗi không rỗng\n5. Các đối tượng\n6. Các mảng\n\nCác giá trị \"falsy\" bao gồm:\n- `null`\n- `undefined`\n- `0`\n- `NaN`\n- `false`\n- Rỗng chuỗi `\"\"`\n- Rỗng mảng `[]`\n- Rỗng đối tượng `{}`",
+        "response_time_ms": 3918,
+        "token_f1": 0.215385
+      },
+      "rag": {
+        "answer": "Trong JavaScript, một giá trị được coi là \"truthy\" nếu nó có ý nghĩa logic là \"thật\" trong một điều kiện hoặc biểu thức. Các giá trị thường được coi là \"truthy\" bao gồm mọi giá trị khác là `false`, `0`, `-0`, `0n`, chuỗi rỗng, `null`, `undefined`, và `NaN`. Ngược lại, các giá trị được coi là \"falsy\" bao gồm `false`, `0`, `-0`, `0n`, chuỗi rỗng, `null`, `undefined`, và `NaN`.",
+        "response_time_ms": 4647,
+        "token_f1": 0.178571,
+        "groundedness": 0.681818,
+        "mode": "llm-rag",
+        "retrieval_hit": true,
+        "retrieval_rank": 1,
+        "all_retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/02-cau-lenh-dieu-kien.md",
+            "heading": "Toán tử logic",
+            "score": 0.543795
+          },
+          {
+            "position": 2,
+            "source": "documents/02-cau-lenh-dieu-kien.md",
+            "heading": "Giá trị truthy và falsy",
+            "score": 0.534903
+          },
+          {
+            "position": 3,
+            "source": "documents/02-cau-lenh-dieu-kien.md",
+            "heading": "switch",
+            "score": 0.447186
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/02-cau-lenh-dieu-kien.md",
+            "heading": "Toán tử logic",
+            "score": 0.543795
+          },
+          {
+            "position": 2,
+            "source": "documents/02-cau-lenh-dieu-kien.md",
+            "heading": "Giá trị truthy và falsy",
+            "score": 0.534903
+          },
+          {
+            "position": 3,
+            "source": "documents/02-cau-lenh-dieu-kien.md",
+            "heading": "switch",
+            "score": 0.447186
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "RT-02-03",
+      "topic": "cau-lenh-dieu-kien",
+      "question": "Trong JavaScript, “toán tử &&” có ý nghĩa hoặc hoạt động như thế nào?",
+      "gold_answer": "Toán tử && trả toán hạng falsy đầu tiên hoặc toán hạng cuối nếu tất cả đều truthy.",
+      "gold_source": "documents/02-cau-lenh-dieu-kien.md",
+      "baseline": {
+        "answer": "Trong JavaScript, toán tử \"&&\" được gọi là toán tử AND. Nó hoạt động như một phép kiểm tra: nếu cả hai biểu thức bên trái và bên phải đều là true thì kết quả mới là true. Nếu bất kỳ một trong hai biểu thức nào là false, kết quả sẽ là false.",
+        "response_time_ms": 1801,
+        "token_f1": 0.238095
+      },
+      "rag": {
+        "answer": "Toán tử `&&` trong JavaScript hoạt động như sau: nó sẽ kiểm tra giá trị của toán hạng đầu tiên. Nếu nó là `false` hoặc `null`, `undefined`, `0`, `0n` (loại số BigInt), `\"\"` (chuỗi rỗng), `[]` (mảng rỗng), `{}` (mассив rỗng), hoặc `falsey` khác, thì nó sẽ không kiểm tra toán hạng tiếp theo và sẽ trả về giá trị `false`. Nếu toán hạng đầu tiên là `true` hoặc không `falsey`, nó sẽ tiếp tục kiểm tra toán hạng tiếp theo. Nếu cả hai toán hạng đều là `true`, `&&` sẽ trả về `true`. Nếu không, nó sẽ trả về giá trị `false` của toán hạng cuối cùng.",
+        "response_time_ms": 6564,
+        "token_f1": 0.258824,
+        "groundedness": 0.619718,
+        "mode": "llm-rag",
+        "retrieval_hit": true,
+        "retrieval_rank": 1,
+        "all_retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/02-cau-lenh-dieu-kien.md",
+            "heading": "Toán tử logic",
+            "score": 0.610033
+          },
+          {
+            "position": 2,
+            "source": "documents/02-cau-lenh-dieu-kien.md",
+            "heading": "Toán tử ba ngôi",
+            "score": 0.552717
+          },
+          {
+            "position": 3,
+            "source": "documents/02-cau-lenh-dieu-kien.md",
+            "heading": "Optional chaining và guard clause",
+            "score": 0.497155
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/02-cau-lenh-dieu-kien.md",
+            "heading": "Toán tử logic",
+            "score": 0.610033
+          },
+          {
+            "position": 2,
+            "source": "documents/02-cau-lenh-dieu-kien.md",
+            "heading": "Toán tử ba ngôi",
+            "score": 0.552717
+          },
+          {
+            "position": 3,
+            "source": "documents/02-cau-lenh-dieu-kien.md",
+            "heading": "Optional chaining và guard clause",
+            "score": 0.497155
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "RT-02-04",
+      "topic": "cau-lenh-dieu-kien",
+      "question": "Trong JavaScript, “toán tử ??” có ý nghĩa hoặc hoạt động như thế nào?",
+      "gold_answer": "Toán tử ?? chỉ lấy vế phải khi vế trái là null hoặc undefined.",
+      "gold_source": "documents/02-cau-lenh-dieu-kien.md",
+      "baseline": {
+        "answer": "Trong JavaScript, toán tử \"??\" được gọi là toán tử gán không có lỗi (nullish coalescing operator). Nó hoạt động như sau:\n\n- Nếu cả hai operand (biến bên trái và bên phải) đều là null hoặc undefined, toán tử sẽ trả về null.\n- Nếu một trong hai operand không phải là null hoặc undefined, toán tử sẽ trả về giá trị của operand đó.\n\nVí dụ:\n```javascript\nlet a = null;\nlet b = undefined;\n\nlet result = a ?? \"Không có giá trị\";\nconsole.log(result); // Kết quả sẽ là \"Không có giá trị\"\n\nresult = b ?? \"Không có giá trị\";\nconsole.log(result); // Kết quả sẽ là \"Không có giá trị\"\n```\n\nĐây là một cách để kiểm tra một giá trị và sử dụng một giá trị mặc định nếu giá trị đó là null hoặc undefined.",
+        "response_time_ms": 4737,
+        "token_f1": 0.153846
+      },
+      "rag": {
+        "answer": "Toán tử `??` trong JavaScript dùng để kiểm tra giá trị bên trái. Nếu giá trị bên trái là `null` hoặc `undefined`, toán tử sẽ trả về giá trị bên phải. Nếu giá trị bên trái là một giá trị khác (bao gồm cả số, chuỗi, boolean, và đối tượng), toán tử sẽ trả về giá trị bên trái. Đây là một cách để đảm bảo rằng nếu một giá trị không được xác định, bạn vẫn có một giá trị rõ ràng để sử dụng trong code.",
+        "response_time_ms": 2964,
+        "token_f1": 0.153846,
+        "groundedness": 0.534483,
+        "mode": "llm-rag",
+        "retrieval_hit": true,
+        "retrieval_rank": 1,
+        "all_retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/02-cau-lenh-dieu-kien.md",
+            "heading": "Toán tử logic",
+            "score": 0.597575
+          },
+          {
+            "position": 2,
+            "source": "documents/02-cau-lenh-dieu-kien.md",
+            "heading": "Toán tử ba ngôi",
+            "score": 0.578891
+          },
+          {
+            "position": 3,
+            "source": "documents/02-cau-lenh-dieu-kien.md",
+            "heading": "Optional chaining và guard clause",
+            "score": 0.523228
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/02-cau-lenh-dieu-kien.md",
+            "heading": "Toán tử logic",
+            "score": 0.597575
+          },
+          {
+            "position": 2,
+            "source": "documents/02-cau-lenh-dieu-kien.md",
+            "heading": "Toán tử ba ngôi",
+            "score": 0.578891
+          },
+          {
+            "position": 3,
+            "source": "documents/02-cau-lenh-dieu-kien.md",
+            "heading": "Optional chaining và guard clause",
+            "score": 0.523228
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "RT-02-05",
+      "topic": "cau-lenh-dieu-kien",
+      "question": "Trong JavaScript, “toán tử ba ngôi” có ý nghĩa hoặc hoạt động như thế nào?",
+      "gold_answer": "Toán tử điều kiện có dạng condition ? valueIfTrue : valueIfFalse và phù hợp cho lựa chọn ngắn.",
+      "gold_source": "documents/02-cau-lenh-dieu-kien.md",
+      "baseline": {
+        "answer": "Toán tử ba ngôi trong JavaScript thường được sử dụng để kiểm tra điều kiện và trả về một trong hai giá trị dựa trên điều kiện đó. Nó hoạt động như sau: \n\n```javascript\n(condition) ? valueIfTrue : valueIfFalse;\n```\n\nTrong đó, `condition` là điều kiện mà bạn muốn kiểm tra. Nếu `condition` là `true`, thì `valueIfTrue` sẽ được trả về, nếu `condition` là `false`, thì `valueIfFalse` sẽ được trả về. Ví dụ:\n\n```javascript\nlet age = 20;\nlet message = (age >= 18) ? \"Bạn đủ tuổi đi học\" : \"Bạn chưa đủ tuổi đi học\";\nconsole.log(message); // Kết quả sẽ là \"Bạn đủ tuổi đi học\"\n```\n\nTrong ví dụ trên, nếu `age` lớn hơn hoặc bằng 18, thì `message` sẽ là \"Bạn đủ tuổi đi học\". Nếu `age` nhỏ hơn 18, thì `message` sẽ là \"Bạn chưa đủ tuổi đi học\".",
+        "response_time_ms": 5757,
+        "token_f1": 0.118812
+      },
+      "rag": {
+        "answer": "Toán tử ba ngôi trong JavaScript (hay còn gọi là toán tử gán ba ngôi) hoạt động như sau: \n\n- Nó có ba phần: điều kiện, giá trị nếu đúng và giá trị nếu sai.\n- Nếu điều kiện là `true`, thì nó sẽ trả về giá trị nếu đúng.\n- Nếu điều kiện là `false`, thì nó sẽ trả về giá trị nếu sai.\n- Toán tử này thường được sử dụng để gán giá trị cho biến dựa trên điều kiện.\n\nVí dụ: `let status = score >= 5 ? \"Đạt\" : \"Chưa đạt\";` sẽ gán \"Đạt\" cho `status` nếu `score` >= 5, và \"Chưa đạt\" nếu không.",
+        "response_time_ms": 4002,
+        "token_f1": 0.078947,
+        "groundedness": 0.609375,
+        "mode": "llm-rag",
+        "retrieval_hit": true,
+        "retrieval_rank": 1,
+        "all_retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/02-cau-lenh-dieu-kien.md",
+            "heading": "Toán tử ba ngôi",
+            "score": 0.545746
+          },
+          {
+            "position": 2,
+            "source": "documents/02-cau-lenh-dieu-kien.md",
+            "heading": "Optional chaining và guard clause",
+            "score": 0.50589
+          },
+          {
+            "position": 3,
+            "source": "documents/02-cau-lenh-dieu-kien.md",
+            "heading": "Toán tử logic",
+            "score": 0.45372
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/02-cau-lenh-dieu-kien.md",
+            "heading": "Toán tử ba ngôi",
+            "score": 0.545746
+          },
+          {
+            "position": 2,
+            "source": "documents/02-cau-lenh-dieu-kien.md",
+            "heading": "Optional chaining và guard clause",
+            "score": 0.50589
+          },
+          {
+            "position": 3,
+            "source": "documents/02-cau-lenh-dieu-kien.md",
+            "heading": "Toán tử logic",
+            "score": 0.45372
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "RT-03-01",
+      "topic": "vong-lap",
+      "question": "Trong JavaScript, “for” có ý nghĩa hoặc hoạt động như thế nào?",
+      "gold_answer": "Vòng lặp for phù hợp khi cần phần khởi tạo, điều kiện dừng và bước cập nhật rõ ràng.",
+      "gold_source": "documents/03-vong-lap.md",
+      "baseline": {
+        "answer": "Trong JavaScript, vòng lặp \"for\" cho phép bạn lặp lại một đoạn mã một số lần nhất định. Nó có cấu trúc thông thường là:\n\nfor (bắt đầu; điều kiện; bước nhảy) {\n   // đoạn mã cần lặp lại\n}\n\n- Bắt đầu: Đặt giá trị ban đầu của biến lặp.\n- Điều kiện: Đảm bảo vòng lặp tiếp tục chạy khi điều kiện là true.\n- Bước nhảy: Đặt giá trị mới cho biến lặp trong mỗi vòng lặp.\n\nVí dụ đơn giản:\n\nfor (let i = 0; i < 5; i++) {\n   console.log(i);\n}\n\nTrong ví dụ này, biến i bắt đầu từ 0, tăng 1 mỗi lần lặp và lặp cho đến khi i < 5. Kết quả sẽ in ra các số từ 0 đến 4.",
+        "response_time_ms": 4903,
+        "token_f1": 0.138614
+      },
+      "rag": {
+        "answer": "Trong JavaScript, vòng lặp `for` được sử dụng để lặp qua một đoạn mã một số lần nhất định. Bạn chỉ cần chỉ định khởi tạo, điều kiện dừng và bước cập nhật trong cùng một dòng. Ví dụ: `for (let index = 0; index < lessons.length; index += 1) { console.log(lessons[index]); }`. Đây là lựa chọn tốt khi bạn biết rõ cách khởi tạo, điều kiện dừng và bước cập nhật vòng lặp.",
+        "response_time_ms": 2729,
+        "token_f1": 0.34375,
+        "groundedness": 0.673469,
+        "mode": "llm-rag",
+        "retrieval_hit": true,
+        "retrieval_rank": 1,
+        "all_retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/03-vong-lap.md",
+            "heading": "Vòng lặp for",
+            "score": 0.657092
+          },
+          {
+            "position": 2,
+            "source": "documents/03-vong-lap.md",
+            "heading": "Chọn vòng lặp",
+            "score": 0.602474
+          },
+          {
+            "position": 3,
+            "source": "documents/03-vong-lap.md",
+            "heading": "for...of và for...in",
+            "score": 0.592303
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/03-vong-lap.md",
+            "heading": "Vòng lặp for",
+            "score": 0.657092
+          },
+          {
+            "position": 2,
+            "source": "documents/03-vong-lap.md",
+            "heading": "Chọn vòng lặp",
+            "score": 0.602474
+          },
+          {
+            "position": 3,
+            "source": "documents/03-vong-lap.md",
+            "heading": "for...of và for...in",
+            "score": 0.592303
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "RT-03-02",
+      "topic": "vong-lap",
+      "question": "Trong JavaScript, “do...while” có ý nghĩa hoặc hoạt động như thế nào?",
+      "gold_answer": "do...while chạy phần thân ít nhất một lần rồi mới kiểm tra điều kiện.",
+      "gold_source": "documents/03-vong-lap.md",
+      "baseline": {
+        "answer": "\"do...while\" trong JavaScript hoạt động như một vòng lặp mà nó sẽ thực hiện lệnh trong vòng lặp một số lần, bắt đầu từ lần đầu tiên cho đến khi điều kiện lặp không còn đúng. Điều quan trọng là lệnh trong vòng lặp này sẽ luôn được thực hiện ít nhất một lần, dù điều kiện lặp cuối cùng không thành công.",
+        "response_time_ms": 2207,
+        "token_f1": 0.178571
+      },
+      "rag": {
+        "answer": "Trong JavaScript, `do...while` hoạt động như sau: nó sẽ thực hiện lệnh trong phần thân của vòng lặp ít nhất một lần, sau đó kiểm tra điều kiện. Nếu điều kiện là `true`, thì vòng lặp sẽ tiếp tục lặp lại. Điều này đảm bảo rằng phần thân của vòng lặp sẽ được thực thi ít nhất một lần, bất chấp điều kiện ban đầu.",
+        "response_time_ms": 2241,
+        "token_f1": 0.350877,
+        "groundedness": 0.636364,
+        "mode": "llm-rag",
+        "retrieval_hit": true,
+        "retrieval_rank": 1,
+        "all_retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/03-vong-lap.md",
+            "heading": "while và do...while",
+            "score": 0.611258
+          },
+          {
+            "position": 2,
+            "source": "documents/03-vong-lap.md",
+            "heading": "Chọn vòng lặp",
+            "score": 0.606528
+          },
+          {
+            "position": 3,
+            "source": "documents/03-vong-lap.md",
+            "heading": "for...of và for...in",
+            "score": 0.557065
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/03-vong-lap.md",
+            "heading": "while và do...while",
+            "score": 0.611258
+          },
+          {
+            "position": 2,
+            "source": "documents/03-vong-lap.md",
+            "heading": "Chọn vòng lặp",
+            "score": 0.606528
+          },
+          {
+            "position": 3,
+            "source": "documents/03-vong-lap.md",
+            "heading": "for...of và for...in",
+            "score": 0.557065
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "RT-03-03",
+      "topic": "vong-lap",
+      "question": "Trong JavaScript, “for...in” có ý nghĩa hoặc hoạt động như thế nào?",
+      "gold_answer": "for...in duyệt tên thuộc tính có thể liệt kê của đối tượng.",
+      "gold_source": "documents/03-vong-lap.md",
+      "baseline": {
+        "answer": "Trong JavaScript, vòng lặp `for...in` sẽ duyệt qua các thuộc tính của đối tượng. Nó không chỉ hoạt động với đối tượng mảng như bạn có thể nghĩ, mà còn với các đối tượng khác. Mỗi lần lặp, nó sẽ lấy một thuộc tính từ đối tượng và in ra thuộc tính đó. Tuy nhiên, `for...in` không đảm bảo thứ tự của các thuộc tính và có thể không bao gồm tất cả các thuộc tính, chỉ bao gồm các thuộc tính trực tiếp từ đối tượng hoặc từ các đối tượng cha.",
+        "response_time_ms": 3239,
+        "token_f1": 0.181818
+      },
+      "rag": {
+        "answer": "Trong JavaScript, `for...in` hoạt động như một vòng lặp để duyệt qua các thuộc tính của một đối tượng. Nó không chỉ duyệt qua các thuộc tính chính mà còn bao gồm các thuộc tính bổ sung mà người dùng có thể thêm vào đối tượng. Vì vậy, nếu bạn không chắc chắn về các thuộc tính có thể tồn tại trên một đối tượng, tốt nhất là sử dụng `for...in` kết hợp với `Object.hasOwn()` để kiểm tra xem một thuộc tính có phải là thuộc tính chính của đối tượng hay không.",
+        "response_time_ms": 3066,
+        "token_f1": 0.181818,
+        "groundedness": 0.473684,
+        "mode": "llm-rag",
+        "retrieval_hit": true,
+        "retrieval_rank": 1,
+        "all_retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/03-vong-lap.md",
+            "heading": "for...of và for...in",
+            "score": 0.623141
+          },
+          {
+            "position": 2,
+            "source": "documents/03-vong-lap.md",
+            "heading": "Vòng lặp for",
+            "score": 0.612142
+          },
+          {
+            "position": 3,
+            "source": "documents/03-vong-lap.md",
+            "heading": "Chọn vòng lặp",
+            "score": 0.60274
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/03-vong-lap.md",
+            "heading": "for...of và for...in",
+            "score": 0.623141
+          },
+          {
+            "position": 2,
+            "source": "documents/03-vong-lap.md",
+            "heading": "Vòng lặp for",
+            "score": 0.612142
+          },
+          {
+            "position": 3,
+            "source": "documents/03-vong-lap.md",
+            "heading": "Chọn vòng lặp",
+            "score": 0.60274
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "RT-03-04",
+      "topic": "vong-lap",
+      "question": "Trong JavaScript, “continue” có ý nghĩa hoặc hoạt động như thế nào?",
+      "gold_answer": "continue bỏ qua phần còn lại của lần lặp hiện tại và chuyển sang lần tiếp theo.",
+      "gold_source": "documents/03-vong-lap.md",
+      "baseline": {
+        "answer": "Trong JavaScript, từ khóa \"continue\" được sử dụng trong vòng lặp (ví dụ như for hoặc while) để nhảy đến bước tiếp theo trong vòng lặp mà không thực hiện các câu lệnh còn lại trong vòng lặp đó. Điều này có nghĩa là bỏ qua các câu lệnh trong khối code mà bạn định chỉ định và tiếp tục kiểm tra điều kiện của vòng lặp.",
+        "response_time_ms": 2303,
+        "token_f1": 0.210526
+      },
+      "rag": {
+        "answer": "Trong JavaScript, `continue` hoạt động như sau: khi gặp `continue`, chương trình sẽ bỏ qua phần còn lại của vòng lặp hiện tại và chuyển sang lần lặp tiếp theo ngay lập tức. Điều này thường được sử dụng để bỏ qua một phần của vòng lặp nếu điều kiện nào đó không được đáp ứng.",
+        "response_time_ms": 1896,
+        "token_f1": 0.488889,
+        "groundedness": 0.71875,
+        "mode": "llm-rag",
+        "retrieval_hit": true,
+        "retrieval_rank": 1,
+        "all_retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/03-vong-lap.md",
+            "heading": "break và continue",
+            "score": 0.571793
+          },
+          {
+            "position": 2,
+            "source": "documents/03-vong-lap.md",
+            "heading": "Vòng lặp lồng nhau",
+            "score": 0.527995
+          },
+          {
+            "position": 3,
+            "source": "documents/03-vong-lap.md",
+            "heading": "for...of và for...in",
+            "score": 0.522799
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/03-vong-lap.md",
+            "heading": "break và continue",
+            "score": 0.571793
+          },
+          {
+            "position": 2,
+            "source": "documents/03-vong-lap.md",
+            "heading": "Vòng lặp lồng nhau",
+            "score": 0.527995
+          },
+          {
+            "position": 3,
+            "source": "documents/03-vong-lap.md",
+            "heading": "for...of và for...in",
+            "score": 0.522799
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "RT-03-05",
+      "topic": "vong-lap",
+      "question": "Trong JavaScript, “vòng lặp lồng nhau” có ý nghĩa hoặc hoạt động như thế nào?",
+      "gold_answer": "Hai vòng lặp mỗi vòng chạy n lần có thể tạo gần n bình phương lượt xử lý.",
+      "gold_source": "documents/03-vong-lap.md",
+      "baseline": {
+        "answer": "Trong JavaScript, vòng lặp lồng nhau là khi bạn có một vòng lặp bên trong của một vòng lặp khác. Ví dụ, bạn có một vòng lặp for lặp qua mảng, và bên trong đó, bạn có một vòng lặp for khác lặp qua một mảng khác. Điều này cho phép bạn duyệt qua các phần tử của nhiều mảng khác nhau hoặc duyệt qua các phần tử của một mảng lớn hơn trong từng vòng lặp của mảng nhỏ hơn.",
+        "response_time_ms": 2878,
+        "token_f1": 0.095238
+      },
+      "rag": {
+        "answer": "Trong JavaScript, \"vòng lặp lồng nhau\" là khi bạn có một vòng lặp bên trong của một vòng lặp khác. Điều này cho phép bạn xử lý dữ liệu hai chiều hoặc so sánh các cặp phần tử. Ví dụ, nếu bạn có một mảng chứa mảng, bạn có thể duyệt qua mảng bên ngoài và sau đó duyệt qua các phần tử của mảng bên trong.",
+        "response_time_ms": 2388,
+        "token_f1": 0.178571,
+        "groundedness": 0.571429,
+        "mode": "llm-rag",
+        "retrieval_hit": true,
+        "retrieval_rank": 1,
+        "all_retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/03-vong-lap.md",
+            "heading": "Vòng lặp lồng nhau",
+            "score": 0.738175
+          },
+          {
+            "position": 2,
+            "source": "documents/03-vong-lap.md",
+            "heading": "break và continue",
+            "score": 0.554714
+          },
+          {
+            "position": 3,
+            "source": "documents/03-vong-lap.md",
+            "heading": "while và do...while",
+            "score": 0.54553
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/03-vong-lap.md",
+            "heading": "Vòng lặp lồng nhau",
+            "score": 0.738175
+          },
+          {
+            "position": 2,
+            "source": "documents/03-vong-lap.md",
+            "heading": "break và continue",
+            "score": 0.554714
+          },
+          {
+            "position": 3,
+            "source": "documents/03-vong-lap.md",
+            "heading": "while và do...while",
+            "score": 0.54553
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "RT-04-01",
+      "topic": "ham",
+      "question": "Trong JavaScript, “function declaration” có ý nghĩa hoặc hoạt động như thế nào?",
+      "gold_answer": "Function declaration được hoisting nên có thể được gọi trước dòng khai báo trong cùng phạm vi.",
+      "gold_source": "documents/04-ham.md",
+      "baseline": {
+        "answer": "Trong JavaScript, \"function declaration\" là cách bạn声明一个函数。当你使用 `function` 关键字来声明一个函数时，你实际上是在告诉 JavaScript 你将要定义一个函数。每当 JavaScript 解析到 `function` 关键字时，它会开始等待你接下来提供的函数名称和函数体。例如:\n\n```javascript\nfunction functionName(parameters) {\n    // function body\n}\n```\n\n这里，`functionName` 是你定义的函数的名称，`parameters` 是你希望函数接收的参数，而 `function body` 是函数内部执行的代码。当你在代码中调用这个函数时，JavaScript 会执行函数体内的代码。",
+        "response_time_ms": 3918,
+        "token_f1": 0.166667
+      },
+      "rag": {
+        "answer": "Trong JavaScript, khi bạn khai báo một hàm bằng cách sử dụng từ khóa `function`, đó được gọi là khai báo hàm. Hàm được khai báo bằng cách này có thể được gọi ngay lập tức sau khi được khai báo, nhờ sự hoán chuyển (hoisting) của JavaScript. Điều này có nghĩa là dù bạn có viết hàm ở giữa một đoạn mã hay ở đầu, nó vẫn có thể được gọi ngay lập tức sau khi nó được khai báo.",
+        "response_time_ms": 2813,
+        "token_f1": 0.153846,
+        "groundedness": 0.380952,
+        "mode": "llm-rag",
+        "retrieval_hit": true,
+        "retrieval_rank": 1,
+        "all_retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/04-ham.md",
+            "heading": "Khai báo hàm và biểu thức hàm",
+            "score": 0.652668
+          },
+          {
+            "position": 2,
+            "source": "documents/04-ham.md",
+            "heading": "Phạm vi và closure",
+            "score": 0.553503
+          },
+          {
+            "position": 3,
+            "source": "documents/04-ham.md",
+            "heading": "Callback và hàm bậc cao",
+            "score": 0.545621
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/04-ham.md",
+            "heading": "Khai báo hàm và biểu thức hàm",
+            "score": 0.652668
+          },
+          {
+            "position": 2,
+            "source": "documents/04-ham.md",
+            "heading": "Phạm vi và closure",
+            "score": 0.553503
+          },
+          {
+            "position": 3,
+            "source": "documents/04-ham.md",
+            "heading": "Callback và hàm bậc cao",
+            "score": 0.545621
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "RT-04-02",
+      "topic": "ham",
+      "question": "Trong JavaScript, “arrow function” có ý nghĩa hoặc hoạt động như thế nào?",
+      "gold_answer": "Arrow function có cú pháp ngắn và không tạo this riêng.",
+      "gold_source": "documents/04-ham.md",
+      "baseline": {
+        "answer": "Arrow function trong JavaScript là một cách viết ngắn gọn cho hàm. Nó không có riêng phần body của nó, do đó không có own keyword như `function`. Arrow function thường được sử dụng thay cho hàm bình thường. Nó hoạt động giống như hàm bình thường trong nhiều trường hợp, nhưng nó không có riêng phần `this`, `arguments`, và không có own keyword `new`. Arrow function thường được sử dụng trong các hàm callback, hoặc khi bạn muốn viết hàm ngắn gọn.",
+        "response_time_ms": 2873,
+        "token_f1": 0.111111
+      },
+      "rag": {
+        "answer": "Arrow function trong JavaScript có một cú pháp ngắn gọn và không tạo ra `this` riêng như trong hàm bình thường. Chúng thường được sử dụng như một callback hoặc trong các hàm biến đổi seperti map, filter. Arrow function không tạo ra `this` của đối tượng, nên không nên dùng cho các hàm method khi hàm cần `this` của đối tượng.",
+        "response_time_ms": 2085,
+        "token_f1": 0.292683,
+        "groundedness": 0.705882,
+        "mode": "llm-rag",
+        "retrieval_hit": true,
+        "retrieval_rank": 1,
+        "all_retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/04-ham.md",
+            "heading": "Arrow function",
+            "score": 0.647235
+          },
+          {
+            "position": 2,
+            "source": "documents/04-ham.md",
+            "heading": "Tham số, giá trị mặc định và rest parameter",
+            "score": 0.63425
+          },
+          {
+            "position": 3,
+            "source": "documents/04-ham.md",
+            "heading": "Phạm vi và closure",
+            "score": 0.510983
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/04-ham.md",
+            "heading": "Arrow function",
+            "score": 0.647235
+          },
+          {
+            "position": 2,
+            "source": "documents/04-ham.md",
+            "heading": "Tham số, giá trị mặc định và rest parameter",
+            "score": 0.63425
+          },
+          {
+            "position": 3,
+            "source": "documents/04-ham.md",
+            "heading": "Phạm vi và closure",
+            "score": 0.510983
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "RT-04-03",
+      "topic": "ham",
+      "question": "Trong JavaScript, “rest parameter” có ý nghĩa hoặc hoạt động như thế nào?",
+      "gold_answer": "Rest parameter dùng ... để gom các đối số còn lại thành một mảng.",
+      "gold_source": "documents/04-ham.md",
+      "baseline": {
+        "answer": "Trong JavaScript, \"rest parameter\" (tham số tròn) là một cách để bạn có thể lấy lại một loạt các giá trị từ một đối số và biến đổi chúng thành một mảng. Điều này hữu ích khi bạn không biết trước số lượng đối số mà một hàm sẽ nhận. Bạn có thể sử dụng toán tử ba chấm (...args) để tạo ra một \"rest parameter\".",
+        "response_time_ms": 2425,
+        "token_f1": 0.27451
+      },
+      "rag": {
+        "answer": "Trong JavaScript, \"rest parameter\" là một cách để bạn có thể lấy tất cả các tham số còn lại trong một hàm và gói chúng vào một mảng. Ví dụ, trong hàm `sum(...values)`, nếu bạn gọi nó như `sum(1, 2, 3)`, thì `values` sẽ là một mảng chứa các số đó: `[1, 2, 3]`.",
+        "response_time_ms": 2455,
+        "token_f1": 0.315789,
+        "groundedness": 0.607143,
+        "mode": "llm-rag",
+        "retrieval_hit": true,
+        "retrieval_rank": 1,
+        "all_retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/04-ham.md",
+            "heading": "Tham số, giá trị mặc định và rest parameter",
+            "score": 0.533708
+          },
+          {
+            "position": 2,
+            "source": "documents/04-ham.md",
+            "heading": "Đệ quy",
+            "score": 0.488628
+          },
+          {
+            "position": 3,
+            "source": "documents/04-ham.md",
+            "heading": "Phạm vi và closure",
+            "score": 0.487417
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/04-ham.md",
+            "heading": "Tham số, giá trị mặc định và rest parameter",
+            "score": 0.533708
+          },
+          {
+            "position": 2,
+            "source": "documents/04-ham.md",
+            "heading": "Đệ quy",
+            "score": 0.488628
+          },
+          {
+            "position": 3,
+            "source": "documents/04-ham.md",
+            "heading": "Phạm vi và closure",
+            "score": 0.487417
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "RT-04-04",
+      "topic": "ham",
+      "question": "Trong JavaScript, “closure” có ý nghĩa hoặc hoạt động như thế nào?",
+      "gold_answer": "Closure cho phép hàm ghi nhớ và truy cập môi trường từ vựng nơi nó được tạo.",
+      "gold_source": "documents/04-ham.md",
+      "baseline": {
+        "answer": "Closures trong JavaScript là một khái niệm phức tạp nhưng rất quan trọng. Closures cho phép một hàm truy cập đến biến của môi trường (hoặc phạm vi) mà nó được tạo ra. Điều này có thể bao gồm biến trong hàm đó hoặc các biến từ môi trường bên ngoài mà hàm đó được bao bọc. Closures cho phép tạo ra các lớp riêng biệt trong một chương trình, giúp bảo vệ dữ liệu và có thể tạo ra các lớp logic riêng biệt.",
+        "response_time_ms": 2945,
+        "token_f1": 0.208955
+      },
+      "rag": {
+        "answer": "Closures trong JavaScript hoạt động như sau: \n\nKhi bạn tạo một hàm bên trong hàm khác, hàm bên trong có thể truy cập biến của hàm bên ngoài, ngay cả sau khi hàm bên ngoài đã kết thúc. Điều này cho phép hàm bên trong giữ lại thông tin về môi trường từ vựng của nó, bao gồm biến và giá trị. \n\nVí dụ trong tài liệu, hàm `createCounter` tạo ra một hàm bên trong mà có thể truy cập biến `count` của hàm bên ngoài. Khi hàm bên trong được gọi, nó tăng giá trị của `count` và trả về giá trị đó. Vì `count` vẫn tồn tại trong môi trường từ vựng của hàm bên trong, nên hàm bên trong có thể tiếp tục truy cập và thay đổi giá trị của `count` sau khi hàm `createCounter` đã kết thúc.",
+        "response_time_ms": 5231,
+        "token_f1": 0.145455,
+        "groundedness": 0.546392,
+        "mode": "llm-rag",
+        "retrieval_hit": true,
+        "retrieval_rank": 1,
+        "all_retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/04-ham.md",
+            "heading": "Phạm vi và closure",
+            "score": 0.630362
+          },
+          {
+            "position": 2,
+            "source": "documents/04-ham.md",
+            "heading": "Callback và hàm bậc cao",
+            "score": 0.536663
+          },
+          {
+            "position": 3,
+            "source": "documents/04-ham.md",
+            "heading": "Arrow function",
+            "score": 0.533518
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/04-ham.md",
+            "heading": "Phạm vi và closure",
+            "score": 0.630362
+          },
+          {
+            "position": 2,
+            "source": "documents/04-ham.md",
+            "heading": "Callback và hàm bậc cao",
+            "score": 0.536663
+          },
+          {
+            "position": 3,
+            "source": "documents/04-ham.md",
+            "heading": "Arrow function",
+            "score": 0.533518
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "RT-04-05",
+      "topic": "ham",
+      "question": "Trong JavaScript, “hàm bậc cao” có ý nghĩa hoặc hoạt động như thế nào?",
+      "gold_answer": "Hàm bậc cao nhận hàm làm đối số hoặc trả về một hàm.",
+      "gold_source": "documents/04-ham.md",
+      "baseline": {
+        "answer": "Trong JavaScript, thuật ngữ \"hàm bậc cao\" không được sử dụng phổ biến. Tuy nhiên, nếu bạn đang nói về hàm có số tham số lớn hơn 2 hoặc hàm có thể gọi hàm khác trong hàm của mình, thì đó chính là hàm có độ phức tạp cao. Hàm có thể gọi hàm khác trong hàm của mình có thể tạo ra một cấu trúc hàm phức tạp và khó hiểu, nhưng không phải là \"hàm bậc cao\" trong ngữ nghĩa toán học.",
+        "response_time_ms": 3268,
+        "token_f1": 0.196721
+      },
+      "rag": {
+        "answer": "Hàm bậc cao trong JavaScript là khi một hàm nhận một hàm khác làm đối số hoặc trả về một hàm. Ví dụ như `map`, `filter`, và `setTimeout` đều sử dụng hàm bậc cao. Đây là một cách để sử dụng hàm làm đối số cho các hàm khác.",
+        "response_time_ms": 1941,
+        "token_f1": 0.512821,
+        "groundedness": 0.896552,
+        "mode": "llm-rag",
+        "retrieval_hit": true,
+        "retrieval_rank": 1,
+        "all_retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/04-ham.md",
+            "heading": "Hàm thuần và tác dụng phụ",
+            "score": 0.665612
+          },
+          {
+            "position": 2,
+            "source": "documents/04-ham.md",
+            "heading": "Callback và hàm bậc cao",
+            "score": 0.62047
+          },
+          {
+            "position": 3,
+            "source": "documents/04-ham.md",
+            "heading": "Phạm vi và closure",
+            "score": 0.526472
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/04-ham.md",
+            "heading": "Hàm thuần và tác dụng phụ",
+            "score": 0.665612
+          },
+          {
+            "position": 2,
+            "source": "documents/04-ham.md",
+            "heading": "Callback và hàm bậc cao",
+            "score": 0.62047
+          },
+          {
+            "position": 3,
+            "source": "documents/04-ham.md",
+            "heading": "Phạm vi và closure",
+            "score": 0.526472
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "RT-05-01",
+      "topic": "mang",
+      "question": "Trong JavaScript, “length” có ý nghĩa hoặc hoạt động như thế nào?",
+      "gold_answer": "Thuộc tính length cho biết số phần tử của mảng.",
+      "gold_source": "documents/05-mang.md",
+      "baseline": {
+        "answer": "Trong JavaScript, \"length\" thường được sử dụng để chỉ độ dài của một chuỗi, mảng hoặc đối tượng. Ví dụ, trong một mảng, length trả về số lượng phần tử trong mảng đó. Trong một chuỗi, length cho biết số lượng ký tự trong chuỗi. Đối với một đối tượng, length thường chỉ số lượng thuộc tính của đối tượng đó.",
+        "response_time_ms": 2377,
+        "token_f1": 0.266667
+      },
+      "rag": {
+        "answer": "Trong JavaScript, thuộc tính `length` của mảng cho biết số phần tử trong mảng. Bạn có thể sử dụng nó để biết mảng có bao nhiêu phần tử và để truy cập phần tử cụ thể bằng chỉ số. Ví dụ, `topics[0]` sẽ lấy phần tử đầu tiên trong mảng `topics`.",
+        "response_time_ms": 2024,
+        "token_f1": 0.368421,
+        "groundedness": 0.677419,
+        "mode": "llm-rag",
+        "retrieval_hit": true,
+        "retrieval_rank": 1,
+        "all_retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/05-mang.md",
+            "heading": "Tạo và truy cập mảng",
+            "score": 0.563438
+          },
+          {
+            "position": 2,
+            "source": "documents/05-mang.md",
+            "heading": "Mảng hai chiều và chuỗi phương thức",
+            "score": 0.538631
+          },
+          {
+            "position": 3,
+            "source": "documents/05-mang.md",
+            "heading": "Thêm và xóa phần tử",
+            "score": 0.492801
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/05-mang.md",
+            "heading": "Tạo và truy cập mảng",
+            "score": 0.563438
+          },
+          {
+            "position": 2,
+            "source": "documents/05-mang.md",
+            "heading": "Mảng hai chiều và chuỗi phương thức",
+            "score": 0.538631
+          },
+          {
+            "position": 3,
+            "source": "documents/05-mang.md",
+            "heading": "Thêm và xóa phần tử",
+            "score": 0.492801
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "RT-05-02",
+      "topic": "mang",
+      "question": "Trong JavaScript, “shift và unshift” có ý nghĩa hoặc hoạt động như thế nào?",
+      "gold_answer": "shift xóa phần tử đầu, còn unshift thêm phần tử vào đầu mảng.",
+      "gold_source": "documents/05-mang.md",
+      "baseline": {
+        "answer": "Trong JavaScript, `shift()` và `unshift()` là hai phương thức được sử dụng với mảng (array) để thao tác với các phần tử của mảng.\n\n- `shift()` là phương thức để xóa phần tử đầu tiên trong mảng và trả về phần tử đã xóa. Phương thức này chỉ hoạt động được với mảng.\n\n- `unshift()` là phương thức để thêm một hoặc nhiều phần tử vào đầu của mảng. Phương thức này cũng chỉ hoạt động với mảng.\n\nVí dụ:\n```javascript\nlet arr = [1, 2, 3];\nconsole.log(arr); // [1, 2, 3]\narr.shift(); // Xóa phần tử đầu tiên\nconsole.log(arr); // [2, 3]\narr.unshift(0); // Thêm phần tử vào đầu mảng\nconsole.log(arr); // [0, 2, 3]\n```\n\nCả hai phương thức này đều không thay đổi mảng hiện tại mà thay đổi mảng mà chúng được gọi.",
+        "response_time_ms": 5558,
+        "token_f1": 0.217391
+      },
+      "rag": {
+        "answer": "Trong JavaScript, `shift()` và `unshift()` là hai phương thức dùng để thao tác với mảng.\n\n- `shift()` là phương thức để xóa phần tử đầu tiên trong mảng và trả về phần tử đã xóa. Phương thức này không thay đổi vị trí của phần tử khác trong mảng.\n\n- `unshift()` là phương thức để thêm một hoặc nhiều phần tử vào đầu của mảng. Nó trả về số lượng phần tử đã được thêm vào mảng.\n\nVí dụ:\n```js\nlet arr = [1, 2, 3];\nconsole.log(arr); // [1, 2, 3]\narr.shift(); // Xóa phần tử đầu tiên\nconsole.log(arr); // [2, 3]\narr.unshift(0); // Thêm phần tử vào đầu mảng\nconsole.log(arr); // [0, 2, 3]\n```\n\nNhớ rằng, cả hai phương thức này đều thay đổi mảng gốc, không tạo ra một mảng mới.",
+        "response_time_ms": 5690,
+        "token_f1": 0.208333,
+        "groundedness": 0.564706,
+        "mode": "llm-rag",
+        "retrieval_hit": true,
+        "retrieval_rank": 1,
+        "all_retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/05-mang.md",
+            "heading": "Thêm và xóa phần tử",
+            "score": 0.551833
+          },
+          {
+            "position": 2,
+            "source": "documents/05-mang.md",
+            "heading": "Mảng hai chiều và chuỗi phương thức",
+            "score": 0.509532
+          },
+          {
+            "position": 3,
+            "source": "documents/05-mang.md",
+            "heading": "Sắp xếp",
+            "score": 0.475412
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/05-mang.md",
+            "heading": "Thêm và xóa phần tử",
+            "score": 0.551833
+          },
+          {
+            "position": 2,
+            "source": "documents/05-mang.md",
+            "heading": "Mảng hai chiều và chuỗi phương thức",
+            "score": 0.509532
+          },
+          {
+            "position": 3,
+            "source": "documents/05-mang.md",
+            "heading": "Sắp xếp",
+            "score": 0.475412
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "RT-05-03",
+      "topic": "mang",
+      "question": "Trong JavaScript, “splice” có ý nghĩa hoặc hoạt động như thế nào?",
+      "gold_answer": "splice thay đổi mảng gốc bằng cách xóa hoặc chèn phần tử tại vị trí xác định.",
+      "gold_source": "documents/05-mang.md",
+      "baseline": {
+        "answer": "Trong JavaScript, phương thức `splice()` được sử dụng để thêm hoặc xóa các phần tử trong mảng. Nó có thể thêm phần tử mới vào mảng hoặc xóa một số phần tử từ mảng. Phương thức này trả về mảng mới chứa các phần tử đã được thêm hoặc xóa. Bạn có thể chỉ định vị trí bắt đầu và số lượng phần tử muốn thêm hoặc xóa. Nếu chỉ chỉ định vị trí bắt đầu, nó sẽ xóa phần tử từ vị trí đó. Nếu chỉ chỉ định số lượng phần tử, nó sẽ thêm phần tử vào vị trí đó.",
+        "response_time_ms": 3346,
+        "token_f1": 0.155844
+      },
+      "rag": {
+        "answer": "`splice` là một phương thức trong mảng để thêm hoặc xóa các phần tử. Khi sử dụng `splice`, bạn chỉ định vị trí bắt đầu (start) và số lượng phần tử muốn xóa (deleteCount). Sau đó, bạn có thể cung cấp các phần tử mới (items) để thay thế các phần tử đã xóa. Nếu không cung cấp phần tử mới, thì mảng sẽ không thay đổi. Nếu chỉ cung cấp phần tử mới, thì chỉ số bắt đầu sẽ di chuyển.",
+        "response_time_ms": 4464,
+        "token_f1": 0.225806,
+        "groundedness": 0.5625,
+        "mode": "llm-rag",
+        "retrieval_hit": true,
+        "retrieval_rank": 1,
+        "all_retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/05-mang.md",
+            "heading": "map, filter và reduce",
+            "score": 0.549257
+          },
+          {
+            "position": 2,
+            "source": "documents/05-mang.md",
+            "heading": "Thêm và xóa phần tử",
+            "score": 0.509421
+          },
+          {
+            "position": 3,
+            "source": "documents/05-mang.md",
+            "heading": "Sao chép và destructuring",
+            "score": 0.505213
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/05-mang.md",
+            "heading": "map, filter và reduce",
+            "score": 0.549257
+          },
+          {
+            "position": 2,
+            "source": "documents/05-mang.md",
+            "heading": "Thêm và xóa phần tử",
+            "score": 0.509421
+          },
+          {
+            "position": 3,
+            "source": "documents/05-mang.md",
+            "heading": "Sao chép và destructuring",
+            "score": 0.505213
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "RT-05-04",
+      "topic": "mang",
+      "question": "Trong JavaScript, “filter” có ý nghĩa hoặc hoạt động như thế nào?",
+      "gold_answer": "filter tạo mảng mới gồm các phần tử mà callback trả về giá trị truthy.",
+      "gold_source": "documents/05-mang.md",
+      "baseline": {
+        "answer": "Trong JavaScript, phương thức `filter()` được sử dụng để tạo một mảng mới từ các phần tử của mảng hiện tại mà tuân theo một điều kiện nhất định. Phương thức này không thay đổi mảng gốc, mà tạo ra một mảng mới.",
+        "response_time_ms": 1780,
+        "token_f1": 0.285714
+      },
+      "rag": {
+        "answer": "Trong JavaScript, hàm `filter()` tạo một mảng mới chỉ bao gồm các phần tử mà `filter` kiểm tra qua một hàm trả về `true`. Các phần tử không thỏa điều kiện sẽ không được bao gồm trong mảng mới.",
+        "response_time_ms": 3583,
+        "token_f1": 0.486486,
+        "groundedness": 0.625,
+        "mode": "llm-rag",
+        "retrieval_hit": true,
+        "retrieval_rank": 1,
+        "all_retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/05-mang.md",
+            "heading": "map, filter và reduce",
+            "score": 0.543638
+          },
+          {
+            "position": 2,
+            "source": "documents/05-mang.md",
+            "heading": "Mảng hai chiều và chuỗi phương thức",
+            "score": 0.535057
+          },
+          {
+            "position": 3,
+            "source": "documents/05-mang.md",
+            "heading": "Sắp xếp",
+            "score": 0.532777
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/05-mang.md",
+            "heading": "map, filter và reduce",
+            "score": 0.543638
+          },
+          {
+            "position": 2,
+            "source": "documents/05-mang.md",
+            "heading": "Mảng hai chiều và chuỗi phương thức",
+            "score": 0.535057
+          },
+          {
+            "position": 3,
+            "source": "documents/05-mang.md",
+            "heading": "Sắp xếp",
+            "score": 0.532777
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "RT-05-05",
+      "topic": "mang",
+      "question": "Trong JavaScript, “find” có ý nghĩa hoặc hoạt động như thế nào?",
+      "gold_answer": "find trả về phần tử đầu tiên thỏa điều kiện hoặc undefined nếu không tìm thấy.",
+      "gold_source": "documents/05-mang.md",
+      "baseline": {
+        "answer": "Trong JavaScript, phương thức `find` được tìm thấy trong các mảng (array). Nó sẽ duyệt qua các phần tử của mảng và trả về giá trị của phần tử đầu tiên mà phương thức `find` xác định là đúng. Phương thức này sử dụng một callback function để kiểm tra từng phần tử. Nếu không có phần tử nào phù hợp, `find` sẽ trả về giá trị undefined.",
+        "response_time_ms": 2397,
+        "token_f1": 0.245614
+      },
+      "rag": {
+        "answer": "Trong JavaScript, hàm `find` sẽ tìm và trả về phần tử đầu tiên trong mảng mà hàm kiểm tra của bạn trả về `true`. Nếu không có phần tử nào thỏa mãn điều kiện, hàm `find` sẽ trả về `undefined`.",
+        "response_time_ms": 1643,
+        "token_f1": 0.512821,
+        "groundedness": 0.703704,
+        "mode": "llm-rag",
+        "retrieval_hit": true,
+        "retrieval_rank": 1,
+        "all_retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/05-mang.md",
+            "heading": "Tìm kiếm và kiểm tra",
+            "score": 0.527122
+          },
+          {
+            "position": 2,
+            "source": "documents/05-mang.md",
+            "heading": "Sắp xếp",
+            "score": 0.521871
+          },
+          {
+            "position": 3,
+            "source": "documents/05-mang.md",
+            "heading": "Sao chép và destructuring",
+            "score": 0.500845
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/05-mang.md",
+            "heading": "Tìm kiếm và kiểm tra",
+            "score": 0.527122
+          },
+          {
+            "position": 2,
+            "source": "documents/05-mang.md",
+            "heading": "Sắp xếp",
+            "score": 0.521871
+          },
+          {
+            "position": 3,
+            "source": "documents/05-mang.md",
+            "heading": "Sao chép và destructuring",
+            "score": 0.500845
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "RT-06-01",
+      "topic": "doi-tuong",
+      "question": "Trong JavaScript, “object literal” có ý nghĩa hoặc hoạt động như thế nào?",
+      "gold_answer": "Object literal dùng cặp ngoặc nhọn để tạo đối tượng gồm các cặp khóa và giá trị.",
+      "gold_source": "documents/06-doi-tuong.md",
+      "baseline": {
+        "answer": "Trong JavaScript, \"object literal\" là cách tạo ra một đối tượng (object) thông qua việc sử dụng dấu ngoặc nhọn {} và các cặp ngoặc nhọn {} để định nghĩa các thuộc tính của đối tượng. Các thuộc tính này có thể là các biến, hàm, hoặc thậm chí là các đối tượng khác. Ví dụ:\n\n```javascript\nlet obj = {\n  name: \"John\",\n  age: 30,\n  isStudent: false\n};\n```\n\nTrong ví dụ trên, `obj` là một đối tượng có ba thuộc tính: `name`, `age`, và `isStudent`.",
+        "response_time_ms": 3560,
+        "token_f1": 0.25
+      },
+      "rag": {
+        "answer": "Trong JavaScript, đối tượng literal (đối tượng literal) là cách tạo ra một đối tượng mới thông qua cặp ngoặc nhọn `{ }`. Các thuộc tính của đối tượng được định nghĩa bằng cách sử dụng cặp khóa–giá trị. Ví dụ:\n\n```js\nconst student = { id: 1, name: \"An\", score: 8, introduce() { return `Mình là ${this.name}`; } };\n```\n\nTrong ví dụ trên, `student` là một đối tượng literal. Nó bao gồm các thuộc tính `id`, `name`, `score`, và một hàm `introduce`. Các thuộc tính có thể là kiểu nguyên thủy (như số, chuỗi, số thực), mảng, đối tượng khác hoặc hàm.",
+        "response_time_ms": 5401,
+        "token_f1": 0.292683,
+        "groundedness": 0.73913,
+        "mode": "llm-rag",
+        "retrieval_hit": true,
+        "retrieval_rank": 1,
+        "all_retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/06-doi-tuong.md",
+            "heading": "Object literal và thuộc tính",
+            "score": 0.609018
+          },
+          {
+            "position": 2,
+            "source": "documents/06-doi-tuong.md",
+            "heading": "Prototype",
+            "score": 0.5691
+          },
+          {
+            "position": 3,
+            "source": "documents/06-doi-tuong.md",
+            "heading": "JSON",
+            "score": 0.538462
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/06-doi-tuong.md",
+            "heading": "Object literal và thuộc tính",
+            "score": 0.609018
+          },
+          {
+            "position": 2,
+            "source": "documents/06-doi-tuong.md",
+            "heading": "Prototype",
+            "score": 0.5691
+          },
+          {
+            "position": 3,
+            "source": "documents/06-doi-tuong.md",
+            "heading": "JSON",
+            "score": 0.538462
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "RT-06-02",
+      "topic": "doi-tuong",
+      "question": "Trong JavaScript, “ngoặc vuông” có ý nghĩa hoặc hoạt động như thế nào?",
+      "gold_answer": "Cú pháp ngoặc vuông dùng khi tên thuộc tính nằm trong biến hoặc được tạo động.",
+      "gold_source": "documents/06-doi-tuong.md",
+      "baseline": {
+        "answer": "Trong JavaScript, ngoặc vuông ([]) thường được sử dụng để tạo ra một mảng (hay còn gọi là array). Mảng là một đối tượng trong JavaScript chứa nhiều giá trị, trong đó mỗi giá trị có một chỉ số. Bạn có thể thêm, xóa hoặc thay đổi các phần tử trong mảng.",
+        "response_time_ms": 2039,
+        "token_f1": 0.157895
+      },
+      "rag": {
+        "answer": "Trong JavaScript, ngoặc vuông được sử dụng để định nghĩa các thuộc tính của một đối tượng. Ví dụ, trong đoạn code `const student = { id: 1, name: \"An\", score: 8, introduce() { return `Mình là ${this.name}`; } };`, ngoặc vuông được dùng để tạo các thuộc tính cho đối tượng `student`.",
+        "response_time_ms": 4058,
+        "token_f1": 0.243902,
+        "groundedness": 0.833333,
+        "mode": "llm-rag",
+        "retrieval_hit": true,
+        "retrieval_rank": 1,
+        "all_retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/06-doi-tuong.md",
+            "heading": "Object literal và thuộc tính",
+            "score": 0.563152
+          },
+          {
+            "position": 2,
+            "source": "documents/06-doi-tuong.md",
+            "heading": "Method và this",
+            "score": 0.498312
+          },
+          {
+            "position": 3,
+            "source": "documents/06-doi-tuong.md",
+            "heading": "JSON",
+            "score": 0.482153
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/06-doi-tuong.md",
+            "heading": "Object literal và thuộc tính",
+            "score": 0.563152
+          },
+          {
+            "position": 2,
+            "source": "documents/06-doi-tuong.md",
+            "heading": "Method và this",
+            "score": 0.498312
+          },
+          {
+            "position": 3,
+            "source": "documents/06-doi-tuong.md",
+            "heading": "JSON",
+            "score": 0.482153
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "RT-06-03",
+      "topic": "doi-tuong",
+      "question": "Trong JavaScript, “this” có ý nghĩa hoặc hoạt động như thế nào?",
+      "gold_answer": "Trong lời gọi object.method(), this của method thông thường thường là object đứng trước dấu chấm.",
+      "gold_source": "documents/06-doi-tuong.md",
+      "baseline": {
+        "answer": "Trong JavaScript, \"this\" phụ thuộc vào ngữ cảnh sử dụng. Có ba trường hợp chính:\n\n1. Khi sử dụng trong một hàm (hoặc method) của một đối tượng, \"this\" sẽ tham chiếu đến đối tượng đó.\n\n2. Khi gọi một hàm như một chuỗi hoặc một đối tượng, \"this\" sẽ tham chiếu đến đối tượng gọi hàm đó.\n\n3. Khi sử dụng trong một vòng lặp như trong hàm callback, \"this\" có thể thay đổi tùy thuộc vào ngữ cảnh.\n\nĐể tránh sự không chắc chắn, bạn có thể sử dụng hàm arrow function thay vì \"this\" trong hàm của đối tượng.",
+        "response_time_ms": 3761,
+        "token_f1": 0.074074
+      },
+      "rag": {
+        "answer": "Trong JavaScript, `this` phụ thuộc vào cách hàm được gọi. Có một số quy tắc chung:\n\n- Khi gọi hàm như một phương thức của một đối tượng, `this` sẽ tham chiếu đến đối tượng đó.\n- Khi gọi hàm như một hàm riêng lẻ, `this` có thể tham chiếu đến nhiều thứ khác nhau, tùy thuộc vào cách hàm được gọi. Ví dụ, trong một vòng lặp, `this` có thể tham chiếu đến đối tượng mà vòng lặp đang chạy.\n- Arrow functions không có `this` riêng biệt của mình, vì vậy `this` trong arrow function sẽ tham chiếu đến `this` của nơi mà arrow function được khai báo, không phải nơi nó được gọi.\n- Khi sử dụng `bind` hoặc `call`/`apply` để gọi hàm, `this` sẽ được cố định thành giá trị bạn đã cung cấp.",
+        "response_time_ms": 5710,
+        "token_f1": 0.038095,
+        "groundedness": 0.473118,
+        "mode": "llm-rag",
+        "retrieval_hit": true,
+        "retrieval_rank": 1,
+        "all_retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/06-doi-tuong.md",
+            "heading": "Method và this",
+            "score": 0.61905
+          },
+          {
+            "position": 2,
+            "source": "documents/06-doi-tuong.md",
+            "heading": "Object literal và thuộc tính",
+            "score": 0.551506
+          },
+          {
+            "position": 3,
+            "source": "documents/06-doi-tuong.md",
+            "heading": "JSON",
+            "score": 0.542044
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/06-doi-tuong.md",
+            "heading": "Method và this",
+            "score": 0.61905
+          },
+          {
+            "position": 2,
+            "source": "documents/06-doi-tuong.md",
+            "heading": "Object literal và thuộc tính",
+            "score": 0.551506
+          },
+          {
+            "position": 3,
+            "source": "documents/06-doi-tuong.md",
+            "heading": "JSON",
+            "score": 0.542044
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "RT-06-04",
+      "topic": "doi-tuong",
+      "question": "Trong JavaScript, “object spread” có ý nghĩa hoặc hoạt động như thế nào?",
+      "gold_answer": "Cú pháp {...source} tạo bản sao nông nên đối tượng lồng nhau vẫn có thể dùng chung tham chiếu.",
+      "gold_source": "documents/06-doi-tuong.md",
+      "baseline": {
+        "answer": "Trong JavaScript, \"object spread\" (hoặc \"spread object\") là một phép toán để tạo một bản sao của một đối tượng và thêm hoặc thay đổi các thuộc tính của đối tượng đó. Nó hoạt động bằng cách sử dụng dấu ba chấm (...). Ví dụ:\n\n```javascript\nconst obj1 = { a: 1, b: 2 };\nconst obj2 = { ...obj1, c: 3 };\nconsole.log(obj2); // { a: 1, b: 2, c: 3 }\n```\n\nTrong ví dụ trên, obj2 được tạo dựa trên obj1 và thêm một thuộc tính mới c với giá trị 3.",
+        "response_time_ms": 3823,
+        "token_f1": 0.151515
+      },
+      "rag": {
+        "answer": "Trong JavaScript, \"object spread\" (hoặc `{ ...source }`) hoạt động như một cách để tạo một bản sao nông (shallow copy) của một đối tượng. Nghĩa là, chỉ lớp ngoài của đối tượng được sao chép, còn các đối tượng lồng nhau vẫn dùng chung tham chiếu. Điều này có nghĩa là nếu bạn thay đổi giá trị của một thuộc tính trong bản sao nông, giá trị đó sẽ thay đổi cả trong bản gốc và bản sao nông.",
+        "response_time_ms": 3124,
+        "token_f1": 0.40625,
+        "groundedness": 0.770833,
+        "mode": "llm-rag",
+        "retrieval_hit": true,
+        "retrieval_rank": 1,
+        "all_retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/06-doi-tuong.md",
+            "heading": "Tham chiếu và sao chép nông",
+            "score": 0.552333
+          },
+          {
+            "position": 2,
+            "source": "documents/06-doi-tuong.md",
+            "heading": "Method và this",
+            "score": 0.499443
+          },
+          {
+            "position": 3,
+            "source": "documents/06-doi-tuong.md",
+            "heading": "Prototype",
+            "score": 0.49629
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/06-doi-tuong.md",
+            "heading": "Tham chiếu và sao chép nông",
+            "score": 0.552333
+          },
+          {
+            "position": 2,
+            "source": "documents/06-doi-tuong.md",
+            "heading": "Method và this",
+            "score": 0.499443
+          },
+          {
+            "position": 3,
+            "source": "documents/06-doi-tuong.md",
+            "heading": "Prototype",
+            "score": 0.49629
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "RT-06-05",
+      "topic": "doi-tuong",
+      "question": "Trong JavaScript, “Object.entries” có ý nghĩa hoặc hoạt động như thế nào?",
+      "gold_answer": "Object.entries trả về mảng các cặp [key, value] của thuộc tính trực tiếp có thể liệt kê.",
+      "gold_source": "documents/06-doi-tuong.md",
+      "baseline": {
+        "answer": "Trong JavaScript, phương thức Object.entries() cho phép bạn lấy ra một mảng chứa các cặp key-value từ một đối tượng. Mỗi cặp trong mảng là một mảng hai phần tử, trong đó phần tử đầu tiên là key và phần tử thứ hai là value tương ứng. Phương thức này rất hữu ích khi bạn muốn chuyển đổi một đối tượng thành một mảng, hoặc ngược lại.",
+        "response_time_ms": 2353,
+        "token_f1": 0.172414
+      },
+      "rag": {
+        "answer": "`Object.entries` là một phương thức trong JavaScript, nó trả về một mảng chứa các cặp khóa-giá trị của đối tượng. Mỗi cặp trong mảng là một mảng hai phần tử, với phần tử đầu tiên là khóa và phần tử thứ hai là giá trị tương ứng. Phương thức này rất hữu ích khi bạn muốn chuyển đổi một đối tượng thành một mảng của các cặp khóa-giá trị.",
+        "response_time_ms": 2639,
+        "token_f1": 0.16129,
+        "groundedness": 0.428571,
+        "mode": "llm-rag",
+        "retrieval_hit": true,
+        "retrieval_rank": 1,
+        "all_retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/06-doi-tuong.md",
+            "heading": "Method và this",
+            "score": 0.566759
+          },
+          {
+            "position": 2,
+            "source": "documents/06-doi-tuong.md",
+            "heading": "Object literal và thuộc tính",
+            "score": 0.555489
+          },
+          {
+            "position": 3,
+            "source": "documents/06-doi-tuong.md",
+            "heading": "JSON",
+            "score": 0.555327
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/06-doi-tuong.md",
+            "heading": "Method và this",
+            "score": 0.566759
+          },
+          {
+            "position": 2,
+            "source": "documents/06-doi-tuong.md",
+            "heading": "Object literal và thuộc tính",
+            "score": 0.555489
+          },
+          {
+            "position": 3,
+            "source": "documents/06-doi-tuong.md",
+            "heading": "JSON",
+            "score": 0.555327
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "RT-07-01",
+      "topic": "lop-va-huong-doi-tuong",
+      "question": "Trong JavaScript, “class” có ý nghĩa hoặc hoạt động như thế nào?",
+      "gold_answer": "class mô tả cách tạo các đối tượng có cùng dữ liệu và hành vi.",
+      "gold_source": "documents/07-lop-va-huong-doi-tuong.md",
+      "baseline": {
+        "answer": "Trong JavaScript, từ khóa \"class\" được sử dụng trong phiên bản ES6 trở lên để tạo ra một cách tiếp cận mới cho việc tạo ra các lớp (class) trong lập trình hướng đối tượng. Tuy nhiên, mặc dù có tên gọi \"class\", JavaScript không thực sự sử dụng các lớp như trong các ngôn ngữ lập trình hướng đối tượng khác như Java hoặc C++. \n\nThay vào đó, \"class\" trong JavaScript chỉ là một cú pháp cho việc tạo ra các đối tượng và phương thức. Nó giúp tạo ra một cách tiếp cận dễ hiểu và dễ đọc hơn cho việc tạo các lớp. Bạn có thể sử dụng \"class\" để định nghĩa các thuộc tính và phương thức cho một đối tượng, nhưng không thực sự tạo ra một lớp như trong các ngôn ngữ lập trình hướng đối tượng khác.",
+        "response_time_ms": 4390,
+        "token_f1": 0.106383
+      },
+      "rag": {
+        "answer": "Trong JavaScript, `class` là một từ khóa để định nghĩa lớp, tương tự như các ngôn ngữ lập trình khác như Java hoặc TypeScript. Khi sử dụng `class`, bạn có thể tạo ra một lớp mới, từ đó tạo ra các đối tượng có cùng dữ liệu và hành vi.\n\nKhi sử dụng `new` với một lớp, bạn tạo ra một đối tượng mới từ lớp đó. Constructor được gọi tự động khi tạo đối tượng mới từ lớp. Constructor cho phép bạn khởi tạo các thuộc tính cho đối tượng mới.\n\nVí dụ trong ngữ cảnh bạn đưa ra:\n\n```js\nclass Course {\n  constructor(id, title) {\n    this.id = id;\n    this.title = title;\n    this.students = [];\n  }\n\n  enroll(student) {\n    this.students.push(student);\n  }\n}\n\nconst javascriptCourse = new Course(1, \"JavaScript cơ bản\");\n```\n\nTrong ví dụ này, `Course` là một lớp, và `javascriptCourse` là một đối tượng mới được tạo từ lớp `Course`. Constructor của lớp `Course` được gọi khi tạo `javascriptCourse`, và nó khởi tạo các thuộc tính `id`, `title`, và `students` cho đối tượng `javascriptCourse`.",
+        "response_time_ms": 6979,
+        "token_f1": 0.151261,
+        "groundedness": 0.546296,
+        "mode": "llm-rag",
+        "retrieval_hit": true,
+        "retrieval_rank": 1,
+        "all_retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/07-lop-va-huong-doi-tuong.md",
+            "heading": "Khai báo class và constructor",
+            "score": 0.71472
+          },
+          {
+            "position": 2,
+            "source": "documents/07-lop-va-huong-doi-tuong.md",
+            "heading": "Thuộc tính và method static",
+            "score": 0.606975
+          },
+          {
+            "position": 3,
+            "source": "documents/07-lop-va-huong-doi-tuong.md",
+            "heading": "Trường private",
+            "score": 0.583359
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/07-lop-va-huong-doi-tuong.md",
+            "heading": "Khai báo class và constructor",
+            "score": 0.71472
+          },
+          {
+            "position": 2,
+            "source": "documents/07-lop-va-huong-doi-tuong.md",
+            "heading": "Thuộc tính và method static",
+            "score": 0.606975
+          },
+          {
+            "position": 3,
+            "source": "documents/07-lop-va-huong-doi-tuong.md",
+            "heading": "Trường private",
+            "score": 0.583359
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "RT-07-02",
+      "topic": "lop-va-huong-doi-tuong",
+      "question": "Trong JavaScript, “new” có ý nghĩa hoặc hoạt động như thế nào?",
+      "gold_answer": "Toán tử new tạo instance, liên kết prototype và gọi constructor của class.",
+      "gold_source": "documents/07-lop-va-huong-doi-tuong.md",
+      "baseline": {
+        "answer": "Trong JavaScript, từ khóa \"new\" được sử dụng để tạo ra một đối tượng mới. Khi bạn sử dụng \"new\" trước một hàm tạo đối tượng (constructor function), nó sẽ khởi tạo một đối tượng mới và gọi hàm đó để định nghĩa các thuộc tính và phương thức cho đối tượng đó. Sau đó, nó sẽ trả về đối tượng mới đó.",
+        "response_time_ms": 2289,
+        "token_f1": 0.16
+      },
+      "rag": {
+        "answer": "Trong JavaScript, khi bạn sử dụng `new` với một class, nó không chỉ tạo ra một đối tượng mới, mà còn gọi constructor của class đó. Constructor được gọi để khởi tạo đối tượng mới và gán các thuộc tính ban đầu. Sau khi constructor được gọi, đối tượng mới được trả về. Ví dụ trong ngữ cảnh bạn đã đưa ra, `javascriptCourse` là một đối tượng mới được tạo ra từ class `Course`.",
+        "response_time_ms": 2737,
+        "token_f1": 0.140351,
+        "groundedness": 0.680851,
+        "mode": "llm-rag",
+        "retrieval_hit": true,
+        "retrieval_rank": 1,
+        "all_retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/07-lop-va-huong-doi-tuong.md",
+            "heading": "Khai báo class và constructor",
+            "score": 0.572962
+          },
+          {
+            "position": 2,
+            "source": "documents/07-lop-va-huong-doi-tuong.md",
+            "heading": "Thuộc tính và method static",
+            "score": 0.523253
+          },
+          {
+            "position": 3,
+            "source": "documents/07-lop-va-huong-doi-tuong.md",
+            "heading": "Trường private",
+            "score": 0.499885
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/07-lop-va-huong-doi-tuong.md",
+            "heading": "Khai báo class và constructor",
+            "score": 0.572962
+          },
+          {
+            "position": 2,
+            "source": "documents/07-lop-va-huong-doi-tuong.md",
+            "heading": "Thuộc tính và method static",
+            "score": 0.523253
+          },
+          {
+            "position": 3,
+            "source": "documents/07-lop-va-huong-doi-tuong.md",
+            "heading": "Trường private",
+            "score": 0.499885
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "RT-07-03",
+      "topic": "lop-va-huong-doi-tuong",
+      "question": "Trong JavaScript, “extends” có ý nghĩa hoặc hoạt động như thế nào?",
+      "gold_answer": "extends tạo lớp con kế thừa hành vi từ lớp cha.",
+      "gold_source": "documents/07-lop-va-huong-doi-tuong.md",
+      "baseline": {
+        "answer": "Trong JavaScript, không có từ khóa \"extends\" như trong một số ngôn ngữ lập trình khác như Java hoặc TypeScript. JavaScript không hỗ trợ khái niệm kế thừa từ lớp. Tuy nhiên, bạn có thể sử dụng các công cụ như ES6 Classes và các thư viện như Lodash để tạo ra các lớp con.",
+        "response_time_ms": 2009,
+        "token_f1": 0.25641
+      },
+      "rag": {
+        "answer": "Trong JavaScript, `extends` là từ khóa được sử dụng để tạo ra một lớp con từ một lớp cha. Khi sử dụng `extends`, lớp con có thể kế thừa các thuộc tính và phương thức từ lớp cha. Tuy nhiên, lớp con không thể thay đổi hoặc mở rộng các phương thức của lớp cha mà không gọi `super(...)` trong constructor lớp con. `super(...)` cho phép lớp con tiếp tục sử dụng phương thức của lớp cha mà không bị thay đổi.",
+        "response_time_ms": 2830,
+        "token_f1": 0.25,
+        "groundedness": 0.592593,
+        "mode": "llm-rag",
+        "retrieval_hit": true,
+        "retrieval_rank": 1,
+        "all_retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/07-lop-va-huong-doi-tuong.md",
+            "heading": "Kế thừa với extends và super",
+            "score": 0.61469
+          },
+          {
+            "position": 2,
+            "source": "documents/07-lop-va-huong-doi-tuong.md",
+            "heading": "Getter và setter",
+            "score": 0.493487
+          },
+          {
+            "position": 3,
+            "source": "documents/07-lop-va-huong-doi-tuong.md",
+            "heading": "Thuộc tính và method static",
+            "score": 0.475525
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/07-lop-va-huong-doi-tuong.md",
+            "heading": "Kế thừa với extends và super",
+            "score": 0.61469
+          },
+          {
+            "position": 2,
+            "source": "documents/07-lop-va-huong-doi-tuong.md",
+            "heading": "Getter và setter",
+            "score": 0.493487
+          },
+          {
+            "position": 3,
+            "source": "documents/07-lop-va-huong-doi-tuong.md",
+            "heading": "Thuộc tính và method static",
+            "score": 0.475525
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "RT-07-04",
+      "topic": "lop-va-huong-doi-tuong",
+      "question": "Trong JavaScript, “static” có ý nghĩa hoặc hoạt động như thế nào?",
+      "gold_answer": "Thành viên static thuộc về class và được gọi qua tên class thay vì qua instance.",
+      "gold_source": "documents/07-lop-va-huong-doi-tuong.md",
+      "baseline": {
+        "answer": "Trong JavaScript, từ khóa \"static\" không được sử dụng. Tuy nhiên, bạn có thể tạo các thuộc tính và phương thức tĩnh tương tự bằng cách sử dụng đối tượng và hàm. \"Static\" trong lập trình Java hoặc C++ không có trong JavaScript.",
+        "response_time_ms": 1735,
+        "token_f1": 0.111111
+      },
+      "rag": {
+        "answer": "Trong JavaScript, thuộc tính và phương thức `static` thuộc về lớp và không phụ thuộc vào các instance của lớp. Điều này có nghĩa là bạn có thể truy cập chúng thông qua lớp mà không cần tạo ra một instance của lớp đó. Ví dụ, trong lớp `Score`, phương thức `isValid` là `static`, bạn có thể gọi nó như `Score.isValid(8)` mà không cần tạo ra một `Score` instance.",
+        "response_time_ms": 2606,
+        "token_f1": 0.222222,
+        "groundedness": 0.714286,
+        "mode": "llm-rag",
+        "retrieval_hit": true,
+        "retrieval_rank": 1,
+        "all_retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/07-lop-va-huong-doi-tuong.md",
+            "heading": "Thuộc tính và method static",
+            "score": 0.686677
+          },
+          {
+            "position": 2,
+            "source": "documents/07-lop-va-huong-doi-tuong.md",
+            "heading": "Khai báo class và constructor",
+            "score": 0.506807
+          },
+          {
+            "position": 3,
+            "source": "documents/07-lop-va-huong-doi-tuong.md",
+            "heading": "Trường private",
+            "score": 0.502018
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/07-lop-va-huong-doi-tuong.md",
+            "heading": "Thuộc tính và method static",
+            "score": 0.686677
+          },
+          {
+            "position": 2,
+            "source": "documents/07-lop-va-huong-doi-tuong.md",
+            "heading": "Khai báo class và constructor",
+            "score": 0.506807
+          },
+          {
+            "position": 3,
+            "source": "documents/07-lop-va-huong-doi-tuong.md",
+            "heading": "Trường private",
+            "score": 0.502018
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "RT-07-05",
+      "topic": "lop-va-huong-doi-tuong",
+      "question": "Trong JavaScript, “getter và setter” có ý nghĩa hoặc hoạt động như thế nào?",
+      "gold_answer": "Getter và setter kiểm soát cách đọc hoặc gán một giá trị theo cú pháp thuộc tính.",
+      "gold_source": "documents/07-lop-va-huong-doi-tuong.md",
+      "baseline": {
+        "answer": "Trong JavaScript, getter và setter là hai phương thức đặc biệt được sử dụng để tạo getter và setter property. Getter là một phương thức được sử dụng để lấy giá trị của một property, trong khi setter được sử dụng để đặt giá trị cho property đó. \n\nVí dụ, nếu bạn có một property private trong một class, bạn có thể sử dụng getter và setter để kiểm soát cách property này được truy cập và thay đổi. Điều này giúp bảo vệ dữ liệu và cho phép bạn kiểm soát cách dữ liệu được xử lý.",
+        "response_time_ms": 3067,
+        "token_f1": 0.164384
+      },
+      "rag": {
+        "answer": "Trong JavaScript, getter và setter là một cách để định nghĩa các thuộc tính của một lớp. Getter cho phép bạn định nghĩa một hàm để lấy giá trị của thuộc tính, trong khi setter cho phép bạn định nghĩa một hàm để gán giá trị cho thuộc tính. Điều này cho phép bạn kiểm soát cách dữ liệu được lấy ra và gán vào thuộc tính, giúp tránh tác dụng phụ không mong muốn và cho phép bạn thêm logic phức tạp vào việc lấy và gán giá trị.",
+        "response_time_ms": 2780,
+        "token_f1": 0.257143,
+        "groundedness": 0.526316,
+        "mode": "llm-rag",
+        "retrieval_hit": true,
+        "retrieval_rank": 1,
+        "all_retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/07-lop-va-huong-doi-tuong.md",
+            "heading": "Getter và setter",
+            "score": 0.674241
+          },
+          {
+            "position": 2,
+            "source": "documents/07-lop-va-huong-doi-tuong.md",
+            "heading": "instanceof",
+            "score": 0.551171
+          },
+          {
+            "position": 3,
+            "source": "documents/07-lop-va-huong-doi-tuong.md",
+            "heading": "Thuộc tính và method static",
+            "score": 0.51773
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/07-lop-va-huong-doi-tuong.md",
+            "heading": "Getter và setter",
+            "score": 0.674241
+          },
+          {
+            "position": 2,
+            "source": "documents/07-lop-va-huong-doi-tuong.md",
+            "heading": "instanceof",
+            "score": 0.551171
+          },
+          {
+            "position": 3,
+            "source": "documents/07-lop-va-huong-doi-tuong.md",
+            "heading": "Thuộc tính và method static",
+            "score": 0.51773
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "RT-08-01",
+      "topic": "bat-dong-bo",
+      "question": "Trong JavaScript, “event loop” có ý nghĩa hoặc hoạt động như thế nào?",
+      "gold_answer": "Event loop đưa callback sẵn sàng vào thực thi khi call stack đã trống.",
+      "gold_source": "documents/08-bat-dong-bo.md",
+      "baseline": {
+        "answer": "\"Event loop\" trong JavaScript hoạt động như một cơ chế quản lý xử lý các sự kiện và các hàm callback. Nó giúp JavaScript xử lý các sự kiện và các hàm callback một cách hiệu quả, đặc biệt là khi có nhiều hoạt động đang chờ xử lý cùng một lúc. Khi một sự kiện xảy ra, nó được đẩy vào một hàng đợi, và \"event loop\" sẽ xử lý chúng theo thứ tự. Nếu có một hàm callback, \"event loop\" sẽ đợi đến khi hàm đó hoàn thành trước khi tiếp tục xử lý các sự kiện khác.",
+        "response_time_ms": 3304,
+        "token_f1": 0.111111
+      },
+      "rag": {
+        "answer": "Trong JavaScript, \"event loop\" hoạt động như một cơ chế quản lý các tác vụ và xử lý các sự kiện. Nó giúp đảm bảo rằng JavaScript không bị \"block\" khi đang chờ kết quả từ các tác vụ như gọi API, đọc dữ liệu từ file hoặc đợi kết quả từ một hàm đồng bộ. \n\nKhi một tác vụ bắt đầu, nó được thêm vào hàng đợi của event loop. Khi call stack (mã đang chạy) trống, event loop sẽ lấy một tác vụ từ hàng đợi và chạy nó. \n\nEvent loop cũng xử lý các sự kiện như sự kiện click, sự kiện load trang web, và các sự kiện khác. Khi một sự kiện xảy ra, nó được thêm vào hàng đợi sự kiện và event loop sẽ xử lý chúng một cách hợp lý.\n\nĐiều này giúp JavaScript có thể xử lý nhiều tác vụ cùng một lúc, không chỉ chờ đợi một tác vụ hoàn tất mà không làm gián đoạn các tác vụ khác.",
+        "response_time_ms": 5515,
+        "token_f1": 0.081301,
+        "groundedness": 0.357143,
+        "mode": "llm-rag",
+        "retrieval_hit": true,
+        "retrieval_rank": 1,
+        "all_retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/08-bat-dong-bo.md",
+            "heading": "Đồng bộ, bất đồng bộ và event loop",
+            "score": 0.583129
+          },
+          {
+            "position": 2,
+            "source": "documents/08-bat-dong-bo.md",
+            "heading": "async và await",
+            "score": 0.507247
+          },
+          {
+            "position": 3,
+            "source": "documents/08-bat-dong-bo.md",
+            "heading": "Promise",
+            "score": 0.485853
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/08-bat-dong-bo.md",
+            "heading": "Đồng bộ, bất đồng bộ và event loop",
+            "score": 0.583129
+          },
+          {
+            "position": 2,
+            "source": "documents/08-bat-dong-bo.md",
+            "heading": "async và await",
+            "score": 0.507247
+          },
+          {
+            "position": 3,
+            "source": "documents/08-bat-dong-bo.md",
+            "heading": "Promise",
+            "score": 0.485853
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "RT-08-02",
+      "topic": "bat-dong-bo",
+      "question": "Trong JavaScript, “Promise” có ý nghĩa hoặc hoạt động như thế nào?",
+      "gold_answer": "Promise biểu diễn kết quả tương lai của một thao tác bất đồng bộ.",
+      "gold_source": "documents/08-bat-dong-bo.md",
+      "baseline": {
+        "answer": "Trong JavaScript, Promise là một đối tượng dùng để biểu diễn một giá trị có thể được lấy sau một thời gian nhất định hoặc có thể xảy ra một lỗi. Nó cho phép bạn xử lý các tác vụ đồng bộ và không đồng bộ một cách hiệu quả. Một Promise có thể ở trong một trong ba trạng thái: pending (chưa xác định), fulfilled (đã hoàn thành) hoặc rejected (đã từ chối).",
+        "response_time_ms": 2547,
+        "token_f1": 0.217391
+      },
+      "rag": {
+        "answer": "Promise trong JavaScript hoạt như một đại diện cho một giá trị có thể được lấy sau một thời gian nhất định hoặc sau khi một tác vụ nào đó hoàn thành. Nó có thể ở trong ba trạng thái: `pending` (chưa xác định), `fulfilled` (đã thành công) hoặc `rejected` (đã từ chối). Khi một Promise chuyển sang trạng thái `fulfilled`, nó không thể chuyển sang trạng thái khác nữa. \n\nPromise có các phương thức như `then` để xử lý kết quả thành công, `catch` để xử lý lỗi, và `finally` để thực hiện một hành động nào đó, bất kể kết quả là gì. Mỗi lần gọi `then` sẽ trả về một Promise mới, cho phép tạo chuỗi xử lý.",
+        "response_time_ms": 5759,
+        "token_f1": 0.119048,
+        "groundedness": 0.689189,
+        "mode": "llm-rag",
+        "retrieval_hit": true,
+        "retrieval_rank": 1,
+        "all_retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/08-bat-dong-bo.md",
+            "heading": "Promise",
+            "score": 0.607534
+          },
+          {
+            "position": 2,
+            "source": "documents/08-bat-dong-bo.md",
+            "heading": "Chạy tuần tự và song song",
+            "score": 0.605651
+          },
+          {
+            "position": 3,
+            "source": "documents/08-bat-dong-bo.md",
+            "heading": "async và await",
+            "score": 0.600846
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/08-bat-dong-bo.md",
+            "heading": "Promise",
+            "score": 0.607534
+          },
+          {
+            "position": 2,
+            "source": "documents/08-bat-dong-bo.md",
+            "heading": "Chạy tuần tự và song song",
+            "score": 0.605651
+          },
+          {
+            "position": 3,
+            "source": "documents/08-bat-dong-bo.md",
+            "heading": "async và await",
+            "score": 0.600846
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "RT-08-03",
+      "topic": "bat-dong-bo",
+      "question": "Trong JavaScript, “then catch finally” có ý nghĩa hoặc hoạt động như thế nào?",
+      "gold_answer": "then xử lý thành công, catch xử lý lỗi và finally chạy sau cùng dù thành công hay thất bại.",
+      "gold_source": "documents/08-bat-dong-bo.md",
+      "baseline": {
+        "answer": "Trong JavaScript, \"then\", \"catch\", và \"finally\" là các phương thức được sử dụng trong việc xử lý Promises. Promises dùng để xử lý các tác vụ có thể mất thời gian hoặc có thể lỗi. \n\n- \"then\" được sử dụng để xử lý thành công của Promises. Bạn có thể cung cấp một hoặc hai callback cho nó. Nếu Promises thành công, thì callback đầu tiên sẽ được gọi. Nếu Promises thất bại, thì callback thứ hai sẽ được gọi.\n\n- \"catch\" cũng xử lý Promises thất bại. Bạn chỉ cần cung cấp một callback cho nó. Nếu Promises thất bại, callback này sẽ được gọi.\n\n- \"finally\" được sử dụng để thực hiện một đoạn mã nào đó, bất kể Promises thành công hay thất bại. Đoạn mã này sẽ được gọi sau khi Promises hoàn tất, nhưng trước khi Promises xử lý kết quả cuối cùng. Điều này thường được sử dụng để thực hiện các tác vụ cần thiết như đóng kết nối hoặc gỡ cài đặt.",
+        "response_time_ms": 5533,
+        "token_f1": 0.229508
+      },
+      "rag": {
+        "answer": "Trong JavaScript, `then`, `catch`, và `finally` hoạt động như sau với Promises:\n\n- `then`: Được gọi khi Promise đã được fulfilled (hoàn thành). Nó xử lý kết quả thành công và trả về một Promise mới. Bạn có thể gọi `then` nhiều lần để tạo chuỗi xử lý.\n\n- `catch`: Được gọi khi Promise bị từ chối (rejetted). Nó xử lý lỗi và cũng trả về một Promise mới. Bạn có thể gọi `catch` nhiều lần.\n\n- `finally`: Được gọi sau cùng, bất kể Promise đã kết thúc như thế nào. Nó cho phép bạn thực hiện một hành động nào đó, ví dụ như ghi log hoặc đóng kết nối, mà không phụ thuộc vào kết quả của Promise. `finally` luôn được gọi, dù là Promise đã fulfilled hay rejected.\n\nVí dụ trong mã JavaScript:\n\n```js\nfetch(\"/api/courses\")\n  .then(response => {\n    if (!response.ok) throw new Error(`HTTP ${response.status}`);\n    return response.json();\n  })\n  .then(data => console.log(data))\n  .catch(error => console.error(error))\n  .finally(() => console.log(\"Đã kết thúc yêu cầu\"));\n```\n\nTrong ví dụ trên, `then` xử lý kết quả thành công, `catch` xử lý lỗi, và `finally` đảm bảo rằng một thông điệp kết thúc yêu cầu sẽ được ghi log dù kết quả là gì.",
+        "response_time_ms": 9275,
+        "token_f1": 0.176101,
+        "groundedness": 0.640845,
+        "mode": "llm-rag",
+        "retrieval_hit": true,
+        "retrieval_rank": 1,
+        "all_retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/08-bat-dong-bo.md",
+            "heading": "Promise",
+            "score": 0.570426
+          },
+          {
+            "position": 2,
+            "source": "documents/08-bat-dong-bo.md",
+            "heading": "async và await",
+            "score": 0.529942
+          },
+          {
+            "position": 3,
+            "source": "documents/08-bat-dong-bo.md",
+            "heading": "Xử lý lỗi",
+            "score": 0.507827
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/08-bat-dong-bo.md",
+            "heading": "Promise",
+            "score": 0.570426
+          },
+          {
+            "position": 2,
+            "source": "documents/08-bat-dong-bo.md",
+            "heading": "async và await",
+            "score": 0.529942
+          },
+          {
+            "position": 3,
+            "source": "documents/08-bat-dong-bo.md",
+            "heading": "Xử lý lỗi",
+            "score": 0.507827
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "RT-08-04",
+      "topic": "bat-dong-bo",
+      "question": "Trong JavaScript, “await” có ý nghĩa hoặc hoạt động như thế nào?",
+      "gold_answer": "await chờ một Promise bên trong hàm async và ném lỗi nếu Promise bị từ chối.",
+      "gold_source": "documents/08-bat-dong-bo.md",
+      "baseline": {
+        "answer": "Trong JavaScript, từ khóa \"await\" được sử dụng trong các Promises hoặc async/await để chờ cho một Promise resolve trước khi tiếp tục. Khi bạn sử dụng \"await\", nó sẽ pause dòng code đang chạy và chờ cho Promise resolve. Khi Promise resolve, \"await\" sẽ lấy giá trị của Promise và tiếp tục dòng code. Nếu Promise bị reject, \"await\" sẽ throw ra exception.",
+        "response_time_ms": 2499,
+        "token_f1": 0.177778
+      },
+      "rag": {
+        "answer": "Trong JavaScript, từ khóa `await` được sử dụng trong hàm `async`. Khi gặp `await`, nó sẽ tạm dừng việc thực thi hàm đó cho đến khi promise được resolve hoặc reject. Sau đó, nó sẽ tiếp tục việc thực thi hàm và trả về giá trị của promise. Nếu promise bị từ chối, hàm `await` sẽ ném lỗi.",
+        "response_time_ms": 2149,
+        "token_f1": 0.238095,
+        "groundedness": 0.727273,
+        "mode": "llm-rag",
+        "retrieval_hit": true,
+        "retrieval_rank": 1,
+        "all_retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/08-bat-dong-bo.md",
+            "heading": "async và await",
+            "score": 0.617477
+          },
+          {
+            "position": 2,
+            "source": "documents/08-bat-dong-bo.md",
+            "heading": "Đồng bộ, bất đồng bộ và event loop",
+            "score": 0.60292
+          },
+          {
+            "position": 3,
+            "source": "documents/08-bat-dong-bo.md",
+            "heading": "Chạy tuần tự và song song",
+            "score": 0.578743
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/08-bat-dong-bo.md",
+            "heading": "async và await",
+            "score": 0.617477
+          },
+          {
+            "position": 2,
+            "source": "documents/08-bat-dong-bo.md",
+            "heading": "Đồng bộ, bất đồng bộ và event loop",
+            "score": 0.60292
+          },
+          {
+            "position": 3,
+            "source": "documents/08-bat-dong-bo.md",
+            "heading": "Chạy tuần tự và song song",
+            "score": 0.578743
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "RT-08-05",
+      "topic": "bat-dong-bo",
+      "question": "Trong JavaScript, “Promise.allSettled” có ý nghĩa hoặc hoạt động như thế nào?",
+      "gold_answer": "Promise.allSettled chờ tất cả Promise và trả trạng thái của từng tác vụ.",
+      "gold_source": "documents/08-bat-dong-bo.md",
+      "baseline": {
+        "answer": "Promise.allSettled là một phương thức trong JavaScript, dùng để xử lý một loạt các Promises. Nó không chỉ kiểm tra các Promises đã resolve hay reject, mà còn lưu ý đến trạng thái của các Promises, cho dù chúng resolve hay reject. Điều này có nghĩa là nó sẽ trả về một mảng các objects, mỗi objects chứa một trường \"value\" nếu Promises resolve, và một trường \"reason\" nếu Promises reject. Điều này cho phép bạn dễ dàng xử lý kết quả của Promises, không chỉ xem chúng đã resolve hay reject mà còn xem giá trị hoặc lý do của chúng.",
+        "response_time_ms": 3527,
+        "token_f1": 0.111111
+      },
+      "rag": {
+        "answer": "`Promise.allSettled` chờ tất cả các promise trong một nhóm kết thúc và trả về một array chứa thông tin về kết quả của mỗi promise, dù kết quả đó là thành công hay thất bại. Điều này giúp bạn biết được tất cả các promise đã kết thúc như thế nào, không chỉ biết kết quả cuối cùng của chúng.",
+        "response_time_ms": 1902,
+        "token_f1": 0.208333,
+        "groundedness": 0.657895,
+        "mode": "llm-rag",
+        "retrieval_hit": true,
+        "retrieval_rank": 1,
+        "all_retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/08-bat-dong-bo.md",
+            "heading": "Chạy tuần tự và song song",
+            "score": 0.611344
+          },
+          {
+            "position": 2,
+            "source": "documents/08-bat-dong-bo.md",
+            "heading": "Promise",
+            "score": 0.534838
+          },
+          {
+            "position": 3,
+            "source": "documents/08-bat-dong-bo.md",
+            "heading": "async và await",
+            "score": 0.515997
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/08-bat-dong-bo.md",
+            "heading": "Chạy tuần tự và song song",
+            "score": 0.611344
+          },
+          {
+            "position": 2,
+            "source": "documents/08-bat-dong-bo.md",
+            "heading": "Promise",
+            "score": 0.534838
+          },
+          {
+            "position": 3,
+            "source": "documents/08-bat-dong-bo.md",
+            "heading": "async và await",
+            "score": 0.515997
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "RT-09-01",
+      "topic": "module",
+      "question": "Trong JavaScript, “module” có ý nghĩa hoặc hoạt động như thế nào?",
+      "gold_answer": "Module chia chương trình thành các file có trách nhiệm rõ và phạm vi riêng.",
+      "gold_source": "documents/09-module.md",
+      "baseline": {
+        "answer": "Trong JavaScript, \"module\" không giống như trong các ngôn ngữ lập trình khác như Java hoặc Python. Tuy nhiên, JavaScript có thể sử dụng các phương pháp để tạo ra \"module\" tương tự. Thường, chúng ta sử dụng `export` và `import` để tạo module trong JavaScript. \n\nVí dụ, bạn có thể tạo một module đơn giản như sau:\n\n```javascript\n// file1.js\nexport function sayHello() {\n    return \"Hello!\";\n}\n```\n\nTrong file khác, bạn có thể import và sử dụng hàm này như sau:\n\n```javascript\n// file2.js\nimport { sayHello } from './file1.js';\n\nconsole.log(sayHello()); // Kết quả: \"Hello!\"\n```\n\nĐây chỉ là một cách đơn giản để chia nhỏ mã JavaScript thành các module nhỏ hơn, giúp mã dễ quản lý và tái sử dụng.",
+        "response_time_ms": 4978,
+        "token_f1": 0.141176
+      },
+      "rag": {
+        "answer": "Trong JavaScript, module giúp chia chương trình thành các phần nhỏ, rõ ràng và độc lập. Mỗi module có thể chứa biến và hàm riêng, không ảnh hưởng đến biến và hàm khác. Điều này giúp quản lý mã và tránh xung đột biến. Module cũng giúp giảm sự phức tạp của mã và dễ dàng quản lý.",
+        "response_time_ms": 1972,
+        "token_f1": 0.210526,
+        "groundedness": 0.422222,
+        "mode": "llm-rag",
+        "retrieval_hit": true,
+        "retrieval_rank": 1,
+        "all_retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/09-module.md",
+            "heading": "Mục đích của module",
+            "score": 0.595878
+          },
+          {
+            "position": 2,
+            "source": "documents/09-module.md",
+            "heading": "Dynamic import",
+            "score": 0.595
+          },
+          {
+            "position": 3,
+            "source": "documents/09-module.md",
+            "heading": "Re-export và file tổng hợp",
+            "score": 0.562026
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/09-module.md",
+            "heading": "Mục đích của module",
+            "score": 0.595878
+          },
+          {
+            "position": 2,
+            "source": "documents/09-module.md",
+            "heading": "Dynamic import",
+            "score": 0.595
+          },
+          {
+            "position": 3,
+            "source": "documents/09-module.md",
+            "heading": "Re-export và file tổng hợp",
+            "score": 0.562026
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "RT-09-02",
+      "topic": "module",
+      "question": "Trong JavaScript, “import” có ý nghĩa hoặc hoạt động như thế nào?",
+      "gold_answer": "import khai báo phụ thuộc và lấy giá trị được export từ module khác.",
+      "gold_source": "documents/09-module.md",
+      "baseline": {
+        "answer": "Trong JavaScript, từ khóa \"import\" được sử dụng trong các dự án sử dụng ES6 hoặc ECMAScript 2015 trở lên. Nó cho phép bạn lấy các hàm, lớp, hoặc các tệp khác từ một tệp JavaScript khác. Tuy nhiên, \"import\" hoạt động như một công cụ để lấy các phần từ một tệp JavaScript và không thể sử dụng để tải các tệp JavaScript khác vào một tệp JavaScript hiện tại. Nó không hoạt động trong các trình duyệt hiện tại mà không có hỗ trợ ES6.",
+        "response_time_ms": 3214,
+        "token_f1": 0.107143
+      },
+      "rag": {
+        "answer": "Trong JavaScript, lệnh `import` được sử dụng để tải module khi cần, thay vì tải chúng ngay lập tức như CommonJS. Nó trả về một Promise, cho phép bạn chờ đợi module được tải trước khi sử dụng. Điều này hữu ích khi bạn muốn giảm tải ban đầu hoặc chỉ tải module khi cần.",
+        "response_time_ms": 2883,
+        "token_f1": 0.083333,
+        "groundedness": 0.5,
+        "mode": "llm-rag",
+        "retrieval_hit": true,
+        "retrieval_rank": 1,
+        "all_retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/09-module.md",
+            "heading": "Dynamic import",
+            "score": 0.60292
+          },
+          {
+            "position": 2,
+            "source": "documents/09-module.md",
+            "heading": "Named export và named import",
+            "score": 0.559617
+          },
+          {
+            "position": 3,
+            "source": "documents/09-module.md",
+            "heading": "ES module trên trình duyệt và Node.js",
+            "score": 0.541374
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/09-module.md",
+            "heading": "Dynamic import",
+            "score": 0.60292
+          },
+          {
+            "position": 2,
+            "source": "documents/09-module.md",
+            "heading": "Named export và named import",
+            "score": 0.559617
+          },
+          {
+            "position": 3,
+            "source": "documents/09-module.md",
+            "heading": "ES module trên trình duyệt và Node.js",
+            "score": 0.541374
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "RT-09-03",
+      "topic": "module",
+      "question": "Trong JavaScript, “default export” có ý nghĩa hoặc hoạt động như thế nào?",
+      "gold_answer": "Mỗi module có tối đa một default export và bên import có thể tự đặt tên.",
+      "gold_source": "documents/09-module.md",
+      "baseline": {
+        "answer": "Trong JavaScript, \"default export\" là một cách để bạn có thể xuất một module ra ngoài mà không cần phải sử dụng toán tử `export`. Khi bạn sử dụng `export default`, bạn chỉ cần viết code của bạn trong một module và nó sẽ được xuất ra ngoài mà không cần phải sử dụng toán tử `export`. Khi bạn import module đó, bạn chỉ cần sử dụng tên module mà không cần thêm `default`. Ví dụ:\n\n```javascript\n// file.js\nexport default function sayHello() {\n  console.log(\"Hello!\");\n}\n\n// file2.js\nimport sayHello from './file.js';\nsayHello(); // Output: Hello!\n```\n\nTrong trường hợp này, `sayHello` là một hàm được xuất ra từ `file.js` dưới dạng `default export`. Khi bạn import `file.js`, bạn chỉ cần sử dụng `sayHello` mà không cần thêm `default`.",
+        "response_time_ms": 5088,
+        "token_f1": 0.097561
+      },
+      "rag": {
+        "answer": "Trong JavaScript, \"default export\" là một cách để một module chỉ xuất một phần tử chính mà không cần đặt tên. Khi bạn sử dụng `export default`, bạn chỉ cần viết một dòng code mà không đặt tên nó. Khi bạn import nó, bạn không cần đặt tên, chỉ cần sử dụng `import` và đặt tên tùy ý. Ví dụ: `import myDefaultExport from './myModule'`.",
+        "response_time_ms": 2358,
+        "token_f1": 0.255319,
+        "groundedness": 0.5,
+        "mode": "llm-rag",
+        "retrieval_hit": true,
+        "retrieval_rank": 1,
+        "all_retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/09-module.md",
+            "heading": "Default export",
+            "score": 0.671974
+          },
+          {
+            "position": 2,
+            "source": "documents/09-module.md",
+            "heading": "Named export và named import",
+            "score": 0.581304
+          },
+          {
+            "position": 3,
+            "source": "documents/09-module.md",
+            "heading": "ES module trên trình duyệt và Node.js",
+            "score": 0.527409
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/09-module.md",
+            "heading": "Default export",
+            "score": 0.671974
+          },
+          {
+            "position": 2,
+            "source": "documents/09-module.md",
+            "heading": "Named export và named import",
+            "score": 0.581304
+          },
+          {
+            "position": 3,
+            "source": "documents/09-module.md",
+            "heading": "ES module trên trình duyệt và Node.js",
+            "score": 0.527409
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "RT-09-04",
+      "topic": "module",
+      "question": "Trong JavaScript, “ES module trong Node.js” có ý nghĩa hoặc hoạt động như thế nào?",
+      "gold_answer": "Node.js nhận ES module qua đuôi .mjs hoặc package.json có type là module.",
+      "gold_source": "documents/09-module.md",
+      "baseline": {
+        "answer": "Trong JavaScript, ES modules (ES6 modules) trong Node.js hoạt động dựa trên cách ES modules hoạt động trong các trình duyệt. Chúng cho phép bạn import và export các module trong dự án của mình. \n\nKhi sử dụng trong Node.js, bạn có thể sử dụng lệnh `import` và `export` để tương tác với các module khác. Ví dụ, bạn có thể import một module từ thư mục khác trong dự án của bạn bằng cách sử dụng `import { functionName } from 'module-name';`.\n\nĐối với Node.js, bạn cũng có thể sử dụng `require` thay vì `import` để load các module. Ví dụ: `const myModule = require('module-name');`.\n\nTuy nhiên, trong Node.js, bạn không cần phải sử dụng `import` và `export` để load các module. Bạn có thể sử dụng `require` để load các module.",
+        "response_time_ms": 4804,
+        "token_f1": 0.088889
+      },
+      "rag": {
+        "answer": "Trong JavaScript, ES module trong Node.js hoạt động theo một số quy tắc cụ thể:\n\n- Sử dụng định dạng file có đuôi `.mjs` hoặc đặt `\"type\": \"module\"` trong `package.json` để cho phép sử dụng ES module.\n- Các module ES được tải theo chế độ strict và script ES module được hoãn thực thi đến khi HTML được phân tích.\n- Sử dụng `import` và `export` để định nghĩa và sử dụng các module.\n- Không nên trộn lẫn giữa CommonJS và ES module trong cùng một dự án.\n\nĐó là cách Node.js hỗ trợ ES module, giúp tạo ra một môi trường phát triển đồng nhất giữa JavaScript trong Node.js và JavaScript trong trình duyệt.",
+        "response_time_ms": 3934,
+        "token_f1": 0.210526,
+        "groundedness": 0.61194,
+        "mode": "llm-rag",
+        "retrieval_hit": true,
+        "retrieval_rank": 1,
+        "all_retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/09-module.md",
+            "heading": "ES module trên trình duyệt và Node.js",
+            "score": 0.596173
+          },
+          {
+            "position": 2,
+            "source": "documents/09-module.md",
+            "heading": "Dynamic import",
+            "score": 0.579949
+          },
+          {
+            "position": 3,
+            "source": "documents/09-module.md",
+            "heading": "Default export",
+            "score": 0.462999
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/09-module.md",
+            "heading": "ES module trên trình duyệt và Node.js",
+            "score": 0.596173
+          },
+          {
+            "position": 2,
+            "source": "documents/09-module.md",
+            "heading": "Dynamic import",
+            "score": 0.579949
+          },
+          {
+            "position": 3,
+            "source": "documents/09-module.md",
+            "heading": "Default export",
+            "score": 0.462999
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "RT-09-05",
+      "topic": "module",
+      "question": "Trong JavaScript, “dynamic import” có ý nghĩa hoặc hoạt động như thế nào?",
+      "gold_answer": "import() trả về Promise và tải module khi chương trình cần đến.",
+      "gold_source": "documents/09-module.md",
+      "baseline": {
+        "answer": "Trong JavaScript, \"dynamic import\" cho phép bạn import các module sau khi code đã được chạy. Điều này có nghĩa là bạn có thể load module chỉ khi cần, thay vì load tất cả module ngay khi code chạy. Điều này giúp tối ưu hóa tài nguyên và thời gian load trang web.",
+        "response_time_ms": 1930,
+        "token_f1": 0.136364
+      },
+      "rag": {
+        "answer": "Trong JavaScript, \"dynamic import\" hoạt động như một cách để tải một module chỉ khi cần sử dụng nó. Nó trả về một Promises, cho phép bạn chờ đợi module được tải trước khi sử dụng. Điều này hữu ích khi bạn muốn giảm lượng mã được tải ban đầu hoặc chỉ tải một module khi cần thiết.",
+        "response_time_ms": 2832,
+        "token_f1": 0.238095,
+        "groundedness": 0.606061,
+        "mode": "llm-rag",
+        "retrieval_hit": true,
+        "retrieval_rank": 1,
+        "all_retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/09-module.md",
+            "heading": "Dynamic import",
+            "score": 0.516408
+          },
+          {
+            "position": 2,
+            "source": "documents/09-module.md",
+            "heading": "Named export và named import",
+            "score": 0.487569
+          },
+          {
+            "position": 3,
+            "source": "documents/09-module.md",
+            "heading": "Circular dependency",
+            "score": 0.47182
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/09-module.md",
+            "heading": "Dynamic import",
+            "score": 0.516408
+          },
+          {
+            "position": 2,
+            "source": "documents/09-module.md",
+            "heading": "Named export và named import",
+            "score": 0.487569
+          },
+          {
+            "position": 3,
+            "source": "documents/09-module.md",
+            "heading": "Circular dependency",
+            "score": 0.47182
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "RT-10-01",
+      "topic": "dom-va-su-kien",
+      "question": "Trong JavaScript, “DOM” có ý nghĩa hoặc hoạt động như thế nào?",
+      "gold_answer": "DOM biểu diễn tài liệu HTML thành cây đối tượng mà JavaScript có thể đọc và thay đổi.",
+      "gold_source": "documents/10-dom-va-su-kien.md",
+      "baseline": {
+        "answer": "DOM (Document Object Model) trong JavaScript là một mô hình lập trình đa phương tiện cho phép bạn tương tác với cấu trúc của một trang web. Nó cho phép bạn xem, tạo, sửa đổi và xóa các phần tử HTML và các thuộc tính của chúng. DOM hoạt động bằng cách tạo ra một cây cấu trúc cho phép bạn truy cập và chỉnh sửa các phần tử HTML của trang web như một cấu trúc dữ liệu.",
+        "response_time_ms": 2586,
+        "token_f1": 0.153846
+      },
+      "rag": {
+        "answer": "DOM trong JavaScript biểu diễn tài liệu HTML thành một cây đối tượng. Điều này cho phép JavaScript đọc và thay đổi nội dung của tài liệu. `document` là điểm bắt đầu để tìm các phần tử trong tài liệu. Ví dụ, `document.querySelector` tìm phần tử đầu tiên khớp với một CSS selector, trong khi `document.querySelectorAll` trả về một NodeList chứa tất cả các phần tử khớp.",
+        "response_time_ms": 3317,
+        "token_f1": 0.366667,
+        "groundedness": 0.804348,
+        "mode": "llm-rag",
+        "retrieval_hit": true,
+        "retrieval_rank": 1,
+        "all_retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/10-dom-va-su-kien.md",
+            "heading": "DOM là gì",
+            "score": 0.59442
+          },
+          {
+            "position": 2,
+            "source": "documents/10-dom-va-su-kien.md",
+            "heading": "Nguyên tắc cho giao diện đồ án",
+            "score": 0.565708
+          },
+          {
+            "position": 3,
+            "source": "documents/10-dom-va-su-kien.md",
+            "heading": "Thời điểm chạy script",
+            "score": 0.536954
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/10-dom-va-su-kien.md",
+            "heading": "DOM là gì",
+            "score": 0.59442
+          },
+          {
+            "position": 2,
+            "source": "documents/10-dom-va-su-kien.md",
+            "heading": "Nguyên tắc cho giao diện đồ án",
+            "score": 0.565708
+          },
+          {
+            "position": 3,
+            "source": "documents/10-dom-va-su-kien.md",
+            "heading": "Thời điểm chạy script",
+            "score": 0.536954
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "RT-10-02",
+      "topic": "dom-va-su-kien",
+      "question": "Trong JavaScript, “querySelectorAll” có ý nghĩa hoặc hoạt động như thế nào?",
+      "gold_answer": "querySelectorAll trả NodeList gồm tất cả phần tử khớp selector.",
+      "gold_source": "documents/10-dom-va-su-kien.md",
+      "baseline": {
+        "answer": "querySelectorAll trong JavaScript là một phương thức giúp bạn lấy tất cả các thẻ HTML hoặc các thuộc tính có cùng một selector. Nó trả về một NodeList, một kiểu dữ liệu tương tự như mảng, chứa các đối tượng Node. Phương thức này rất hữu ích khi bạn cần tìm kiếm nhiều mục trong một trang web.",
+        "response_time_ms": 1962,
+        "token_f1": 0.25
+      },
+      "rag": {
+        "answer": "`querySelectorAll` trong JavaScript hoạt động như một phương thức trả về một NodeList chứa tất cả các phần tử trong tài liệu HTML mà CSS selector của bạn khớp. Nó tìm tất cả các phần tử thay vì chỉ tìm phần tử đầu tiên như `querySelector`. Điều này rất hữu ích khi bạn cần xử lý nhiều phần tử cùng một lúc.",
+        "response_time_ms": 2951,
+        "token_f1": 0.235294,
+        "groundedness": 0.666667,
+        "mode": "llm-rag",
+        "retrieval_hit": true,
+        "retrieval_rank": 1,
+        "all_retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/10-dom-va-su-kien.md",
+            "heading": "DOM là gì",
+            "score": 0.639641
+          },
+          {
+            "position": 2,
+            "source": "documents/10-dom-va-su-kien.md",
+            "heading": "Thay đổi nội dung an toàn",
+            "score": 0.545114
+          },
+          {
+            "position": 3,
+            "source": "documents/10-dom-va-su-kien.md",
+            "heading": "Thời điểm chạy script",
+            "score": 0.511689
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/10-dom-va-su-kien.md",
+            "heading": "DOM là gì",
+            "score": 0.639641
+          },
+          {
+            "position": 2,
+            "source": "documents/10-dom-va-su-kien.md",
+            "heading": "Thay đổi nội dung an toàn",
+            "score": 0.545114
+          },
+          {
+            "position": 3,
+            "source": "documents/10-dom-va-su-kien.md",
+            "heading": "Thời điểm chạy script",
+            "score": 0.511689
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "RT-10-03",
+      "topic": "dom-va-su-kien",
+      "question": "Trong JavaScript, “innerHTML” có ý nghĩa hoặc hoạt động như thế nào?",
+      "gold_answer": "innerHTML phân tích chuỗi thành HTML và có rủi ro chèn mã nếu dùng dữ liệu chưa làm sạch.",
+      "gold_source": "documents/10-dom-va-su-kien.md",
+      "baseline": {
+        "answer": "Trong JavaScript, thuộc tính `innerHTML` dùng để cập nhật hoặc lấy nội dung HTML của một phần tử DOM. Khi bạn đặt một chuỗi vào `innerHTML`, nó sẽ thay thế nội dung hiện tại của phần tử đó bằng chuỗi HTML mới. Ngược lại, nếu bạn lấy `innerHTML` của một phần tử, bạn sẽ nhận được chuỗi HTML của nội dung đó.",
+        "response_time_ms": 2359,
+        "token_f1": 0.156863
+      },
+      "rag": {
+        "answer": "`innerHTML` trong JavaScript hoạt động như một thuộc tính của các phần tử DOM. Nó cho phép bạn thêm, xóa hoặc thay đổi nội dung HTML của một phần tử. Khi bạn gán một chuỗi vào `innerHTML`, nó sẽ thay thế tất cả nội dung hiện tại của phần tử đó với nội dung bạn đã gán. Điều này có thể gây nguy hiểm nếu bạn sử dụng dữ liệu người dùng mà không làm sạch nó, vì nó có thể chứa mã độc.",
+        "response_time_ms": 2701,
+        "token_f1": 0.25,
+        "groundedness": 0.62,
+        "mode": "llm-rag",
+        "retrieval_hit": true,
+        "retrieval_rank": 1,
+        "all_retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/10-dom-va-su-kien.md",
+            "heading": "Thay đổi nội dung an toàn",
+            "score": 0.623038
+          },
+          {
+            "position": 2,
+            "source": "documents/10-dom-va-su-kien.md",
+            "heading": "DOM là gì",
+            "score": 0.59758
+          },
+          {
+            "position": 3,
+            "source": "documents/10-dom-va-su-kien.md",
+            "heading": "Nguyên tắc cho giao diện đồ án",
+            "score": 0.564167
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/10-dom-va-su-kien.md",
+            "heading": "Thay đổi nội dung an toàn",
+            "score": 0.623038
+          },
+          {
+            "position": 2,
+            "source": "documents/10-dom-va-su-kien.md",
+            "heading": "DOM là gì",
+            "score": 0.59758
+          },
+          {
+            "position": 3,
+            "source": "documents/10-dom-va-su-kien.md",
+            "heading": "Nguyên tắc cho giao diện đồ án",
+            "score": 0.564167
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "RT-10-04",
+      "topic": "dom-va-su-kien",
+      "question": "Trong JavaScript, “addEventListener” có ý nghĩa hoặc hoạt động như thế nào?",
+      "gold_answer": "addEventListener đăng ký hàm xử lý sự kiện mà không ghi đè listener khác.",
+      "gold_source": "documents/10-dom-va-su-kien.md",
+      "baseline": {
+        "answer": "Trong JavaScript, phương thức `addEventListener` được sử dụng để thêm một sự kiện vào một đối tượng DOM. Khi một sự kiện được kích hoạt (ví dụ: khi người dùng nhấp chuột vào một nút), JavaScript sẽ thực thi một đoạn mã mà bạn đã cung cấp. Đây là một cách để bạn có thể xử lý các sự kiện trong ứng dụng web của mình mà không cần phải viết mã xử lý sự kiện trực tiếp trong HTML.",
+        "response_time_ms": 2705,
+        "token_f1": 0.20339
+      },
+      "rag": {
+        "answer": "`addEventListener` trong JavaScript dùng để đăng ký một sự kiện. Nó cho phép bạn thêm một hàm xử lý sự kiện vào một phần tử DOM. Khi sự kiện được kích hoạt, hàm xử lý sẽ được gọi. Đặc biệt, `addEventListener` không ghi đè các sự kiện đã được đăng ký trước đó, cho phép bạn thêm nhiều sự kiện cho một phần tử mà không làm mất các sự kiện cũ.",
+        "response_time_ms": 2330,
+        "token_f1": 0.350877,
+        "groundedness": 0.688889,
+        "mode": "llm-rag",
+        "retrieval_hit": true,
+        "retrieval_rank": 1,
+        "all_retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/10-dom-va-su-kien.md",
+            "heading": "Lắng nghe sự kiện",
+            "score": 0.72367
+          },
+          {
+            "position": 2,
+            "source": "documents/10-dom-va-su-kien.md",
+            "heading": "Hành vi mặc định và lan truyền sự kiện",
+            "score": 0.639504
+          },
+          {
+            "position": 3,
+            "source": "documents/10-dom-va-su-kien.md",
+            "heading": "DOM là gì",
+            "score": 0.550721
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/10-dom-va-su-kien.md",
+            "heading": "Lắng nghe sự kiện",
+            "score": 0.72367
+          },
+          {
+            "position": 2,
+            "source": "documents/10-dom-va-su-kien.md",
+            "heading": "Hành vi mặc định và lan truyền sự kiện",
+            "score": 0.639504
+          },
+          {
+            "position": 3,
+            "source": "documents/10-dom-va-su-kien.md",
+            "heading": "DOM là gì",
+            "score": 0.550721
+          }
+        ]
+      }
+    },
+    {
+      "test_id": "RT-10-05",
+      "topic": "dom-va-su-kien",
+      "question": "Trong JavaScript, “preventDefault” có ý nghĩa hoặc hoạt động như thế nào?",
+      "gold_answer": "preventDefault ngăn hành vi mặc định của sự kiện như gửi form hoặc mở liên kết.",
+      "gold_source": "documents/10-dom-va-su-kien.md",
+      "baseline": {
+        "answer": "Trong JavaScript, phương thức `preventDefault()` thường được sử dụng trong sự kiện như sự kiện nhấp chuột (click) hoặc sự kiện nhúng (submit) của một thẻ HTML. Khi một sự kiện được kích hoạt, nó có thể tự động thực hiện một số hành động nhất định, ví dụ như mở một thẻ liên kết trong trình duyệt mới. `preventDefault()` giúp ngăn chặn hành động này, cho phép bạn kiểm soát hoàn toàn cách sự kiện được xử lý.",
+        "response_time_ms": 2865,
+        "token_f1": 0.262295
+      },
+      "rag": {
+        "answer": "Trong JavaScript, `preventDefault()` là một phương thức dùng để ngăn chặn hành vi mặc định của một sự kiện. Hành vi mặc định thường liên quan đến một hành động tự động, như gửi một form hoặc mở một liên kết khi người dùng nhấp vào nó. Khi bạn gọi `preventDefault()` trong một sự kiện, bạn đang ngăn chặn hành vi mặc định đó và cho phép bạn kiểm soát hành vi của sự kiện. Sau khi gọi `preventDefault()`, bạn có thể sử dụng `FormData` để lấy dữ liệu từ form.",
+        "response_time_ms": 3012,
+        "token_f1": 0.318841,
+        "groundedness": 0.526316,
+        "mode": "llm-rag",
+        "retrieval_hit": true,
+        "retrieval_rank": 1,
+        "all_retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/10-dom-va-su-kien.md",
+            "heading": "Thời điểm chạy script",
+            "score": 0.635972
+          },
+          {
+            "position": 2,
+            "source": "documents/10-dom-va-su-kien.md",
+            "heading": "Form",
+            "score": 0.589985
+          },
+          {
+            "position": 3,
+            "source": "documents/10-dom-va-su-kien.md",
+            "heading": "Hành vi mặc định và lan truyền sự kiện",
+            "score": 0.580362
+          }
+        ],
+        "retrieved_sources": [
+          {
+            "position": 1,
+            "source": "documents/10-dom-va-su-kien.md",
+            "heading": "Thời điểm chạy script",
+            "score": 0.635972
+          },
+          {
+            "position": 2,
+            "source": "documents/10-dom-va-su-kien.md",
+            "heading": "Form",
+            "score": 0.589985
+          },
+          {
+            "position": 3,
+            "source": "documents/10-dom-va-su-kien.md",
+            "heading": "Hành vi mặc định và lan truyền sự kiện",
+            "score": 0.580362
+          }
+        ]
+      }
+    }
+  ]
+}
