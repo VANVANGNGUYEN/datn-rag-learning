@@ -17,7 +17,7 @@ async function main() {
       const [course] = await connection.execute("INSERT INTO courses(instructor_id,course_code,title,description,status) VALUES (?,?,?,?,'published')", [teacher.user_id,item.code,item.title,item.description]);
       const chosen = [];
       for (const topic of item.topics) {
-        if (!/^documents\/sample-html-css\/[a-z0-9_-]+\.md$/.test(topic.document.path) || !fs.existsSync(path.join(config.projectRoot,topic.document.path)) || topic.questions.length !== 5) throw new Error('Thiếu học liệu hoặc câu hỏi mẫu.');
+        if (!/^documents\/sample-html-css\/[a-z0-9_-]+\.md$/.test(topic.document.path) || !fs.existsSync(path.join(config.projectRoot,topic.document.path)) || topic.questions.length < 5) throw new Error('Thiếu học liệu hoặc câu hỏi mẫu.');
         const [createdTopic] = await connection.execute('INSERT INTO topics(course_id,slug,title,description,sort_order) VALUES (?,?,?,?,?)', [course.insertId,topic.slug,topic.title,topic.description,topic.order]);
         const [lesson] = await connection.execute("INSERT INTO lessons(course_id,topic_id,slug,title,content,sort_order,status) VALUES (?,?,?,?,?,?,'published')", [course.insertId,createdTopic.insertId,topic.lesson.slug,topic.lesson.title,topic.lesson.content,topic.lesson.sort_order]);
         const [document] = await connection.execute("INSERT INTO documents(course_id,lesson_id,topic_id,uploaded_by,title,file_name,source_path,file_type,indexing_status) VALUES (?,?,?,?,?,?,?,'text','pending')", [course.insertId,lesson.insertId,createdTopic.insertId,teacher.user_id,topic.document.title,path.basename(topic.document.path),topic.document.path]);
@@ -30,7 +30,7 @@ async function main() {
       }
       const [quiz] = await connection.execute("INSERT INTO quizzes(course_id,created_by,title,description,time_limit_minutes,max_attempts,status) VALUES (?,?,?,?,20,5,'published')", [course.insertId,teacher.user_id,`Kiểm tra ${item.title}`, 'Bài kiểm tra mẫu theo các chủ đề của khóa học.']);
       for (const [index, id] of chosen.entries()) await connection.execute('INSERT INTO quiz_questions(quiz_id,question_id,sort_order,points) VALUES (?,?,?,1)', [quiz.insertId,id,index+1]);
-      console.log(`${item.code}: đã tạo 5 chủ đề, 5 bài học, 25 câu hỏi và bài kiểm tra mẫu.`);
+      console.log(`${item.code}: đã tạo 5 chủ đề, 5 bài học, ${item.topics.reduce((total, topic) => total + topic.questions.length, 0)} câu hỏi và bài kiểm tra mẫu.`);
     }
     await connection.commit();
     console.log('Tài liệu mẫu ở trạng thái chờ lập chỉ mục. Chạy npm run index khi đã cấu hình Gemini.');

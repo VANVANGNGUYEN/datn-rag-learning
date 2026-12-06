@@ -159,6 +159,34 @@
                 "correct": false
               }
             ]
+          },
+          {
+            "difficulty": "easy",
+            "text": "cấu trúc trang html",
+            "answer": "html",
+            "explanation": null,
+            "options": [
+              {
+                "label": "A",
+                "text": "html",
+                "correct": true
+              },
+              {
+                "label": "B",
+                "text": "css",
+                "correct": false
+              },
+              {
+                "label": "C",
+                "text": "js",
+                "correct": false
+              },
+              {
+                "label": "D",
+                "text": "kotlin",
+                "correct": false
+              }
+            ]
           }
         ]
       },
