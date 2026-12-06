@@ -20,7 +20,7 @@ SHOW TABLES;
 Kết quả mong đợi:
 
 - Database `datn_learning` được tạo với bảng mã `utf8mb4`.
-- Có 22 bảng nghiệp vụ và thực nghiệm.
+- Có 28 bảng theo cấu trúc hiện tại, bao gồm bảng lịch sử hội thoại, thực hành và báo lỗi câu hỏi.
 - Khóa học `JS_BASIC` và 10 chủ đề được thêm.
 
 ## Tạo tài khoản cho ứng dụng

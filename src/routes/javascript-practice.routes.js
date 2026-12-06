@@ -4,10 +4,14 @@ const { requireAuth, allowRoles } = require('../middleware/auth');
 const { asyncHandler, httpError } = require('../utils/http');
 const { exercises } = require('../services/javascript-exercises');
 const { runJavascript } = require('../services/javascript-sandbox-service');
+const { requestLlm } = require('../services/llm-service');
+const { createRagRateLimit } = require('../services/rag-rate-limit');
+const config = require('../config');
 
 const router = express.Router();
 router.use(requireAuth, allowRoles('student'));
 const runsByUser = new Map();
+const limitHints = createRagRateLimit({ maxRequests: 3, windowMs: 60000 });
 
 router.get('/exercises', (_request, response) => {
   response.json({ exercises: exercises.map(({ id, title, description, starter }) => ({ id, title, description, starter })) });
@@ -38,6 +42,18 @@ router.post('/run', asyncHandler(async (request, response) => {
   await pool.execute('INSERT INTO javascript_practice_attempts (student_id,exercise_id,code,passed_tests,total_tests) VALUES (?,?,?,?,?)',
     [request.user.userId, exercise.id, code, result.passed, result.total]);
   response.json(result);
+}));
+
+router.post('/hint', asyncHandler(async (request, response) => {
+  const exercise = exercises.find(item => item.id === request.body.exerciseId);
+  const code = request.body.code;
+  if (!exercise || typeof code !== 'string' || !code.trim() || Buffer.byteLength(code, 'utf8') > 8000) throw httpError(400, 'Bài tập hoặc mã JavaScript không hợp lệ.');
+  if (config.llm.provider !== 'gemini') throw httpError(503, 'Trợ lý Gemini chưa được cấu hình.');
+  limitHints(request.user.userId);
+  try {
+    const answer = await requestLlm('Dựa vào đề bài và mã bên dưới, hãy giải thích lỗi hoặc điều cần kiểm tra, sau đó gợi ý cách sửa từng bước bằng tiếng Việt. Không chạy mã, không tự khẳng định kết quả kiểm thử và không đưa sẵn toàn bộ lời giải.', `Đề bài: ${exercise.description}\n\nMã học viên:\n${code}`, config.llm);
+    response.json({ answer });
+  } catch (error) { throw httpError(503, error.publicMessage || 'Không thể lấy gợi ý từ Gemini. Vui lòng thử lại.'); }
 }));
 
 module.exports = router;

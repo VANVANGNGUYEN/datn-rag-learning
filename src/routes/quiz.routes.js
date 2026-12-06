@@ -519,7 +519,7 @@ router.get("/history/:attemptId", allowRoles("student"), asyncHandler(async (req
      WHERE qa.attempt_id = ? AND qa.student_id = ? AND qa.status = 'graded'`, [attemptId, request.user.userId]);
   if (!attempt) throw httpError(404, "Không tìm thấy kết quả.");
   const [answers] = await pool.execute(
-    `SELECT aa.answer_id AS answerId, t.topic_id AS topicId, qb.question_text AS questionText, t.title AS topicTitle, aa.is_correct AS isCorrect,
+    `SELECT aa.answer_id AS answerId, qb.question_id AS questionId, t.topic_id AS topicId, qb.question_text AS questionText, t.title AS topicTitle, aa.is_correct AS isCorrect,
             COALESCE(o.option_text, aa.answer_text) AS selectedAnswer,
             qb.correct_answer AS correctAnswer, qb.explanation
      FROM attempt_answers aa JOIN question_bank qb ON qb.question_id = aa.question_id

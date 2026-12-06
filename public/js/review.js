@@ -61,7 +61,7 @@ document.addEventListener("submit", async event => {
   target.innerHTML = '<p class="muted">Đang kiểm tra...</p>';
   try {
     const result = await api(`/review/${form.dataset.practiceForm}/practice/check`, { method: "POST", body: JSON.stringify({ questionId: Number(form.dataset.questionId), optionId: Number(new FormData(form).get("optionId")) }) });
-    target.innerHTML = `<p><strong>${result.isCorrect ? "Đúng" : "Chưa đúng"}.</strong> Đáp án: ${escapeHtml(result.correctAnswer)}</p>${result.explanation ? `<p>${escapeHtml(result.explanation)}</p>` : ""}${renderReviewAnswer(result.rag)}`;
+    target.innerHTML = `<p><strong>${result.isCorrect ? "Đúng" : "Chưa đúng"}.</strong> Đáp án: ${escapeHtml(result.correctAnswer)}</p>${result.explanation ? `<p>${escapeHtml(result.explanation)}</p>` : ""}${renderReviewAnswer(result.rag)}<button class="link-button" type="button" data-report-question="${Number(form.dataset.questionId)}">Báo lỗi câu hỏi</button>`;
     try { await refreshReviewSchedule(form.dataset.practiceForm); } catch (_error) { showToast('Đã lưu kết quả; tải lại trang để xem lịch mới.', 'error'); }
   } catch (error) { target.innerHTML = `<p class="form-error">${escapeHtml(error.message)}</p>`; }
   finally { button.disabled = false; }

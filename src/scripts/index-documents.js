@@ -16,12 +16,12 @@ async function main() {
     // Đọc danh sách trong MySQL, kể cả học liệu chưa có trong chỉ mục cũ.
     const [uploaded] = await pool.execute(`SELECT d.document_id AS documentId, d.source_path AS source, d.title, t.slug AS topicId
       FROM documents d JOIN topics t ON t.topic_id = d.topic_id AND t.course_id = d.course_id
-      WHERE d.source_path LIKE 'documents/uploads/%'`);
+      WHERE d.source_path LIKE 'documents/uploads/%' OR d.source_path LIKE 'documents/sample-html-css/%'`);
     const existing = new Set(documents.map(document => document.source));
     for (const row of uploaded) {
       const source = row.source.replace(/\\/g, "/");
       if (existing.has(source)) continue;
-      const root = fs.realpathSync(path.join(config.projectRoot, "documents", "uploads"));
+      const root = fs.realpathSync(path.join(config.projectRoot, "documents"));
       const file = fs.realpathSync(path.resolve(config.projectRoot, source));
       if (!file.toLowerCase().startsWith(root.toLowerCase() + path.sep)) throw new Error("Đường dẫn tài liệu tải lên không hợp lệ.");
       const data = fs.readFileSync(file);

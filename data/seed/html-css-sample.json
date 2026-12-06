@@ -1,0 +1,1596 @@
+[
+  {
+    "code": "HTML_BASIC",
+    "title": "HTML cơ bản",
+    "description": "Kiến thức nền tảng về HTML qua năm chủ đề.",
+    "topics": [
+      {
+        "slug": "cau-truc-trang-html",
+        "title": "Cấu trúc trang HTML",
+        "description": "Một tài liệu HTML thường bắt đầu bằng <!DOCTYPE html>, có phần tử html chứa head và body. Phần head lưu thông tin trang; phần body chứa nội dung hiển thị.",
+        "order": 1,
+        "lesson": {
+          "slug": "cau-truc-trang-html",
+          "title": "Cấu trúc trang HTML",
+          "content": "# Cấu trúc trang HTML\n\n## Mục tiêu\n\nSau bài này, bạn có thể tạo một trang HTML đơn giản và phân biệt phần thông tin trang với nội dung hiển thị.\n\n## HTML là gì?\n\nHTML là ngôn ngữ đánh dấu dùng để mô tả cấu trúc nội dung trên trang web. Trình duyệt đọc các phần tử HTML để hiển thị tiêu đề, đoạn văn, hình ảnh và các thành phần khác. HTML không thay thế CSS để định dạng hay JavaScript để xử lý tương tác.\n\n## Một tài liệu HTML cơ bản\n\n```html\n<!DOCTYPE html>\n<html lang=\"vi\">\n<head>\n  <meta charset=\"UTF-8\">\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n  <title>Trang học HTML</title>\n</head>\n<body>\n  <h1>Xin chào!</h1>\n  <p>Đây là trang HTML đầu tiên của tôi.</p>\n</body>\n</html>\n```\n\nKhai báo `<!DOCTYPE html>` cho trình duyệt biết tài liệu sử dụng HTML5. Phần tử `<html>` bao quanh tài liệu; thuộc tính `lang=\"vi\"` cho biết ngôn ngữ chính là tiếng Việt.\n\n## Phần head và body\n\n`<head>` chứa thông tin phục vụ trình duyệt. Ví dụ, `charset=\"UTF-8\"` giúp hiển thị tiếng Việt, còn `<title>` đặt tiêu đề trên thẻ trình duyệt. Thẻ viewport giúp trang hiển thị phù hợp hơn trên thiết bị di động.\n\n`<body>` chứa nội dung người dùng nhìn thấy, chẳng hạn tiêu đề `<h1>` và đoạn văn `<p>`. Phần lớn phần tử gồm thẻ mở, nội dung và thẻ đóng; một số phần tử như `<meta>` không có thẻ đóng riêng.\n\n## Thực hành\n\n1. Tạo tệp `index.html` và nhập ví dụ trên.\n2. Đổi nội dung trong `<title>`, `<h1>` và `<p>` theo ý bạn.\n3. Lưu tệp rồi mở bằng trình duyệt. Quan sát sự khác nhau giữa tiêu đề trên thẻ trình duyệt và tiêu đề trong trang.\n\n## Ghi nhớ\n\n- Mỗi trang HTML cần có cấu trúc rõ ràng với `head` và `body`.\n- Dùng UTF-8 để văn bản tiếng Việt được hiển thị đúng.\n",
+          "sort_order": 1
+        },
+        "document": {
+          "title": "Học liệu: Cấu trúc trang HTML",
+          "path": "documents/sample-html-css/html_basic-cau-truc-trang-html.md"
+        },
+        "questions": [
+          {
+            "difficulty": "easy",
+            "text": "Khai báo nào cho biết tài liệu dùng HTML5?",
+            "answer": "<!DOCTYPE html>",
+            "explanation": "Đáp án đúng: <!DOCTYPE html>. Một tài liệu HTML thường bắt đầu bằng <!DOCTYPE html>, có phần tử html chứa head và body. Phần head lưu thông tin trang; phần body chứa nội dung hiển thị.",
+            "options": [
+              {
+                "label": "A",
+                "text": "<!DOCTYPE html>",
+                "correct": true
+              },
+              {
+                "label": "B",
+                "text": "<html5>",
+                "correct": false
+              },
+              {
+                "label": "C",
+                "text": "<meta html5>",
+                "correct": false
+              },
+              {
+                "label": "D",
+                "text": "<doctype version=\"5\">",
+                "correct": false
+              }
+            ]
+          },
+          {
+            "difficulty": "easy",
+            "text": "Phần tử gốc của tài liệu HTML là gì?",
+            "answer": "<html>",
+            "explanation": "Đáp án đúng: <html>. Một tài liệu HTML thường bắt đầu bằng <!DOCTYPE html>, có phần tử html chứa head và body. Phần head lưu thông tin trang; phần body chứa nội dung hiển thị.",
+            "options": [
+              {
+                "label": "A",
+                "text": "<head>",
+                "correct": false
+              },
+              {
+                "label": "B",
+                "text": "<body>",
+                "correct": false
+              },
+              {
+                "label": "C",
+                "text": "<main>",
+                "correct": false
+              },
+              {
+                "label": "D",
+                "text": "<html>",
+                "correct": true
+              }
+            ]
+          },
+          {
+            "difficulty": "medium",
+            "text": "Nội dung chính hiển thị trên trang thường nằm trong phần tử nào?",
+            "answer": "<body>",
+            "explanation": "Đáp án đúng: <body>. Một tài liệu HTML thường bắt đầu bằng <!DOCTYPE html>, có phần tử html chứa head và body. Phần head lưu thông tin trang; phần body chứa nội dung hiển thị.",
+            "options": [
+              {
+                "label": "A",
+                "text": "<title>",
+                "correct": false
+              },
+              {
+                "label": "B",
+                "text": "<meta>",
+                "correct": false
+              },
+              {
+                "label": "C",
+                "text": "<body>",
+                "correct": true
+              },
+              {
+                "label": "D",
+                "text": "<head>",
+                "correct": false
+              }
+            ]
+          },
+          {
+            "difficulty": "medium",
+            "text": "Phần tử nào đặt tiêu đề xuất hiện trên thẻ trình duyệt?",
+            "answer": "<title>",
+            "explanation": "Đáp án đúng: <title>. Một tài liệu HTML thường bắt đầu bằng <!DOCTYPE html>, có phần tử html chứa head và body. Phần head lưu thông tin trang; phần body chứa nội dung hiển thị.",
+            "options": [
+              {
+                "label": "A",
+                "text": "<caption>",
+                "correct": false
+              },
+              {
+                "label": "B",
+                "text": "<title>",
+                "correct": true
+              },
+              {
+                "label": "C",
+                "text": "<h1>",
+                "correct": false
+              },
+              {
+                "label": "D",
+                "text": "<header>",
+                "correct": false
+              }
+            ]
+          },
+          {
+            "difficulty": "hard",
+            "text": "Thẻ meta charset=\"UTF-8\" thường được đặt ở đâu?",
+            "answer": "Trong <head>",
+            "explanation": "Đáp án đúng: Trong <head>. Một tài liệu HTML thường bắt đầu bằng <!DOCTYPE html>, có phần tử html chứa head và body. Phần head lưu thông tin trang; phần body chứa nội dung hiển thị.",
+            "options": [
+              {
+                "label": "A",
+                "text": "Trong <head>",
+                "correct": true
+              },
+              {
+                "label": "B",
+                "text": "Trong <footer>",
+                "correct": false
+              },
+              {
+                "label": "C",
+                "text": "Trong <table>",
+                "correct": false
+              },
+              {
+                "label": "D",
+                "text": "Trong <form>",
+                "correct": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "van-ban-lien-ket",
+        "title": "Văn bản và liên kết",
+        "description": "Các thẻ h1 đến h6 dùng cho tiêu đề, p cho đoạn văn. Thẻ a tạo liên kết bằng thuộc tính href; strong thể hiện nội dung quan trọng.",
+        "order": 2,
+        "lesson": {
+          "slug": "van-ban-lien-ket",
+          "title": "Văn bản và liên kết",
+          "content": "# Văn bản và liên kết trong HTML\n\n## Mục tiêu\n\nBiết tạo tiêu đề, đoạn văn và liên kết, đồng thời sử dụng các phần tử mang ý nghĩa phù hợp với nội dung.\n\n## Tiêu đề và đoạn văn\n\nHTML có các cấp tiêu đề từ `<h1>` đến `<h6>`. `<h1>` thường thể hiện tiêu đề chính của trang, còn các cấp thấp hơn tổ chức nội dung thành các phần. Dùng `<p>` cho một đoạn văn; `<br>` chỉ dùng khi cần xuống dòng trong cùng nội dung, không dùng để tạo khoảng cách giữa các đoạn.\n\n```html\n<h1>Học HTML cơ bản</h1>\n<h2>Giới thiệu</h2>\n<p>HTML giúp xây dựng cấu trúc nội dung của trang web.</p>\n<p>Mỗi bài học gồm phần lý thuyết và thực hành.</p>\n```\n\n## Nhấn mạnh nội dung\n\n`<strong>` thể hiện nội dung quan trọng, còn `<em>` nhấn mạnh một từ hoặc cụm từ. Trình duyệt thường hiển thị chúng bằng chữ đậm và chữ nghiêng, nhưng ý nghĩa của chúng không chỉ là thay đổi hình thức.\n\n```html\n<p><strong>Chú ý:</strong> Lưu bài trước khi đóng trình duyệt.</p>\n<p>Hãy <em>tự chạy thử</em> từng ví dụ.</p>\n```\n\n## Tạo liên kết\n\nThẻ `<a>` dùng để tạo liên kết. Thuộc tính `href` chứa địa chỉ cần mở. Địa chỉ có thể là đường dẫn tới một trang trong cùng dự án hoặc một địa chỉ đầy đủ trên Internet.\n\n```html\n<a href=\"bai-hoc.html\">Xem bài học</a>\n<a href=\"https://example.com\">Trang ví dụ</a>\n```\n\nChọn nội dung liên kết có ý nghĩa như “Xem bài học HTML” thay vì chỉ ghi “Bấm vào đây”, để người đọc biết liên kết dẫn đến đâu.\n\n## Thực hành\n\nTạo một trang giới thiệu khóa học có một tiêu đề chính, hai tiêu đề phụ, hai đoạn văn và một liên kết đến tệp `bai-hoc.html`. Mở thử liên kết để kiểm tra đường dẫn.\n\n## Ghi nhớ\n\n- Dùng tiêu đề theo cấp để nội dung dễ đọc.\n- `href` là thuộc tính chỉ đích đến của liên kết.\n",
+          "sort_order": 2
+        },
+        "document": {
+          "title": "Học liệu: Văn bản và liên kết",
+          "path": "documents/sample-html-css/html_basic-van-ban-lien-ket.md"
+        },
+        "questions": [
+          {
+            "difficulty": "easy",
+            "text": "Thẻ nào tạo một đoạn văn?",
+            "answer": "<p>",
+            "explanation": "Đáp án đúng: <p>. Các thẻ h1 đến h6 dùng cho tiêu đề, p cho đoạn văn. Thẻ a tạo liên kết bằng thuộc tính href; strong thể hiện nội dung quan trọng.",
+            "options": [
+              {
+                "label": "A",
+                "text": "<p>",
+                "correct": true
+              },
+              {
+                "label": "B",
+                "text": "<div>",
+                "correct": false
+              },
+              {
+                "label": "C",
+                "text": "<br>",
+                "correct": false
+              },
+              {
+                "label": "D",
+                "text": "<span>",
+                "correct": false
+              }
+            ]
+          },
+          {
+            "difficulty": "easy",
+            "text": "Thẻ tiêu đề có cấp cao nhất là gì?",
+            "answer": "<h1>",
+            "explanation": "Đáp án đúng: <h1>. Các thẻ h1 đến h6 dùng cho tiêu đề, p cho đoạn văn. Thẻ a tạo liên kết bằng thuộc tính href; strong thể hiện nội dung quan trọng.",
+            "options": [
+              {
+                "label": "A",
+                "text": "<h6>",
+                "correct": false
+              },
+              {
+                "label": "B",
+                "text": "<head>",
+                "correct": false
+              },
+              {
+                "label": "C",
+                "text": "<title>",
+                "correct": false
+              },
+              {
+                "label": "D",
+                "text": "<h1>",
+                "correct": true
+              }
+            ]
+          },
+          {
+            "difficulty": "medium",
+            "text": "Thuộc tính nào xác định địa chỉ của liên kết?",
+            "answer": "href",
+            "explanation": "Đáp án đúng: href. Các thẻ h1 đến h6 dùng cho tiêu đề, p cho đoạn văn. Thẻ a tạo liên kết bằng thuộc tính href; strong thể hiện nội dung quan trọng.",
+            "options": [
+              {
+                "label": "A",
+                "text": "alt",
+                "correct": false
+              },
+              {
+                "label": "B",
+                "text": "style",
+                "correct": false
+              },
+              {
+                "label": "C",
+                "text": "href",
+                "correct": true
+              },
+              {
+                "label": "D",
+                "text": "src",
+                "correct": false
+              }
+            ]
+          },
+          {
+            "difficulty": "medium",
+            "text": "Phần tử nào thể hiện nội dung quan trọng?",
+            "answer": "<strong>",
+            "explanation": "Đáp án đúng: <strong>. Các thẻ h1 đến h6 dùng cho tiêu đề, p cho đoạn văn. Thẻ a tạo liên kết bằng thuộc tính href; strong thể hiện nội dung quan trọng.",
+            "options": [
+              {
+                "label": "A",
+                "text": "<br>",
+                "correct": false
+              },
+              {
+                "label": "B",
+                "text": "<strong>",
+                "correct": true
+              },
+              {
+                "label": "C",
+                "text": "<small>",
+                "correct": false
+              },
+              {
+                "label": "D",
+                "text": "<section>",
+                "correct": false
+              }
+            ]
+          },
+          {
+            "difficulty": "hard",
+            "text": "Thẻ nào tạo xuống dòng trong đoạn văn?",
+            "answer": "<br>",
+            "explanation": "Đáp án đúng: <br>. Các thẻ h1 đến h6 dùng cho tiêu đề, p cho đoạn văn. Thẻ a tạo liên kết bằng thuộc tính href; strong thể hiện nội dung quan trọng.",
+            "options": [
+              {
+                "label": "A",
+                "text": "<br>",
+                "correct": true
+              },
+              {
+                "label": "B",
+                "text": "<hr>",
+                "correct": false
+              },
+              {
+                "label": "C",
+                "text": "<p>",
+                "correct": false
+              },
+              {
+                "label": "D",
+                "text": "<a>",
+                "correct": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "hinh-anh-danh-sach",
+        "title": "Hình ảnh và danh sách",
+        "description": "Thẻ img hiển thị ảnh qua thuộc tính src; alt mô tả ảnh khi cần. Danh sách không thứ tự dùng ul và danh sách có thứ tự dùng ol; mỗi mục dùng li.",
+        "order": 3,
+        "lesson": {
+          "slug": "hinh-anh-danh-sach",
+          "title": "Hình ảnh và danh sách",
+          "content": "# Hình ảnh và danh sách\n\n## Mục tiêu\n\nBiết thêm hình ảnh và tạo danh sách có thứ tự hoặc không có thứ tự trong HTML.\n\n## Hiển thị hình ảnh\n\nPhần tử `<img>` sử dụng thuộc tính `src` để xác định đường dẫn tệp ảnh. Thuộc tính `alt` cung cấp văn bản thay thế, hữu ích khi ảnh không tải được và đối với công nghệ hỗ trợ người đọc.\n\n```html\n<img src=\"images/lop-hoc.jpg\" alt=\"Các học viên đang học trong lớp\">\n```\n\nĐường dẫn tương đối được tính từ vị trí của tệp HTML. Nếu tệp HTML nằm cùng thư mục với thư mục `images`, ví dụ trên sẽ tìm ảnh trong `images/lop-hoc.jpg`. Tên tệp và đường dẫn cần đúng với tệp thực tế.\n\n## Danh sách không thứ tự\n\nDùng `<ul>` khi thứ tự các mục không quan trọng. Mỗi mục được đặt trong một phần tử `<li>`.\n\n```html\n<ul>\n  <li>HTML</li>\n  <li>CSS</li>\n  <li>JavaScript</li>\n</ul>\n```\n\n## Danh sách có thứ tự\n\nDùng `<ol>` khi thứ tự có ý nghĩa, chẳng hạn các bước thực hiện. Trình duyệt sẽ đánh số các mục theo thứ tự.\n\n```html\n<ol>\n  <li>Đọc yêu cầu bài tập.</li>\n  <li>Viết mã HTML.</li>\n  <li>Mở trình duyệt để kiểm tra.</li>\n</ol>\n```\n\n## Thực hành\n\nTạo trang giới thiệu một khóa học. Thêm một ảnh minh họa có `alt`, một danh sách các chủ đề sẽ học và một danh sách các bước bắt đầu học. Thử đổi sai tên ảnh để quan sát văn bản thay thế.\n\n## Ghi nhớ\n\n- `src` chỉ đường dẫn ảnh; `alt` mô tả ảnh.\n- `ul` tạo danh sách không thứ tự, `ol` tạo danh sách có thứ tự.\n",
+          "sort_order": 3
+        },
+        "document": {
+          "title": "Học liệu: Hình ảnh và danh sách",
+          "path": "documents/sample-html-css/html_basic-hinh-anh-danh-sach.md"
+        },
+        "questions": [
+          {
+            "difficulty": "easy",
+            "text": "Thuộc tính nào chỉ đường dẫn ảnh trong thẻ img?",
+            "answer": "src",
+            "explanation": "Đáp án đúng: src. Thẻ img hiển thị ảnh qua thuộc tính src; alt mô tả ảnh khi cần. Danh sách không thứ tự dùng ul và danh sách có thứ tự dùng ol; mỗi mục dùng li.",
+            "options": [
+              {
+                "label": "A",
+                "text": "src",
+                "correct": true
+              },
+              {
+                "label": "B",
+                "text": "href",
+                "correct": false
+              },
+              {
+                "label": "C",
+                "text": "alt",
+                "correct": false
+              },
+              {
+                "label": "D",
+                "text": "action",
+                "correct": false
+              }
+            ]
+          },
+          {
+            "difficulty": "easy",
+            "text": "Thuộc tính alt của ảnh có tác dụng gì?",
+            "answer": "Cung cấp văn bản thay thế cho ảnh",
+            "explanation": "Đáp án đúng: Cung cấp văn bản thay thế cho ảnh. Thẻ img hiển thị ảnh qua thuộc tính src; alt mô tả ảnh khi cần. Danh sách không thứ tự dùng ul và danh sách có thứ tự dùng ol; mỗi mục dùng li.",
+            "options": [
+              {
+                "label": "A",
+                "text": "Chỉnh chiều rộng ảnh",
+                "correct": false
+              },
+              {
+                "label": "B",
+                "text": "Tạo liên kết cho ảnh",
+                "correct": false
+              },
+              {
+                "label": "C",
+                "text": "Tự động tải ảnh nhanh hơn",
+                "correct": false
+              },
+              {
+                "label": "D",
+                "text": "Cung cấp văn bản thay thế cho ảnh",
+                "correct": true
+              }
+            ]
+          },
+          {
+            "difficulty": "medium",
+            "text": "Thẻ nào tạo danh sách không thứ tự?",
+            "answer": "<ul>",
+            "explanation": "Đáp án đúng: <ul>. Thẻ img hiển thị ảnh qua thuộc tính src; alt mô tả ảnh khi cần. Danh sách không thứ tự dùng ul và danh sách có thứ tự dùng ol; mỗi mục dùng li.",
+            "options": [
+              {
+                "label": "A",
+                "text": "<li>",
+                "correct": false
+              },
+              {
+                "label": "B",
+                "text": "<dl>",
+                "correct": false
+              },
+              {
+                "label": "C",
+                "text": "<ul>",
+                "correct": true
+              },
+              {
+                "label": "D",
+                "text": "<ol>",
+                "correct": false
+              }
+            ]
+          },
+          {
+            "difficulty": "medium",
+            "text": "Thẻ nào tạo danh sách có thứ tự?",
+            "answer": "<ol>",
+            "explanation": "Đáp án đúng: <ol>. Thẻ img hiển thị ảnh qua thuộc tính src; alt mô tả ảnh khi cần. Danh sách không thứ tự dùng ul và danh sách có thứ tự dùng ol; mỗi mục dùng li.",
+            "options": [
+              {
+                "label": "A",
+                "text": "<list>",
+                "correct": false
+              },
+              {
+                "label": "B",
+                "text": "<ol>",
+                "correct": true
+              },
+              {
+                "label": "C",
+                "text": "<ul>",
+                "correct": false
+              },
+              {
+                "label": "D",
+                "text": "<p>",
+                "correct": false
+              }
+            ]
+          },
+          {
+            "difficulty": "hard",
+            "text": "Phần tử nào biểu diễn một mục trong ul hoặc ol?",
+            "answer": "<li>",
+            "explanation": "Đáp án đúng: <li>. Thẻ img hiển thị ảnh qua thuộc tính src; alt mô tả ảnh khi cần. Danh sách không thứ tự dùng ul và danh sách có thứ tự dùng ol; mỗi mục dùng li.",
+            "options": [
+              {
+                "label": "A",
+                "text": "<li>",
+                "correct": true
+              },
+              {
+                "label": "B",
+                "text": "<item>",
+                "correct": false
+              },
+              {
+                "label": "C",
+                "text": "<dt>",
+                "correct": false
+              },
+              {
+                "label": "D",
+                "text": "<option>",
+                "correct": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "bang-du-lieu-html",
+        "title": "Bảng dữ liệu",
+        "description": "Bảng được tạo bằng table; tr là hàng, th là ô tiêu đề và td là ô dữ liệu. Caption giúp mô tả nội dung bảng.",
+        "order": 4,
+        "lesson": {
+          "slug": "bang-du-lieu-html",
+          "title": "Bảng dữ liệu",
+          "content": "# Bảng dữ liệu trong HTML\n\n## Mục tiêu\n\nBiết tạo bảng đơn giản, xác định hàng, ô tiêu đề và ô dữ liệu.\n\n## Khi nào dùng bảng?\n\nBảng phù hợp để biểu diễn dữ liệu có quan hệ theo hàng và cột, ví dụ kết quả học tập. Không nên dùng bảng chỉ để dàn trang, vì CSS có các công cụ bố cục phù hợp hơn.\n\n## Cấu trúc cơ bản\n\n`<table>` chứa bảng, `<tr>` tạo một hàng, `<th>` tạo ô tiêu đề và `<td>` tạo ô dữ liệu. Có thể thêm `<caption>` để đặt tên cho bảng.\n\n```html\n<table>\n  <caption>Kết quả kiểm tra</caption>\n  <thead>\n    <tr><th scope=\"col\">Học viên</th><th scope=\"col\">Điểm</th></tr>\n  </thead>\n  <tbody>\n    <tr><td>An</td><td>8</td></tr>\n    <tr><td>Bình</td><td>9</td></tr>\n  </tbody>\n</table>\n```\n\n`<thead>` nhóm phần tiêu đề và `<tbody>` nhóm các hàng dữ liệu. `scope=\"col\"` cho biết ô tiêu đề áp dụng cho một cột, giúp công nghệ hỗ trợ hiểu quan hệ trong bảng.\n\n## Gộp ô\n\nThuộc tính `colspan` cho phép một ô trải qua nhiều cột; `rowspan` cho phép một ô trải qua nhiều hàng. Chỉ dùng khi cấu trúc dữ liệu thực sự cần gộp ô, vì bảng quá phức tạp sẽ khó đọc.\n\n```html\n<tr><td colspan=\"2\">Chưa có kết quả</td></tr>\n```\n\n## Thực hành\n\nTạo bảng danh sách ba bài học với hai cột “Tên bài” và “Trạng thái”. Thêm tiêu đề bảng, sau đó dùng CSS để tạo đường viền và khoảng đệm cho các ô.\n\n## Ghi nhớ\n\n- Một bảng gồm các hàng; mỗi hàng chứa các ô tiêu đề hoặc dữ liệu.\n- Dùng `th` để xác định tiêu đề thay vì chỉ làm chữ đậm bằng CSS.\n",
+          "sort_order": 4
+        },
+        "document": {
+          "title": "Học liệu: Bảng dữ liệu",
+          "path": "documents/sample-html-css/html_basic-bang-du-lieu-html.md"
+        },
+        "questions": [
+          {
+            "difficulty": "easy",
+            "text": "Thẻ nào khai báo bảng?",
+            "answer": "<table>",
+            "explanation": "Đáp án đúng: <table>. Bảng được tạo bằng table; tr là hàng, th là ô tiêu đề và td là ô dữ liệu. Caption giúp mô tả nội dung bảng.",
+            "options": [
+              {
+                "label": "A",
+                "text": "<table>",
+                "correct": true
+              },
+              {
+                "label": "B",
+                "text": "<grid>",
+                "correct": false
+              },
+              {
+                "label": "C",
+                "text": "<tab>",
+                "correct": false
+              },
+              {
+                "label": "D",
+                "text": "<data>",
+                "correct": false
+              }
+            ]
+          },
+          {
+            "difficulty": "easy",
+            "text": "Thẻ nào tạo một hàng của bảng?",
+            "answer": "<tr>",
+            "explanation": "Đáp án đúng: <tr>. Bảng được tạo bằng table; tr là hàng, th là ô tiêu đề và td là ô dữ liệu. Caption giúp mô tả nội dung bảng.",
+            "options": [
+              {
+                "label": "A",
+                "text": "<td>",
+                "correct": false
+              },
+              {
+                "label": "B",
+                "text": "<th>",
+                "correct": false
+              },
+              {
+                "label": "C",
+                "text": "<row>",
+                "correct": false
+              },
+              {
+                "label": "D",
+                "text": "<tr>",
+                "correct": true
+              }
+            ]
+          },
+          {
+            "difficulty": "medium",
+            "text": "Thẻ nào thường dùng cho ô tiêu đề bảng?",
+            "answer": "<th>",
+            "explanation": "Đáp án đúng: <th>. Bảng được tạo bằng table; tr là hàng, th là ô tiêu đề và td là ô dữ liệu. Caption giúp mô tả nội dung bảng.",
+            "options": [
+              {
+                "label": "A",
+                "text": "<tr>",
+                "correct": false
+              },
+              {
+                "label": "B",
+                "text": "<theadcell>",
+                "correct": false
+              },
+              {
+                "label": "C",
+                "text": "<th>",
+                "correct": true
+              },
+              {
+                "label": "D",
+                "text": "<td>",
+                "correct": false
+              }
+            ]
+          },
+          {
+            "difficulty": "medium",
+            "text": "Thẻ nào tạo ô dữ liệu thông thường trong bảng?",
+            "answer": "<td>",
+            "explanation": "Đáp án đúng: <td>. Bảng được tạo bằng table; tr là hàng, th là ô tiêu đề và td là ô dữ liệu. Caption giúp mô tả nội dung bảng.",
+            "options": [
+              {
+                "label": "A",
+                "text": "<caption>",
+                "correct": false
+              },
+              {
+                "label": "B",
+                "text": "<td>",
+                "correct": true
+              },
+              {
+                "label": "C",
+                "text": "<th>",
+                "correct": false
+              },
+              {
+                "label": "D",
+                "text": "<tr>",
+                "correct": false
+              }
+            ]
+          },
+          {
+            "difficulty": "hard",
+            "text": "Thẻ nào đặt tên hoặc mô tả cho bảng?",
+            "answer": "<caption>",
+            "explanation": "Đáp án đúng: <caption>. Bảng được tạo bằng table; tr là hàng, th là ô tiêu đề và td là ô dữ liệu. Caption giúp mô tả nội dung bảng.",
+            "options": [
+              {
+                "label": "A",
+                "text": "<caption>",
+                "correct": true
+              },
+              {
+                "label": "B",
+                "text": "<title>",
+                "correct": false
+              },
+              {
+                "label": "C",
+                "text": "<label>",
+                "correct": false
+              },
+              {
+                "label": "D",
+                "text": "<legend>",
+                "correct": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "bieu-mau-html",
+        "title": "Biểu mẫu",
+        "description": "Form thu thập dữ liệu người dùng. Các phần tử input, label, textarea, select và button hỗ trợ nhập liệu; thuộc tính name xác định tên trường khi gửi.",
+        "order": 5,
+        "lesson": {
+          "slug": "bieu-mau-html",
+          "title": "Biểu mẫu",
+          "content": "# Biểu mẫu trong HTML\n\n## Mục tiêu\n\nBiết tạo biểu mẫu nhập liệu và gắn nhãn phù hợp cho các trường.\n\n## Form và các trường nhập\n\nPhần tử `<form>` nhóm các trường nhập và nút gửi. Thuộc tính `name` xác định tên của trường khi dữ liệu được gửi. Thuộc tính `required` yêu cầu người dùng nhập giá trị trước khi trình duyệt cho gửi biểu mẫu.\n\n```html\n<form action=\"/dang-ky\" method=\"post\">\n  <label for=\"name\">Họ và tên</label>\n  <input id=\"name\" name=\"fullName\" type=\"text\" required>\n\n  <label for=\"email\">Email</label>\n  <input id=\"email\" name=\"email\" type=\"email\" required>\n\n  <label for=\"password\">Mật khẩu</label>\n  <input id=\"password\" name=\"password\" type=\"password\" minlength=\"8\" required>\n\n  <button type=\"submit\">Đăng ký</button>\n</form>\n```\n\nGiá trị `for` của `<label>` cần khớp với `id` của trường. Cách này giúp người dùng hiểu và chọn đúng trường. Kiểu `password` che ký tự khi nhập trên màn hình; việc truyền và lưu mật khẩu vẫn cần được xử lý an toàn ở máy chủ.\n\n## Các phần tử khác\n\n- `<textarea>` cho phép nhập văn bản nhiều dòng.\n- `<select>` và `<option>` tạo danh sách lựa chọn.\n- `<button type=\"submit\">` gửi biểu mẫu.\n\n```html\n<label for=\"note\">Ghi chú</label>\n<textarea id=\"note\" name=\"note\" rows=\"4\"></textarea>\n```\n\n## Kiểm tra dữ liệu\n\nTrình duyệt hỗ trợ kiểm tra cơ bản qua `required`, `type=\"email\"` và `minlength`. Tuy nhiên, máy chủ vẫn cần kiểm tra lại dữ liệu vì người dùng có thể gửi yêu cầu mà không thông qua biểu mẫu trên trang.\n\n## Thực hành\n\nTạo biểu mẫu đăng ký gồm họ tên, email và mật khẩu. Thử để trống một trường bắt buộc, sau đó nhập email không hợp lệ để quan sát thông báo của trình duyệt.\n",
+          "sort_order": 5
+        },
+        "document": {
+          "title": "Học liệu: Biểu mẫu",
+          "path": "documents/sample-html-css/html_basic-bieu-mau-html.md"
+        },
+        "questions": [
+          {
+            "difficulty": "easy",
+            "text": "Thẻ nào bao quanh các trường nhập liệu của biểu mẫu?",
+            "answer": "<form>",
+            "explanation": "Đáp án đúng: <form>. Form thu thập dữ liệu người dùng. Các phần tử input, label, textarea, select và button hỗ trợ nhập liệu; thuộc tính name xác định tên trường khi gửi.",
+            "options": [
+              {
+                "label": "A",
+                "text": "<form>",
+                "correct": true
+              },
+              {
+                "label": "B",
+                "text": "<input>",
+                "correct": false
+              },
+              {
+                "label": "C",
+                "text": "<label>",
+                "correct": false
+              },
+              {
+                "label": "D",
+                "text": "<fieldset-only>",
+                "correct": false
+              }
+            ]
+          },
+          {
+            "difficulty": "easy",
+            "text": "Kiểu input nào dùng để nhập mật khẩu?",
+            "answer": "password",
+            "explanation": "Đáp án đúng: password. Form thu thập dữ liệu người dùng. Các phần tử input, label, textarea, select và button hỗ trợ nhập liệu; thuộc tính name xác định tên trường khi gửi.",
+            "options": [
+              {
+                "label": "A",
+                "text": "secret",
+                "correct": false
+              },
+              {
+                "label": "B",
+                "text": "hidden-text",
+                "correct": false
+              },
+              {
+                "label": "C",
+                "text": "secure",
+                "correct": false
+              },
+              {
+                "label": "D",
+                "text": "password",
+                "correct": true
+              }
+            ]
+          },
+          {
+            "difficulty": "medium",
+            "text": "Thẻ nào gắn nhãn mô tả cho một trường nhập?",
+            "answer": "<label>",
+            "explanation": "Đáp án đúng: <label>. Form thu thập dữ liệu người dùng. Các phần tử input, label, textarea, select và button hỗ trợ nhập liệu; thuộc tính name xác định tên trường khi gửi.",
+            "options": [
+              {
+                "label": "A",
+                "text": "<caption>",
+                "correct": false
+              },
+              {
+                "label": "B",
+                "text": "<title>",
+                "correct": false
+              },
+              {
+                "label": "C",
+                "text": "<label>",
+                "correct": true
+              },
+              {
+                "label": "D",
+                "text": "<legend-only>",
+                "correct": false
+              }
+            ]
+          },
+          {
+            "difficulty": "medium",
+            "text": "Thuộc tính nào cho biết tên trường khi gửi biểu mẫu?",
+            "answer": "name",
+            "explanation": "Đáp án đúng: name. Form thu thập dữ liệu người dùng. Các phần tử input, label, textarea, select và button hỗ trợ nhập liệu; thuộc tính name xác định tên trường khi gửi.",
+            "options": [
+              {
+                "label": "A",
+                "text": "style",
+                "correct": false
+              },
+              {
+                "label": "B",
+                "text": "name",
+                "correct": true
+              },
+              {
+                "label": "C",
+                "text": "class",
+                "correct": false
+              },
+              {
+                "label": "D",
+                "text": "placeholder",
+                "correct": false
+              }
+            ]
+          },
+          {
+            "difficulty": "hard",
+            "text": "Thẻ nào phù hợp để nhập văn bản nhiều dòng?",
+            "answer": "<textarea>",
+            "explanation": "Đáp án đúng: <textarea>. Form thu thập dữ liệu người dùng. Các phần tử input, label, textarea, select và button hỗ trợ nhập liệu; thuộc tính name xác định tên trường khi gửi.",
+            "options": [
+              {
+                "label": "A",
+                "text": "<textarea>",
+                "correct": true
+              },
+              {
+                "label": "B",
+                "text": "<input type=\"text\">",
+                "correct": false
+              },
+              {
+                "label": "C",
+                "text": "<select>",
+                "correct": false
+              },
+              {
+                "label": "D",
+                "text": "<img>",
+                "correct": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "code": "CSS_BASIC",
+    "title": "CSS cơ bản",
+    "description": "Kiến thức nền tảng về CSS qua năm chủ đề.",
+    "topics": [
+      {
+        "slug": "cu-phap-bo-chon-css",
+        "title": "Cú pháp và bộ chọn",
+        "description": "CSS gồm bộ chọn và các khai báo thuộc tính: giá trị. Bộ chọn .ten chọn class, #ten chọn id và tên thẻ chọn phần tử tương ứng.",
+        "order": 1,
+        "lesson": {
+          "slug": "cu-phap-bo-chon-css",
+          "title": "Cú pháp và bộ chọn",
+          "content": "# Cú pháp và bộ chọn CSS\n\n## Mục tiêu\n\nBiết liên kết tệp CSS với HTML, viết một quy tắc và chọn phần tử theo thẻ, class hoặc id.\n\n## CSS dùng để làm gì?\n\nCSS quy định cách hiển thị các phần tử HTML, ví dụ màu sắc, cỡ chữ và bố cục. Một quy tắc CSS gồm bộ chọn và các khai báo thuộc tính: giá trị.\n\n```css\np {\n  color: #234;\n  font-size: 16px;\n}\n```\n\nTrong ví dụ này, `p` chọn các đoạn văn, `color` và `font-size` là thuộc tính. Mỗi khai báo kết thúc bằng dấu chấm phẩy.\n\n## Liên kết tệp CSS\n\nTạo tệp `style.css`, sau đó đặt phần tử sau trong `<head>` của tệp HTML:\n\n```html\n<link rel=\"stylesheet\" href=\"style.css\">\n```\n\nĐường dẫn `href` cần đúng với vị trí của tệp CSS so với tệp HTML.\n\n## Bộ chọn thường gặp\n\n```css\np { color: #333; }\n.note { background-color: #eef5f3; }\n#main-title { color: teal; }\n```\n\nBộ chọn `p` áp dụng cho phần tử `<p>`. Dấu chấm trong `.note` chọn các phần tử có class là `note`; dấu `#` trong `#main-title` chọn phần tử có id tương ứng. Một class có thể dùng cho nhiều phần tử; id cần duy nhất trong một trang.\n\n## Thực hành\n\nTạo trang có một tiêu đề và hai đoạn văn. Gán class `note` cho một đoạn, sau đó viết CSS đổi màu chữ và màu nền của đoạn đó. Thử bỏ dấu chấm trước `note` và quan sát sự khác biệt.\n\n## Ghi nhớ\n\n- Chọn phần tử bằng tên thẻ, class hoặc id tùy trường hợp.\n- Dùng `/* nội dung */` để viết chú thích trong CSS.\n",
+          "sort_order": 1
+        },
+        "document": {
+          "title": "Học liệu: Cú pháp và bộ chọn",
+          "path": "documents/sample-html-css/css_basic-cu-phap-bo-chon-css.md"
+        },
+        "questions": [
+          {
+            "difficulty": "easy",
+            "text": "Bộ chọn nào chọn các phần tử có class là note?",
+            "answer": ".note",
+            "explanation": "Đáp án đúng: .note. CSS gồm bộ chọn và các khai báo thuộc tính: giá trị. Bộ chọn .ten chọn class, #ten chọn id và tên thẻ chọn phần tử tương ứng.",
+            "options": [
+              {
+                "label": "A",
+                "text": ".note",
+                "correct": true
+              },
+              {
+                "label": "B",
+                "text": "#note",
+                "correct": false
+              },
+              {
+                "label": "C",
+                "text": "note()",
+                "correct": false
+              },
+              {
+                "label": "D",
+                "text": "*note",
+                "correct": false
+              }
+            ]
+          },
+          {
+            "difficulty": "easy",
+            "text": "Bộ chọn nào chọn phần tử có id là header?",
+            "answer": "#header",
+            "explanation": "Đáp án đúng: #header. CSS gồm bộ chọn và các khai báo thuộc tính: giá trị. Bộ chọn .ten chọn class, #ten chọn id và tên thẻ chọn phần tử tương ứng.",
+            "options": [
+              {
+                "label": "A",
+                "text": ".header",
+                "correct": false
+              },
+              {
+                "label": "B",
+                "text": "header()",
+                "correct": false
+              },
+              {
+                "label": "C",
+                "text": "*header",
+                "correct": false
+              },
+              {
+                "label": "D",
+                "text": "#header",
+                "correct": true
+              }
+            ]
+          },
+          {
+            "difficulty": "medium",
+            "text": "Trong khai báo color: red, color là gì?",
+            "answer": "Thuộc tính CSS",
+            "explanation": "Đáp án đúng: Thuộc tính CSS. CSS gồm bộ chọn và các khai báo thuộc tính: giá trị. Bộ chọn .ten chọn class, #ten chọn id và tên thẻ chọn phần tử tương ứng.",
+            "options": [
+              {
+                "label": "A",
+                "text": "Bộ chọn",
+                "correct": false
+              },
+              {
+                "label": "B",
+                "text": "Tên tệp",
+                "correct": false
+              },
+              {
+                "label": "C",
+                "text": "Thuộc tính CSS",
+                "correct": true
+              },
+              {
+                "label": "D",
+                "text": "Giá trị CSS",
+                "correct": false
+              }
+            ]
+          },
+          {
+            "difficulty": "medium",
+            "text": "Cách viết chú thích CSS đúng là gì?",
+            "answer": "/* Nội dung */",
+            "explanation": "Đáp án đúng: /* Nội dung */. CSS gồm bộ chọn và các khai báo thuộc tính: giá trị. Bộ chọn .ten chọn class, #ten chọn id và tên thẻ chọn phần tử tương ứng.",
+            "options": [
+              {
+                "label": "A",
+                "text": "# Nội dung",
+                "correct": false
+              },
+              {
+                "label": "B",
+                "text": "/* Nội dung */",
+                "correct": true
+              },
+              {
+                "label": "C",
+                "text": "<!-- Nội dung -->",
+                "correct": false
+              },
+              {
+                "label": "D",
+                "text": "// Nội dung",
+                "correct": false
+              }
+            ]
+          },
+          {
+            "difficulty": "hard",
+            "text": "Bộ chọn p áp dụng cho đối tượng nào?",
+            "answer": "Các phần tử p",
+            "explanation": "Đáp án đúng: Các phần tử p. CSS gồm bộ chọn và các khai báo thuộc tính: giá trị. Bộ chọn .ten chọn class, #ten chọn id và tên thẻ chọn phần tử tương ứng.",
+            "options": [
+              {
+                "label": "A",
+                "text": "Các phần tử p",
+                "correct": true
+              },
+              {
+                "label": "B",
+                "text": "Các phần tử có id p",
+                "correct": false
+              },
+              {
+                "label": "C",
+                "text": "Các phần tử có class p",
+                "correct": false
+              },
+              {
+                "label": "D",
+                "text": "Chỉ phần tử đầu tiên của trang",
+                "correct": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "mau-sac-va-chu",
+        "title": "Màu sắc và chữ",
+        "description": "Thuộc tính color thay đổi màu chữ, background-color đặt màu nền. font-size điều chỉnh cỡ chữ, font-weight điều chỉnh độ đậm và text-align căn dòng chữ.",
+        "order": 2,
+        "lesson": {
+          "slug": "mau-sac-va-chu",
+          "title": "Màu sắc và chữ",
+          "content": "# Màu sắc và chữ trong CSS\n\n## Mục tiêu\n\nBiết thay đổi màu chữ, màu nền, phông chữ, kích thước và cách căn văn bản.\n\n## Màu chữ và màu nền\n\nThuộc tính `color` đặt màu chữ, còn `background-color` đặt màu nền. Màu có thể viết bằng tên màu hoặc mã màu, ví dụ `teal`, `#006b64` và `#ffffff`.\n\n```css\nbody {\n  color: #24343a;\n  background-color: #f4f8f7;\n}\n```\n\nNên chọn màu chữ và màu nền có độ tương phản đủ rõ để nội dung dễ đọc.\n\n## Định dạng chữ\n\n```css\nbody {\n  font-family: Arial, sans-serif;\n  font-size: 16px;\n  line-height: 1.6;\n}\nh1 {\n  font-size: 2rem;\n  font-weight: 700;\n  text-align: center;\n}\n```\n\n`font-family` khai báo phông chữ và phương án dự phòng; `font-size` xác định cỡ chữ; `font-weight` xác định độ đậm. `line-height` tạo khoảng cách giữa các dòng và `text-align` căn nội dung văn bản theo chiều ngang.\n\n## Một số đơn vị thường dùng\n\n`px` là đơn vị CSS dùng để xác định kích thước. `rem` dựa trên cỡ chữ của phần tử gốc `html`, còn `em` phụ thuộc cỡ chữ theo ngữ cảnh của thuộc tính và phần tử. Khi dùng đơn vị tương đối, nên kiểm tra giao diện ở nhiều kích thước màn hình.\n\n## Thực hành\n\nTạo một trang giới thiệu khóa học. Đặt màu nền nhạt cho `body`, màu chữ dễ đọc và cỡ chữ phù hợp. Căn giữa tiêu đề chính, sau đó thay đổi `line-height` để so sánh mức độ dễ đọc của đoạn văn.\n\n## Ghi nhớ\n\n- `color` thay đổi chữ; `background-color` thay đổi nền.\n- Cần kiểm tra độ tương phản và khoảng cách dòng khi trình bày văn bản.\n",
+          "sort_order": 2
+        },
+        "document": {
+          "title": "Học liệu: Màu sắc và chữ",
+          "path": "documents/sample-html-css/css_basic-mau-sac-va-chu.md"
+        },
+        "questions": [
+          {
+            "difficulty": "easy",
+            "text": "Thuộc tính nào đổi màu chữ?",
+            "answer": "color",
+            "explanation": "Đáp án đúng: color. Thuộc tính color thay đổi màu chữ, background-color đặt màu nền. font-size điều chỉnh cỡ chữ, font-weight điều chỉnh độ đậm và text-align căn dòng chữ.",
+            "options": [
+              {
+                "label": "A",
+                "text": "color",
+                "correct": true
+              },
+              {
+                "label": "B",
+                "text": "background-color",
+                "correct": false
+              },
+              {
+                "label": "C",
+                "text": "font-style",
+                "correct": false
+              },
+              {
+                "label": "D",
+                "text": "border-color",
+                "correct": false
+              }
+            ]
+          },
+          {
+            "difficulty": "easy",
+            "text": "Thuộc tính nào đặt màu nền?",
+            "answer": "background-color",
+            "explanation": "Đáp án đúng: background-color. Thuộc tính color thay đổi màu chữ, background-color đặt màu nền. font-size điều chỉnh cỡ chữ, font-weight điều chỉnh độ đậm và text-align căn dòng chữ.",
+            "options": [
+              {
+                "label": "A",
+                "text": "color",
+                "correct": false
+              },
+              {
+                "label": "B",
+                "text": "text-color",
+                "correct": false
+              },
+              {
+                "label": "C",
+                "text": "font-color",
+                "correct": false
+              },
+              {
+                "label": "D",
+                "text": "background-color",
+                "correct": true
+              }
+            ]
+          },
+          {
+            "difficulty": "medium",
+            "text": "Thuộc tính nào điều chỉnh cỡ chữ?",
+            "answer": "font-size",
+            "explanation": "Đáp án đúng: font-size. Thuộc tính color thay đổi màu chữ, background-color đặt màu nền. font-size điều chỉnh cỡ chữ, font-weight điều chỉnh độ đậm và text-align căn dòng chữ.",
+            "options": [
+              {
+                "label": "A",
+                "text": "text-align",
+                "correct": false
+              },
+              {
+                "label": "B",
+                "text": "line-color",
+                "correct": false
+              },
+              {
+                "label": "C",
+                "text": "font-size",
+                "correct": true
+              },
+              {
+                "label": "D",
+                "text": "font-weight",
+                "correct": false
+              }
+            ]
+          },
+          {
+            "difficulty": "medium",
+            "text": "Thuộc tính nào điều chỉnh độ đậm chữ?",
+            "answer": "font-weight",
+            "explanation": "Đáp án đúng: font-weight. Thuộc tính color thay đổi màu chữ, background-color đặt màu nền. font-size điều chỉnh cỡ chữ, font-weight điều chỉnh độ đậm và text-align căn dòng chữ.",
+            "options": [
+              {
+                "label": "A",
+                "text": "font-family",
+                "correct": false
+              },
+              {
+                "label": "B",
+                "text": "font-weight",
+                "correct": true
+              },
+              {
+                "label": "C",
+                "text": "font-size",
+                "correct": false
+              },
+              {
+                "label": "D",
+                "text": "text-indent",
+                "correct": false
+              }
+            ]
+          },
+          {
+            "difficulty": "hard",
+            "text": "Khai báo nào căn giữa nội dung chữ theo chiều ngang?",
+            "answer": "text-align: center",
+            "explanation": "Đáp án đúng: text-align: center. Thuộc tính color thay đổi màu chữ, background-color đặt màu nền. font-size điều chỉnh cỡ chữ, font-weight điều chỉnh độ đậm và text-align căn dòng chữ.",
+            "options": [
+              {
+                "label": "A",
+                "text": "text-align: center",
+                "correct": true
+              },
+              {
+                "label": "B",
+                "text": "font-align: center",
+                "correct": false
+              },
+              {
+                "label": "C",
+                "text": "align: middle",
+                "correct": false
+              },
+              {
+                "label": "D",
+                "text": "text-position: center",
+                "correct": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "mo-hinh-hop-css",
+        "title": "Mô hình hộp",
+        "description": "Mô hình hộp CSS gồm nội dung, padding, border và margin. Padding nằm trong đường viền; margin tạo khoảng trống bên ngoài đường viền.",
+        "order": 3,
+        "lesson": {
+          "slug": "mo-hinh-hop-css",
+          "title": "Mô hình hộp",
+          "content": "# Mô hình hộp trong CSS\n\n## Mục tiêu\n\nPhân biệt nội dung, padding, border và margin; biết sử dụng `box-sizing` khi tính kích thước phần tử.\n\n## Các phần của mô hình hộp\n\nMỗi phần tử có thể được xem như một hộp. Từ trong ra ngoài, hộp gồm vùng nội dung, `padding`, `border` và `margin`.\n\n- Content: vùng chứa văn bản hoặc nội dung.\n- Padding: khoảng đệm giữa nội dung và đường viền.\n- Border: đường viền bao quanh nội dung và padding.\n- Margin: khoảng cách bên ngoài đường viền.\n\n```css\n.card {\n  width: 300px;\n  padding: 16px;\n  border: 1px solid #b9cdca;\n  margin: 20px;\n}\n```\n\nTrong ví dụ, padding là 16px và margin là 20px ở mỗi phía. Dùng các giá trị riêng như `margin-top` khi chỉ muốn thay đổi một phía.\n\n## Thuộc tính box-sizing\n\nVới mặc định `content-box`, `width` áp dụng cho vùng nội dung; padding và border được cộng thêm vào kích thước hộp. Với `border-box`, width bao gồm nội dung, padding và border, nhưng không bao gồm margin.\n\n```css\n.card {\n  box-sizing: border-box;\n  width: 300px;\n  padding: 16px;\n  border: 1px solid #b9cdca;\n}\n```\n\nỞ đây chiều rộng phần nội dung được điều chỉnh để cả hộp đến hết đường viền rộng 300px.\n\n## Thực hành\n\nTạo hai thẻ `.card` giống nhau, đặt padding và border. Quan sát bằng công cụ kiểm tra phần tử của trình duyệt. Chuyển giữa `content-box` và `border-box` để so sánh kích thước.\n\n## Ghi nhớ\n\nPadding nằm trong đường viền; margin nằm ngoài. Margin theo chiều dọc giữa một số phần tử có thể gộp, nên không phải lúc nào hai margin cũng cộng lại đơn giản.\n",
+          "sort_order": 3
+        },
+        "document": {
+          "title": "Học liệu: Mô hình hộp",
+          "path": "documents/sample-html-css/css_basic-mo-hinh-hop-css.md"
+        },
+        "questions": [
+          {
+            "difficulty": "easy",
+            "text": "Khoảng cách giữa nội dung và đường viền gọi là gì?",
+            "answer": "padding",
+            "explanation": "Đáp án đúng: padding. Mô hình hộp CSS gồm nội dung, padding, border và margin. Padding nằm trong đường viền; margin tạo khoảng trống bên ngoài đường viền.",
+            "options": [
+              {
+                "label": "A",
+                "text": "padding",
+                "correct": true
+              },
+              {
+                "label": "B",
+                "text": "margin",
+                "correct": false
+              },
+              {
+                "label": "C",
+                "text": "outline-offset",
+                "correct": false
+              },
+              {
+                "label": "D",
+                "text": "gap ngoài",
+                "correct": false
+              }
+            ]
+          },
+          {
+            "difficulty": "easy",
+            "text": "Khoảng cách bên ngoài đường viền gọi là gì?",
+            "answer": "margin",
+            "explanation": "Đáp án đúng: margin. Mô hình hộp CSS gồm nội dung, padding, border và margin. Padding nằm trong đường viền; margin tạo khoảng trống bên ngoài đường viền.",
+            "options": [
+              {
+                "label": "A",
+                "text": "padding",
+                "correct": false
+              },
+              {
+                "label": "B",
+                "text": "border",
+                "correct": false
+              },
+              {
+                "label": "C",
+                "text": "content",
+                "correct": false
+              },
+              {
+                "label": "D",
+                "text": "margin",
+                "correct": true
+              }
+            ]
+          },
+          {
+            "difficulty": "medium",
+            "text": "Thuộc tính nào tạo đường viền?",
+            "answer": "border",
+            "explanation": "Đáp án đúng: border. Mô hình hộp CSS gồm nội dung, padding, border và margin. Padding nằm trong đường viền; margin tạo khoảng trống bên ngoài đường viền.",
+            "options": [
+              {
+                "label": "A",
+                "text": "margin",
+                "correct": false
+              },
+              {
+                "label": "B",
+                "text": "color",
+                "correct": false
+              },
+              {
+                "label": "C",
+                "text": "border",
+                "correct": true
+              },
+              {
+                "label": "D",
+                "text": "padding",
+                "correct": false
+              }
+            ]
+          },
+          {
+            "difficulty": "medium",
+            "text": "Với box-sizing: border-box, width bao gồm những phần nào?",
+            "answer": "Nội dung, padding và border",
+            "explanation": "Đáp án đúng: Nội dung, padding và border. Mô hình hộp CSS gồm nội dung, padding, border và margin. Padding nằm trong đường viền; margin tạo khoảng trống bên ngoài đường viền.",
+            "options": [
+              {
+                "label": "A",
+                "text": "Nội dung, margin và khoảng cách với phần tử khác",
+                "correct": false
+              },
+              {
+                "label": "B",
+                "text": "Nội dung, padding và border",
+                "correct": true
+              },
+              {
+                "label": "C",
+                "text": "Nội dung và margin",
+                "correct": false
+              },
+              {
+                "label": "D",
+                "text": "Chỉ nội dung",
+                "correct": false
+              }
+            ]
+          },
+          {
+            "difficulty": "hard",
+            "text": "Khai báo padding: 10px áp dụng thế nào?",
+            "answer": "Đặt padding 10px cho cả bốn phía",
+            "explanation": "Đáp án đúng: Đặt padding 10px cho cả bốn phía. Mô hình hộp CSS gồm nội dung, padding, border và margin. Padding nằm trong đường viền; margin tạo khoảng trống bên ngoài đường viền.",
+            "options": [
+              {
+                "label": "A",
+                "text": "Đặt padding 10px cho cả bốn phía",
+                "correct": true
+              },
+              {
+                "label": "B",
+                "text": "Chỉ đặt padding bên trái",
+                "correct": false
+              },
+              {
+                "label": "C",
+                "text": "Đặt margin 10px",
+                "correct": false
+              },
+              {
+                "label": "D",
+                "text": "Chỉ đặt padding trên và dưới",
+                "correct": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "bo-cuc-flexbox",
+        "title": "Bố cục Flexbox",
+        "description": "Flexbox hỗ trợ sắp xếp phần tử theo một chiều. display: flex tạo vùng flex; justify-content căn theo trục chính và align-items căn theo trục phụ.",
+        "order": 4,
+        "lesson": {
+          "slug": "bo-cuc-flexbox",
+          "title": "Bố cục Flexbox",
+          "content": "# Bố cục Flexbox\n\n## Mục tiêu\n\nBiết tạo flex container, sắp xếp các phần tử theo hàng hoặc cột và căn chỉnh trên hai trục.\n\n## Tạo flex container\n\nĐặt `display: flex` cho phần tử cha. Các phần tử con trực tiếp trở thành flex item và được sắp xếp theo trục chính.\n\n```html\n<div class=\"course-list\">\n  <article>HTML</article>\n  <article>CSS</article>\n  <article>JavaScript</article>\n</div>\n```\n\n```css\n.course-list {\n  display: flex;\n  gap: 16px;\n  flex-wrap: wrap;\n}\n```\n\n`gap` tạo khoảng cách giữa các mục. `flex-wrap: wrap` cho phép các mục xuống dòng khi không đủ chỗ.\n\n## Trục chính và trục phụ\n\nMặc định `flex-direction: row` xếp các mục theo hàng. Dùng `flex-direction: column` để xếp theo cột. Khi hướng thay đổi, trục chính và trục phụ cũng thay đổi theo.\n\n`justify-content` căn các mục theo trục chính; `align-items` căn theo trục phụ.\n\n```css\n.toolbar {\n  display: flex;\n  justify-content: space-between;\n  align-items: center;\n}\n```\n\nVí dụ trên đẩy các mục về hai phía theo trục chính và căn giữa theo trục phụ.\n\n## Thực hành\n\nTạo một thanh gồm tiêu đề bên trái và nút bên phải. Sử dụng flexbox để căn hai phần tử. Sau đó thêm ba thẻ khóa học, đặt `gap` và thử thu nhỏ trình duyệt khi có `flex-wrap`.\n\n## Ghi nhớ\n\n- Flexbox phù hợp để sắp xếp các phần tử theo một chiều chính.\n- Cần xác định `flex-direction` trước khi xét cách căn theo hai trục.\n",
+          "sort_order": 4
+        },
+        "document": {
+          "title": "Học liệu: Bố cục Flexbox",
+          "path": "documents/sample-html-css/css_basic-bo-cuc-flexbox.md"
+        },
+        "questions": [
+          {
+            "difficulty": "easy",
+            "text": "Khai báo nào bật bố cục flex cho phần tử cha?",
+            "answer": "display: flex",
+            "explanation": "Đáp án đúng: display: flex. Flexbox hỗ trợ sắp xếp phần tử theo một chiều. display: flex tạo vùng flex; justify-content căn theo trục chính và align-items căn theo trục phụ.",
+            "options": [
+              {
+                "label": "A",
+                "text": "display: flex",
+                "correct": true
+              },
+              {
+                "label": "B",
+                "text": "position: flex",
+                "correct": false
+              },
+              {
+                "label": "C",
+                "text": "layout: flex",
+                "correct": false
+              },
+              {
+                "label": "D",
+                "text": "float: flex",
+                "correct": false
+              }
+            ]
+          },
+          {
+            "difficulty": "easy",
+            "text": "Thuộc tính nào căn các mục theo trục chính?",
+            "answer": "justify-content",
+            "explanation": "Đáp án đúng: justify-content. Flexbox hỗ trợ sắp xếp phần tử theo một chiều. display: flex tạo vùng flex; justify-content căn theo trục chính và align-items căn theo trục phụ.",
+            "options": [
+              {
+                "label": "A",
+                "text": "align-items",
+                "correct": false
+              },
+              {
+                "label": "B",
+                "text": "font-align",
+                "correct": false
+              },
+              {
+                "label": "C",
+                "text": "vertical-align",
+                "correct": false
+              },
+              {
+                "label": "D",
+                "text": "justify-content",
+                "correct": true
+              }
+            ]
+          },
+          {
+            "difficulty": "medium",
+            "text": "Thuộc tính nào căn các mục theo trục phụ?",
+            "answer": "align-items",
+            "explanation": "Đáp án đúng: align-items. Flexbox hỗ trợ sắp xếp phần tử theo một chiều. display: flex tạo vùng flex; justify-content căn theo trục chính và align-items căn theo trục phụ.",
+            "options": [
+              {
+                "label": "A",
+                "text": "text-align",
+                "correct": false
+              },
+              {
+                "label": "B",
+                "text": "flex-size",
+                "correct": false
+              },
+              {
+                "label": "C",
+                "text": "align-items",
+                "correct": true
+              },
+              {
+                "label": "D",
+                "text": "justify-content",
+                "correct": false
+              }
+            ]
+          },
+          {
+            "difficulty": "medium",
+            "text": "Giá trị nào của flex-direction xếp các mục theo cột?",
+            "answer": "column",
+            "explanation": "Đáp án đúng: column. Flexbox hỗ trợ sắp xếp phần tử theo một chiều. display: flex tạo vùng flex; justify-content căn theo trục chính và align-items căn theo trục phụ.",
+            "options": [
+              {
+                "label": "A",
+                "text": "block",
+                "correct": false
+              },
+              {
+                "label": "B",
+                "text": "column",
+                "correct": true
+              },
+              {
+                "label": "C",
+                "text": "row",
+                "correct": false
+              },
+              {
+                "label": "D",
+                "text": "inline",
+                "correct": false
+              }
+            ]
+          },
+          {
+            "difficulty": "hard",
+            "text": "Thuộc tính nào cho phép các mục flex xuống dòng?",
+            "answer": "flex-wrap",
+            "explanation": "Đáp án đúng: flex-wrap. Flexbox hỗ trợ sắp xếp phần tử theo một chiều. display: flex tạo vùng flex; justify-content căn theo trục chính và align-items căn theo trục phụ.",
+            "options": [
+              {
+                "label": "A",
+                "text": "flex-wrap",
+                "correct": true
+              },
+              {
+                "label": "B",
+                "text": "text-wrap",
+                "correct": false
+              },
+              {
+                "label": "C",
+                "text": "overflow-wrap",
+                "correct": false
+              },
+              {
+                "label": "D",
+                "text": "line-height",
+                "correct": false
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "slug": "responsive-media-query",
+        "title": "Responsive và Media Query",
+        "description": "Thiết kế responsive giúp giao diện thích ứng các kích thước màn hình. Media query áp dụng CSS theo điều kiện như chiều rộng viewport; đơn vị % và rem giúp bố cục linh hoạt.",
+        "order": 5,
+        "lesson": {
+          "slug": "responsive-media-query",
+          "title": "Responsive và Media Query",
+          "content": "# Responsive và Media Query\n\n## Mục tiêu\n\nHiểu giao diện responsive và biết dùng media query để điều chỉnh bố cục theo chiều rộng màn hình.\n\n## Giao diện responsive\n\nMột giao diện responsive có thể thích ứng với nhiều kích thước màn hình. Ví dụ, danh sách khóa học có thể hiển thị nhiều cột trên máy tính và chuyển thành một cột trên điện thoại.\n\nTrong HTML, cấu hình viewport thường được đặt trong `<head>`:\n\n```html\n<meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">\n```\n\nThẻ này giúp trình duyệt thiết bị di động sử dụng chiều rộng viewport phù hợp để hiển thị trang.\n\n## Sử dụng media query\n\n```css\n.course-grid {\n  display: grid;\n  grid-template-columns: repeat(3, 1fr);\n  gap: 16px;\n}\n\n@media (max-width: 600px) {\n  .course-grid {\n    grid-template-columns: 1fr;\n  }\n}\n```\n\nKhi viewport rộng tối đa 600px, quy tắc trong media query được áp dụng và lưới chuyển thành một cột. Mốc 600px trong ví dụ là một lựa chọn thiết kế; có thể điều chỉnh tùy nội dung.\n\n## Kích thước linh hoạt\n\nDùng `max-width` để giới hạn chiều rộng và `%` để thành phần có thể co giãn theo ngữ cảnh. Thuộc tính phần trăm thường phụ thuộc kích thước tham chiếu của phần tử chứa, nhưng cách tính cụ thể tùy thuộc tính CSS.\n\n```css\nimg { max-width: 100%; height: auto; }\n.container { width: 90%; max-width: 1100px; margin: 0 auto; }\n```\n\n## Thực hành\n\nTạo ba thẻ khóa học trong một lưới. Thu nhỏ cửa sổ hoặc bật chế độ thiết bị trong công cụ phát triển của trình duyệt. Kiểm tra chữ, ảnh và nút có vừa màn hình và không tràn ngang hay không.\n",
+          "sort_order": 5
+        },
+        "document": {
+          "title": "Học liệu: Responsive và Media Query",
+          "path": "documents/sample-html-css/css_basic-responsive-media-query.md"
+        },
+        "questions": [
+          {
+            "difficulty": "easy",
+            "text": "Media query dùng để làm gì?",
+            "answer": "Áp dụng CSS theo điều kiện thiết bị hoặc viewport",
+            "explanation": "Đáp án đúng: Áp dụng CSS theo điều kiện thiết bị hoặc viewport. Thiết kế responsive giúp giao diện thích ứng các kích thước màn hình. Media query áp dụng CSS theo điều kiện như chiều rộng viewport; đơn vị % và rem giúp bố cục linh hoạt.",
+            "options": [
+              {
+                "label": "A",
+                "text": "Áp dụng CSS theo điều kiện thiết bị hoặc viewport",
+                "correct": true
+              },
+              {
+                "label": "B",
+                "text": "Tạo bảng cơ sở dữ liệu",
+                "correct": false
+              },
+              {
+                "label": "C",
+                "text": "Thay thế mã HTML",
+                "correct": false
+              },
+              {
+                "label": "D",
+                "text": "Thực thi câu lệnh SQL",
+                "correct": false
+              }
+            ]
+          },
+          {
+            "difficulty": "easy",
+            "text": "Cú pháp nào kiểm tra viewport rộng tối đa 600px?",
+            "answer": "@media (max-width: 600px)",
+            "explanation": "Đáp án đúng: @media (max-width: 600px). Thiết kế responsive giúp giao diện thích ứng các kích thước màn hình. Media query áp dụng CSS theo điều kiện như chiều rộng viewport; đơn vị % và rem giúp bố cục linh hoạt.",
+            "options": [
+              {
+                "label": "A",
+                "text": "@media (min-width: 600px)",
+                "correct": false
+              },
+              {
+                "label": "B",
+                "text": "@width max 600px",
+                "correct": false
+              },
+              {
+                "label": "C",
+                "text": "@screen: 600px",
+                "correct": false
+              },
+              {
+                "label": "D",
+                "text": "@media (max-width: 600px)",
+                "correct": true
+              }
+            ]
+          },
+          {
+            "difficulty": "medium",
+            "text": "Đơn vị % trong CSS thường dựa trên điều gì?",
+            "answer": "Giá trị tham chiếu tùy theo thuộc tính, thường là phần tử cha",
+            "explanation": "Đáp án đúng: Giá trị tham chiếu tùy theo thuộc tính, thường là phần tử cha. Thiết kế responsive giúp giao diện thích ứng các kích thước màn hình. Media query áp dụng CSS theo điều kiện như chiều rộng viewport; đơn vị % và rem giúp bố cục linh hoạt.",
+            "options": [
+              {
+                "label": "A",
+                "text": "Luôn bằng 16px",
+                "correct": false
+              },
+              {
+                "label": "B",
+                "text": "Số lượng phần tử con",
+                "correct": false
+              },
+              {
+                "label": "C",
+                "text": "Giá trị tham chiếu tùy theo thuộc tính, thường là phần tử cha",
+                "correct": true
+              },
+              {
+                "label": "D",
+                "text": "Luôn bằng chiều rộng màn hình",
+                "correct": false
+              }
+            ]
+          },
+          {
+            "difficulty": "medium",
+            "text": "Đơn vị rem dựa trên cỡ chữ của phần tử nào?",
+            "answer": "Phần tử gốc html",
+            "explanation": "Đáp án đúng: Phần tử gốc html. Thiết kế responsive giúp giao diện thích ứng các kích thước màn hình. Media query áp dụng CSS theo điều kiện như chiều rộng viewport; đơn vị % và rem giúp bố cục linh hoạt.",
+            "options": [
+              {
+                "label": "A",
+                "text": "Phần tử body trong mọi trường hợp",
+                "correct": false
+              },
+              {
+                "label": "B",
+                "text": "Phần tử gốc html",
+                "correct": true
+              },
+              {
+                "label": "C",
+                "text": "Phần tử cha trực tiếp",
+                "correct": false
+              },
+              {
+                "label": "D",
+                "text": "Phần tử hiện tại",
+                "correct": false
+              }
+            ]
+          },
+          {
+            "difficulty": "hard",
+            "text": "Thẻ meta viewport giúp ích gì trên thiết bị di động?",
+            "answer": "Thiết lập cách trình duyệt xác định viewport để hiển thị trang",
+            "explanation": "Đáp án đúng: Thiết lập cách trình duyệt xác định viewport để hiển thị trang. Thiết kế responsive giúp giao diện thích ứng các kích thước màn hình. Media query áp dụng CSS theo điều kiện như chiều rộng viewport; đơn vị % và rem giúp bố cục linh hoạt.",
+            "options": [
+              {
+                "label": "A",
+                "text": "Thiết lập cách trình duyệt xác định viewport để hiển thị trang",
+                "correct": true
+              },
+              {
+                "label": "B",
+                "text": "Tự động dịch trang",
+                "correct": false
+              },
+              {
+                "label": "C",
+                "text": "Lưu CSS vào cơ sở dữ liệu",
+                "correct": false
+              },
+              {
+                "label": "D",
+                "text": "Thay thế media query",
+                "correct": false
+              }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

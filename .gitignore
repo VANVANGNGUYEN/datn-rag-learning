@@ -3,6 +3,7 @@ docs/
 documents/uploads/
 database/create-app-user.sql
 node_modules/
+backups/
 data/vector-store/*.json
 data/vector-store/*.bak
 data/vector-store/*.tmp

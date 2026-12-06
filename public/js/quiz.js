@@ -45,6 +45,11 @@ async function renderQuizzes(courseId) {
 async function showAttempt(attemptId) {
   const { attempt, answers } = await api(`/quizzes/history/${attemptId}`);
   elements.pageContent.innerHTML = `<section class="panel"><button class="back-button" data-back-quizzes>← Quay lại lịch sử</button><h2>${escapeHtml(attempt.quizTitle)}</h2><p>${Number(attempt.score)}/${Number(attempt.maxScore)} điểm</p><button class="button button-secondary" data-view="review">Xem chủ đề cần ôn</button>${answers.map((answer, i) => `<article class="review-question"><span class="tag">${escapeHtml(answer.topicTitle)}</span><h4>Câu ${i + 1}. ${escapeHtml(answer.questionText)}</h4><p>${Number(answer.isCorrect) ? "Đúng" : "Chưa đúng"} · Bạn chọn: ${escapeHtml(answer.selectedAnswer || "Chưa trả lời")}</p><p>Đáp án: ${escapeHtml(answer.correctAnswer)}</p>${answer.explanation ? `<p>${escapeHtml(answer.explanation)}</p>` : ""}${!Number(answer.isCorrect) ? `<button class="button button-secondary" type="button" data-ai-attempt="${Number(attempt.attemptId)}" data-ai-answer="${Number(answer.answerId)}" data-ai-topic="${Number(answer.topicId)}" data-ai-question="${escapeHtml(answer.questionText)}">Hỏi trợ lý giải thích câu này</button>` : ""}</article>`).join("")}</section>`;
+  document.querySelectorAll('.review-question').forEach((article, index) => {
+    const button = document.createElement('button');
+    button.type = 'button'; button.className = 'link-button'; button.textContent = 'Báo lỗi câu hỏi';
+    button.dataset.reportQuestion = answers[index].questionId; article.appendChild(button);
+  });
 }
 
 async function editQuestion(questionId) {

@@ -36,18 +36,18 @@ const roleLabels = { student: "Học viên", teacher: "Giảng viên", admin: "Q
 const navigationByRole = {
   student: [
     ["dashboard", "⌂", "Tổng quan"], ["courses", "▤", "Khóa học"], ["catalog", "+", "Tìm khóa học"],
-    ["progress", "↗", "Tiến độ"], ["saved", "☆", "Ghi chú và yêu thích"], ["quizzes", "✓", "Bài kiểm tra"],
+    ["progress", "↗", "Tiến độ"], ["saved", "☆", "Ghi chú và yêu thích"], ["quizzes", "✓", "Bài kiểm tra"], ["question-reports", "!", "Báo lỗi câu hỏi"],
     ["mastery", "◌", "Nắm vững chủ đề"], ["review", "↻", "Ôn tập"], ["javascript-practice", "⌘", "Thực hành JavaScript"], ["rag", "✦", "Hỏi đáp RAG"], ["profile", "◎", "Hồ sơ cá nhân"]
   ],
   teacher: [
     ["dashboard", "⌂", "Tổng quan giảng dạy"], ["courses", "▤", "Khóa học phụ trách"],
     ["manage", "＋", "Soạn nội dung"], ["questions", "?", "Ngân hàng câu hỏi"],
-    ["quizzes", "✓", "Bài kiểm tra"], ["rag", "✦", "Kiểm tra RAG"], ["profile", "◎", "Hồ sơ cá nhân"]
+    ["quizzes", "✓", "Bài kiểm tra"], ["question-reports", "!", "Báo lỗi câu hỏi"], ["rag", "✦", "Kiểm tra RAG"], ["profile", "◎", "Hồ sơ cá nhân"]
   ],
   admin: [
     ["dashboard", "⌂", "Tổng quan hệ thống"], ["users", "◎", "Tài khoản"],
     ["courses", "▤", "Toàn bộ khóa học"], ["manage", "＋", "Nội dung hệ thống"],
-    ["questions", "?", "Ngân hàng câu hỏi"], ["quizzes", "✓", "Bài kiểm tra"],
+    ["questions", "?", "Ngân hàng câu hỏi"], ["quizzes", "✓", "Bài kiểm tra"], ["question-reports", "!", "Báo lỗi câu hỏi"],
     ["rag", "✦", "Kiểm tra RAG"], ["profile", "◎", "Hồ sơ cá nhân"]
   ]
 };
@@ -65,7 +65,8 @@ const pageInformation = {
   catalog: ["Tìm khóa học", "KHÓA HỌC ĐANG MỞ"],
   saved: ['Ghi chú và yêu thích', 'HỌC LIỆU ĐÃ LƯU'],
   profile: ["Hồ sơ cá nhân", "TÀI KHOẢN CỦA BẠN"],
-  'javascript-practice': ['Thực hành JavaScript', 'LUYỆN TẬP LẬP TRÌNH']
+  'javascript-practice': ['Thực hành JavaScript', 'LUYỆN TẬP LẬP TRÌNH'],
+  'question-reports': ['Báo lỗi câu hỏi', 'PHẢN HỒI HỌC TẬP']
 };
 
 function escapeHtml(value) {
@@ -224,6 +225,7 @@ async function navigate(view) {
     if (view === "mastery") await renderMastery();
     if (view === "review") await renderReview();
     if (view === "javascript-practice") await renderJavascriptPractice();
+    if (view === "question-reports") await renderQuestionReports();
     if (view === "profile") await renderProfile();
   } catch (error) {
     elements.pageContent.innerHTML = `<div class="panel empty-state"><h3>Không tải được dữ liệu</h3><p>${escapeHtml(error.message)}</p></div>`;
