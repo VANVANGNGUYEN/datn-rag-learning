@@ -42,6 +42,8 @@ SOURCE E:/datn/database/seed.sql;
 
 Đối với cơ sở dữ liệu cũ, chạy thêm `SOURCE E:/datn/database/lesson-notes-migration.sql;` để bật ghi chú cá nhân và bài học yêu thích. Học viên chỉ xem được ghi chú của chính mình trong các khóa vẫn đang tham gia.
 
+Để bật lịch sử thực hành JavaScript trên cơ sở dữ liệu cũ, chạy `SOURCE E:/datn/database/javascript-practice-migration.sql;` bằng tài khoản có quyền tạo bảng. Cài và mở Docker Desktop, sau đó tải image một lần bằng `docker pull node:22-alpine`. Mỗi lần chạy sử dụng container không có mạng, không gắn thư mục của máy, chạy bằng tài khoản không đặc quyền và có giới hạn thời gian, CPU, bộ nhớ và số tiến trình. Ba bài tập mẫu chỉ phục vụ luyện tập, kết quả không thay thế bài kiểm tra chính thức. Khi Docker hoặc image chưa sẵn sàng, website sẽ thông báo lỗi; đóng container không ảnh hưởng dữ liệu bài làm đã lưu.
+
 Sau khi cấu hình `.env`, có thể khởi tạo dữ liệu mẫu JavaScript bằng `npm run seed:demo`. Lệnh này thiết lập lại một số thông tin tài khoản và tiến độ mẫu; không cần chạy lại mỗi lần mở website.
 
 Khóa HTML, CSS, tài liệu tải lên, chỉ mục và dữ liệu được tạo trên website hiện nằm trong cơ sở dữ liệu hoặc thư mục dữ liệu của máy đang chạy. Các tệp seed hiện tại không tự tái tạo toàn bộ các nội dung này; cần sao lưu cơ sở dữ liệu và tài liệu tải lên khi chuyển máy.

@@ -37,7 +37,7 @@ const navigationByRole = {
   student: [
     ["dashboard", "⌂", "Tổng quan"], ["courses", "▤", "Khóa học"], ["catalog", "+", "Tìm khóa học"],
     ["progress", "↗", "Tiến độ"], ["saved", "☆", "Ghi chú và yêu thích"], ["quizzes", "✓", "Bài kiểm tra"],
-    ["mastery", "◌", "Nắm vững chủ đề"], ["review", "↻", "Ôn tập"], ["rag", "✦", "Hỏi đáp RAG"], ["profile", "◎", "Hồ sơ cá nhân"]
+    ["mastery", "◌", "Nắm vững chủ đề"], ["review", "↻", "Ôn tập"], ["javascript-practice", "⌘", "Thực hành JavaScript"], ["rag", "✦", "Hỏi đáp RAG"], ["profile", "◎", "Hồ sơ cá nhân"]
   ],
   teacher: [
     ["dashboard", "⌂", "Tổng quan giảng dạy"], ["courses", "▤", "Khóa học phụ trách"],
@@ -64,7 +64,8 @@ const pageInformation = {
   review: ["Gợi ý ôn tập", "ÔN TẬP THEO CHỦ ĐỀ"],
   catalog: ["Tìm khóa học", "KHÓA HỌC ĐANG MỞ"],
   saved: ['Ghi chú và yêu thích', 'HỌC LIỆU ĐÃ LƯU'],
-  profile: ["Hồ sơ cá nhân", "TÀI KHOẢN CỦA BẠN"]
+  profile: ["Hồ sơ cá nhân", "TÀI KHOẢN CỦA BẠN"],
+  'javascript-practice': ['Thực hành JavaScript', 'LUYỆN TẬP LẬP TRÌNH']
 };
 
 function escapeHtml(value) {
@@ -222,6 +223,7 @@ async function navigate(view) {
     if (view === "quizzes") await renderQuizzes();
     if (view === "mastery") await renderMastery();
     if (view === "review") await renderReview();
+    if (view === "javascript-practice") await renderJavascriptPractice();
     if (view === "profile") await renderProfile();
   } catch (error) {
     elements.pageContent.innerHTML = `<div class="panel empty-state"><h3>Không tải được dữ liệu</h3><p>${escapeHtml(error.message)}</p></div>`;

@@ -11,6 +11,7 @@ const ragRoutes = require("./src/routes/rag.routes");
 const chatRoutes = require("./src/routes/chat.routes");
 const reviewRoutes = require("./src/routes/review.routes");
 const adminRoutes = require("./src/routes/admin.routes");
+const javascriptPracticeRoutes = require("./src/routes/javascript-practice.routes");
 
 const app = express();
 const publicDirectory = path.join(config.projectRoot, "public");
@@ -37,6 +38,7 @@ app.use("/api/rag", ragRoutes);
 app.use("/api/chat", chatRoutes);
 app.use("/api/review", reviewRoutes);
 app.use("/api/admin", adminRoutes);
+app.use("/api/javascript-practice", javascriptPracticeRoutes);
 app.use(express.static(publicDirectory));
 
 app.use("/api", (_request, _response, next) => {
