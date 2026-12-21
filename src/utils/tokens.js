@@ -14,11 +14,22 @@ function assertTokenConfiguration() {
 
 function createAccessToken(user) {
   assertTokenConfiguration();
+  if (!user.password_hash) throw new Error("Không thể tạo phiên khi thiếu thông tin xác thực của tài khoản.");
   return jwt.sign(
-    { role: user.role, email: user.email, name: user.full_name },
+    { role: user.role, email: user.email, name: user.full_name, pv: passwordFingerprint(user.password_hash) },
     config.server.jwtAccessSecret,
     { subject: String(user.user_id), expiresIn: config.server.accessTokenExpiresIn }
   );
+}
+
+function passwordFingerprint(passwordHash) {
+  assertTokenConfiguration();
+  return crypto.createHmac('sha256', config.server.jwtAccessSecret).update('password-version:').update(String(passwordHash)).digest('hex');
+}
+
+function matchesPasswordFingerprint(claim, passwordHash) {
+  if (typeof claim !== 'string' || !/^[a-f0-9]{64}$/.test(claim) || !passwordHash) return false;
+  return crypto.timingSafeEqual(Buffer.from(claim, 'hex'), Buffer.from(passwordFingerprint(passwordHash), 'hex'));
 }
 
 function verifyAccessToken(token) {
@@ -44,6 +55,7 @@ module.exports = {
   createAccessToken,
   createRefreshToken,
   hashRefreshToken,
+  matchesPasswordFingerprint,
   refreshExpiryDate,
   verifyAccessToken
 };

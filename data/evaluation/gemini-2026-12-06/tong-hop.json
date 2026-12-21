@@ -1,0 +1,68 @@
+{
+  "evaluated_count": 50,
+  "dataset_count": 50,
+  "complete": true,
+  "missing": [],
+  "retrieval_hits": 50,
+  "no_context": 0,
+  "configuration": {
+    "top_k": 3,
+    "chunk_size": 700,
+    "chunk_overlap": 120,
+    "embedding_provider": "gemini",
+    "embedding_model": "gemini-embedding-001",
+    "llm_model": "gemini-3.1-flash-lite",
+    "temperature": 0.1,
+    "min_similarity": 0.08,
+    "retrieval_scope": "course-topic",
+    "same_system_prompt": true,
+    "course_code": "JS_BASIC",
+    "allowed_sources_by_topic": {
+      "bien-va-kieu-du-lieu": [
+        "documents/01-bien-va-kieu-du-lieu.md",
+        "documents/uploads/1feb7f04-162a-4c25-bca2-d470aec09238.md"
+      ],
+      "cau-lenh-dieu-kien": [
+        "documents/02-cau-lenh-dieu-kien.md"
+      ],
+      "vong-lap": [
+        "documents/03-vong-lap.md"
+      ],
+      "ham": [
+        "documents/04-ham.md"
+      ],
+      "mang": [
+        "documents/05-mang.md"
+      ],
+      "doi-tuong": [
+        "documents/06-doi-tuong.md"
+      ],
+      "lop-va-huong-doi-tuong": [
+        "documents/07-lop-va-huong-doi-tuong.md"
+      ],
+      "bat-dong-bo": [
+        "documents/08-bat-dong-bo.md"
+      ],
+      "module": [
+        "documents/09-module.md"
+      ],
+      "dom-va-su-kien": [
+        "documents/10-dom-va-su-kien.md"
+      ]
+    },
+    "scope_note": "Lọc theo chủ đề và các tài liệu đã lập chỉ mục của khóa học trong MySQL, tương ứng phạm vi của website."
+  },
+  "runs": [
+    "test-2026-12-06T03-54-22-621Z-d678ea",
+    "test-2026-12-06T03-55-14-618Z-007f19",
+    "test-2026-12-06T03-55-35-131Z-3f104c",
+    "test-2026-12-06T03-55-59-785Z-dcfda2",
+    "test-2026-12-06T03-56-49-908Z-112be0",
+    "test-2026-12-06T03-57-48-302Z-6c8d7e",
+    "test-2026-12-06T03-58-11-536Z-0b691c",
+    "test-2026-12-06T03-58-51-491Z-3eadaf",
+    "test-2026-12-06T03-59-43-865Z-7ee699",
+    "test-2026-12-06T04-01-19-276Z-8816fd"
+  ],
+  "note": "Đây là kết quả tự động, cần chấm thủ công; không suy diễn thành tỷ lệ trả lời đúng."
+}

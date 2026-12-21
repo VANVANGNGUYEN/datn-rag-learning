@@ -37,23 +37,40 @@ function numberFromEnv(name, fallback, minimum) {
 
 loadEnvFile(path.join(projectRoot, ".env"));
 
+const geminiEnabled = (process.env.AI_PROVIDER || "").toLowerCase() === "gemini";
+const gemini = {
+  apiKey: process.env.GEMINI_API_KEY || "",
+  generationModel: process.env.GEMINI_GENERATION_MODEL || "gemini-3.1-flash-lite",
+  embeddingModel: process.env.GEMINI_EMBEDDING_MODEL || "gemini-embedding-001",
+  dimensions: Math.floor(numberFromEnv("GEMINI_EMBEDDING_DIMENSIONS", 768, 128)),
+  timeoutMs: Math.floor(numberFromEnv("GEMINI_TIMEOUT_MS", 60000, 1000)),
+  maxRetries: Math.min(3, Math.floor(numberFromEnv("GEMINI_MAX_RETRIES", 2, 0))),
+  temperature: numberFromEnv("GEMINI_TEMPERATURE", 0.1, 0),
+  maxOutputTokens: Math.floor(numberFromEnv("GEMINI_MAX_OUTPUT_TOKENS", 2048, 1))
+};
+
 const config = {
   projectRoot,
+  gemini,
+  ragLogContent: (process.env.RAG_LOG_CONTENT || 'false').toLowerCase() === 'true',
   chunkSize: numberFromEnv("CHUNK_SIZE", 700, 200),
   chunkOverlap: numberFromEnv("CHUNK_OVERLAP", 120, 0),
   topK: Math.floor(numberFromEnv("TOP_K", 3, 1)),
   minSimilarity: numberFromEnv("MIN_SIMILARITY", 0.08, 0),
   embedding: {
-    provider: (process.env.EMBEDDING_PROVIDER || "local").toLowerCase(),
+    provider: geminiEnabled ? "gemini" : (process.env.EMBEDDING_PROVIDER || "local").toLowerCase(),
     dimensions: Math.floor(numberFromEnv("EMBEDDING_DIMENSIONS", 4096, 64)),
     apiUrl: process.env.EMBEDDING_API_URL || "",
     apiKey: process.env.EMBEDDING_API_KEY || "",
-    model: process.env.EMBEDDING_MODEL || ""
+    model: geminiEnabled ? gemini.embeddingModel : (process.env.EMBEDDING_MODEL || ""),
+    gemini
   },
   llm: {
+    provider: geminiEnabled ? "gemini" : "api",
+    gemini,
     apiUrl: process.env.LLM_API_URL || "",
     apiKey: process.env.LLM_API_KEY || "",
-    model: process.env.LLM_MODEL || ""
+    model: geminiEnabled ? gemini.generationModel : (process.env.LLM_MODEL || "")
   },
   server: {
     port: Math.floor(numberFromEnv("PORT", 3000, 1)),
@@ -61,6 +78,15 @@ const config = {
     accessTokenExpiresIn: process.env.ACCESS_TOKEN_EXPIRES_IN || "15m",
     refreshTokenDays: Math.floor(numberFromEnv("REFRESH_TOKEN_DAYS", 7, 1)),
     cookieSecure: (process.env.COOKIE_SECURE || "false").toLowerCase() === "true"
+  },
+  mail: {
+    host: process.env.SMTP_HOST || '',
+    port: Math.floor(numberFromEnv('SMTP_PORT', 465, 1)),
+    secure: (process.env.SMTP_SECURE || 'true').toLowerCase() === 'true',
+    user: process.env.SMTP_USER || '',
+    password: process.env.SMTP_PASSWORD || '',
+    from: process.env.SMTP_FROM || process.env.SMTP_USER || '',
+    publicBaseUrl: process.env.APP_BASE_URL || 'http://127.0.0.1:3000'
   },
   database: {
     host: process.env.DB_HOST || "127.0.0.1",

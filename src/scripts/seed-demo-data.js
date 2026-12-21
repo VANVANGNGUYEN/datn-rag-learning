@@ -8,9 +8,9 @@ const { recalculateMastery } = require("../services/mastery-service");
 const generatedQuestions = JSON.parse(fs.readFileSync(config.paths.questionBank, "utf8"));
 
 const demoUsers = [
-  { email: "admin@datn.local", fullName: "Quản trị viên Demo", role: "admin", password: "Admin@12345" },
-  { email: "giangvien@datn.local", fullName: "Giảng viên Demo", role: "teacher", password: "Teacher@12345" },
-  { email: "hocvien@datn.local", fullName: "Học viên Demo", role: "student", password: "Student@12345" }
+  { email: "quantri@example.com", fullName: "Quản trị viên", role: "admin", password: "Admin@12345" },
+  { email: "giangvien@example.com", fullName: "Giảng viên", role: "teacher", password: "Teacher@12345" },
+  { email: "hocvien@example.com", fullName: "Học viên", role: "student", password: "Student@12345" }
 ];
 
 async function upsertUser(connection, user) {
@@ -185,13 +185,12 @@ async function main() {
       const databaseTopic = topicBySlug.get(topic.id);
       if (!databaseTopic) throw new Error(`Thiếu topic trong MySQL: ${topic.id}`);
       const lessonSlug = `bai-${String(databaseTopic.sort_order).padStart(2, "0")}-${topic.id}`;
-      const summary = `Bài học ${databaseTopic.sort_order}: ${topic.title}. Nội dung chi tiết được lấy từ học liệu ${topic.source}.`;
+      const summary = fs.readFileSync(require("path").join(config.projectRoot, topic.source), "utf8")
+        .replace(/^#{1,6}\s+/gm, "").replace(/^```[^\n]*$/gm, "").replace(/`([^`\n]+)`/g, "$1").trim();
       await connection.execute(
         `INSERT INTO lessons (course_id, topic_id, slug, title, content, sort_order, status)
          VALUES (?, ?, ?, ?, ?, ?, 'published')
-         ON DUPLICATE KEY UPDATE
-           topic_id = VALUES(topic_id), title = VALUES(title), content = VALUES(content),
-           sort_order = VALUES(sort_order), status = 'published'`,
+         ON DUPLICATE KEY UPDATE lesson_id = lesson_id`,
         [courseId, databaseTopic.topic_id, lessonSlug, topic.title, summary, databaseTopic.sort_order]
       );
       const [lessonRows] = await connection.execute(
@@ -245,9 +244,9 @@ async function main() {
 
     await connection.commit();
     console.log("Đã tạo dữ liệu demo từ Tuần 6 đến Tuần 8.");
-    console.log("- admin@datn.local / Admin@12345");
-    console.log("- giangvien@datn.local / Teacher@12345");
-    console.log("- hocvien@datn.local / Student@12345");
+    console.log("- quantri@example.com / Admin@12345");
+    console.log("- giangvien@example.com / Teacher@12345");
+    console.log("- hocvien@example.com / Student@12345");
     console.log("Chỉ dùng các tài khoản này khi demo cục bộ.");
   } catch (error) {
     await connection.rollback();

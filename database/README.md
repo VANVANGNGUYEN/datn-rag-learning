@@ -1,5 +1,7 @@
 # Khởi tạo MySQL
 
+Nếu đã tạo database trước đó, đăng nhập MySQL bằng tài khoản quản trị rồi chạy `SOURCE E:/datn/database/practice-migration.sql;` để bổ sung bảng lưu lượt luyện tập. Bước này không xóa dữ liệu hiện có.
+
 Yêu cầu: MySQL Server 8.0 trở lên đang chạy.
 
 ## Chạy trong MySQL Command Line Client
@@ -18,10 +20,12 @@ SHOW TABLES;
 Kết quả mong đợi:
 
 - Database `datn_learning` được tạo với bảng mã `utf8mb4`.
-- Có 21 bảng nghiệp vụ và thực nghiệm.
+- Có các bảng theo cấu trúc trong `schema.sql`, bao gồm lịch sử hội thoại, thực hành, báo lỗi câu hỏi và lớp học.
 - Khóa học `JS_BASIC` và 10 chủ đề được thêm.
 
 ## Tạo tài khoản cho ứng dụng
+
+Với cơ sở dữ liệu đã tạo trước đó, đăng nhập MySQL bằng `root` và chạy `SOURCE E:/datn/database/course-classes-migration.sql;`, sau đó `SOURCE E:/datn/database/class-groups-migration.sql;` để bổ sung bảng lớp và nhóm học viên.
 
 Không dùng `root` trong Node.js. Sao chép `create-app-user.sql.example` thành `create-app-user.sql`, thay mật khẩu mạnh rồi chạy file đó bằng `root`.
 

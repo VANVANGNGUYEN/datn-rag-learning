@@ -2,9 +2,25 @@ const express = require("express");
 const { pool } = require("../db");
 const { allowRoles, requireAuth } = require("../middleware/auth");
 const { asyncHandler, httpError } = require("../utils/http");
+const config = require('../config');
+const { summarizeRagLog, inspectVectorIndex } = require('../services/ai-monitor-service');
 
 const router = express.Router();
 router.use(requireAuth, allowRoles("admin"));
+
+router.get('/ai-summary', asyncHandler(async (_request, response) => {
+  const [log, [[tables]]] = await Promise.all([
+    summarizeRagLog(config.projectRoot),
+    pool.execute("SELECT COUNT(*) AS count FROM information_schema.tables WHERE table_schema=DATABASE() AND table_name='chat_turns'")
+  ]);
+  let feedback = { helpful: 0, unhelpful: 0 };
+  if (Number(tables.count)) {
+    const [[counts]] = await pool.execute("SELECT SUM(feedback='helpful') AS helpful, SUM(feedback='unhelpful') AS unhelpful FROM chat_turns");
+    feedback = { helpful: Number(counts.helpful || 0), unhelpful: Number(counts.unhelpful || 0) };
+  }
+  response.json({ mysql: 'connected', gemini: { configured: config.llm.provider === 'gemini' && Boolean(config.gemini.apiKey), model: config.llm.provider === 'gemini' ? config.gemini.generationModel : null },
+    vectorIndex: inspectVectorIndex(config), log, feedback });
+}));
 
 router.get("/summary", asyncHandler(async (_request, response) => {
   const [[userSummary]] = await pool.execute(
@@ -65,6 +81,16 @@ router.patch("/users/:userId/status", asyncHandler(async (request, response) => 
   );
   if (!result.affectedRows) throw httpError(404, "Không tìm thấy người dùng.");
   response.json({ message: "Đã cập nhật trạng thái tài khoản." });
+}));
+
+router.patch("/users/:userId/role", asyncHandler(async (request, response) => {
+  const userId = Number(request.params.userId);
+  const role = String(request.body.role || "");
+  if (!Number.isInteger(userId) || userId < 1 || !["student", "teacher", "admin"].includes(role)) throw httpError(400, "Người dùng hoặc vai trò không hợp lệ.");
+  if (userId === request.user.userId) throw httpError(400, "Không thể thay đổi vai trò của chính mình.");
+  const [result] = await pool.execute("UPDATE users SET role = ? WHERE user_id = ?", [role, userId]);
+  if (!result.affectedRows) throw httpError(404, "Không tìm thấy người dùng.");
+  response.json({ message: "Đã cập nhật vai trò." });
 }));
 
 module.exports = router;

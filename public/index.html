@@ -3,12 +3,52 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Hệ thống học tập trực tuyến tích hợp RAG hỗ trợ ôn tập JavaScript.">
-  <title>DATN Learning — Học JavaScript cùng RAG</title>
+  <meta name="description" content="Hệ thống học tập trực tuyến tích hợp RAG hỗ trợ ôn tập theo học liệu.">
+  <title>DATN Learning — Học tập cùng RAG</title>
   <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/landing.css">
+  <link rel="stylesheet" href="/css/classes.css">
 </head>
 <body>
-  <div id="login-view" class="login-shell">
+  <div id="landing-view" class="landing" hidden>
+    <header class="landing-header">
+      <div class="landing-wrap landing-header-inner">
+        <a class="landing-brand" href="#trang-chu"><span class="brand-mark">D</span><span>DATN <small>Learning</small></span></a>
+        <button class="landing-menu-toggle" id="landing-menu-toggle" type="button" aria-expanded="false" aria-controls="landing-navigation" aria-label="Mở menu">☰</button>
+        <nav class="landing-nav" id="landing-navigation" aria-label="Điều hướng trang chủ">
+          <a href="#trang-chu">Trang chủ</a><a href="#khoa-hoc">Khóa học</a><a href="#cach-hoc">Cách học</a><a href="#tro-ly">Trợ lý AI</a><a href="#gioi-thieu">Giới thiệu</a>
+          <button class="landing-link" type="button" data-open-auth="login">Đăng nhập</button><button class="landing-nav-signup" type="button" data-open-auth="register">Đăng ký</button>
+        </nav>
+      </div>
+    </header>
+    <main id="trang-chu">
+      <section class="landing-hero landing-wrap">
+        <div class="landing-hero-copy"><p class="landing-eyebrow"><span></span> HỌC TẬP THEO CHỦ ĐỀ</p><h1>Học lập trình<br><em>thông minh</em> cùng AI.</h1>
+          <p>Nền tảng học tập trực tuyến tích hợp Gemini AI và RAG, giúp bạn tìm hiểu kiến thức, luyện tập và ôn lại những chủ đề cần củng cố.</p>
+          <div class="landing-actions"><button class="landing-primary" type="button" data-open-auth="register">Bắt đầu học <span aria-hidden="true">↗</span></button><a class="landing-secondary" href="#khoa-hoc">Khám phá khóa học <span aria-hidden="true">→</span></a></div>
+          <div class="landing-hero-note"><span class="landing-note-icon">✦</span><span>Học theo tài liệu · Ôn tập theo kết quả của bạn</span></div>
+        </div>
+        <div class="landing-visual" aria-label="Minh họa học tập theo chủ đề và hỏi đáp có nguồn">
+          <div class="landing-visual-top"><span><i></i><i></i><i></i></span><span>KHÔNG GIAN HỌC TẬP</span></div>
+          <div class="landing-visual-body"><div class="landing-visual-label">HỌC THEO CHỦ ĐỀ</div><h2>Hiểu bài hơn,<br>từng bước một.</h2><p>Học bài, kiểm tra và xem lại phần kiến thức cần củng cố.</p>
+            <div class="landing-visual-row"><span class="landing-visual-icon">⌘</span><div><strong>Thực hành lập trình</strong><small>Viết code và kiểm tra kết quả</small></div><span>↗</span></div>
+            <div class="landing-visual-row"><span class="landing-visual-icon mint">✦</span><div><strong>Trợ lý theo học liệu</strong><small>Hỏi đáp cùng nguồn tham khảo</small></div><span>↗</span></div>
+          </div><div class="landing-visual-footer"><span></span> SẴN SÀNG ĐỂ HỌC TẬP</div>
+          <div class="landing-floating"><span>✦</span><div><strong>Gemini + RAG</strong><small>Hỏi dựa trên học liệu</small></div></div>
+        </div>
+      </section>
+      <section class="landing-benefits"><div class="landing-wrap landing-benefits-grid"><div><span>01</span><strong>Học có hệ thống</strong><p>Bài học và tài liệu được tổ chức theo chủ đề.</p></div><div><span>02</span><strong>Biết mình cần ôn gì</strong><p>Theo dõi kết quả và gợi ý nội dung cần củng cố.</p></div><div><span>03</span><strong>Hỏi đáp có nguồn</strong><p>Đối chiếu câu trả lời AI với tài liệu tham khảo.</p></div></div></section>
+      <section id="khoa-hoc" class="landing-section landing-wrap"><div class="landing-section-head"><div><p class="landing-eyebrow">KHÁM PHÁ KIẾN THỨC</p><h2>Khóa học đang mở</h2><p>Chọn khóa học phù hợp và bắt đầu từ những điều cơ bản.</p></div><form id="public-course-search" role="search"><label class="sr-only" for="public-search-input">Tìm khóa học</label><input id="public-search-input" type="search" placeholder="Tìm tên khóa học..."><button type="submit">Tìm kiếm</button></form></div>
+        <label class="landing-category-filter">Danh mục <select id="public-category"><option value="">Tất cả danh mục</option></select></label><div id="public-courses" class="landing-course-grid" aria-live="polite"><p>Đang tải khóa học...</p></div><div class="landing-pagination" id="public-course-pages"></div>
+      </section>
+      <section id="cach-hoc" class="landing-section landing-soft"><div class="landing-wrap"><div class="landing-section-head"><div><p class="landing-eyebrow">BẮT ĐẦU NHƯ THẾ NÀO?</p><h2>Mỗi bước học đều có ý nghĩa</h2><p>Đi từ bài học đến thực hành và ôn lại khi cần.</p></div></div><div class="landing-steps"><article><span>01</span><h3>Chọn khóa học</h3><p>Khám phá nội dung và tham gia khóa học đang mở.</p></article><article><span>02</span><h3>Học và luyện tập</h3><p>Đọc tài liệu, thực hành và kiểm tra kiến thức.</p></article><article><span>03</span><h3>Ôn tập theo kết quả</h3><p>Xem các chủ đề cần củng cố và tiếp tục luyện tập.</p></article></div></div></section>
+      <section id="tro-ly" class="landing-ai landing-wrap"><div><p class="landing-eyebrow">GEMINI AI + RAG</p><h2>Một người bạn đồng hành<br>trong quá trình học.</h2><p>Khi bạn đặt câu hỏi, hệ thống tìm những đoạn học liệu liên quan trước khi tạo câu trả lời. Nguồn tham khảo được hiển thị để bạn có thể kiểm tra lại.</p><button class="landing-primary" type="button" data-open-auth="login">Đăng nhập để trải nghiệm <span aria-hidden="true">↗</span></button></div><div class="landing-ai-card"><span>✦</span><strong>Hỏi theo học liệu</strong><p>Câu hỏi → tìm tài liệu → trả lời kèm nguồn</p><small>AI có thể trả lời chưa chính xác. Hãy đối chiếu với học liệu.</small></div></section>
+      <section id="gioi-thieu" class="landing-section landing-wrap landing-about"><div><p class="landing-eyebrow">VỀ DATN LEARNING</p><h2>Học tập chủ động hơn,<br>mỗi ngày một chút.</h2></div><p>DATN Learning là hệ thống học tập trực tuyến được xây dựng trong khuôn khổ đồ án tốt nghiệp. Nội dung học, kết quả và đề xuất ôn tập được kết nối để hỗ trợ quá trình học theo chủ đề.</p></section>
+    </main>
+    <footer class="landing-footer"><div class="landing-wrap landing-footer-inner"><div><a class="landing-brand" href="#trang-chu"><span class="brand-mark">D</span><span>DATN <small>Learning</small></span></a><p>Học tập trực tuyến và ôn tập theo học liệu.</p></div><div><strong>Khám phá</strong><a href="#khoa-hoc">Khóa học</a><a href="#cach-hoc">Cách học</a><a href="#tro-ly">Trợ lý AI</a></div><div><strong>Hỗ trợ</strong><p>Liên hệ giảng viên phụ trách để được hỗ trợ.</p><button class="landing-footer-link" type="button" data-open-auth="login">Đăng nhập</button></div></div><div class="landing-wrap landing-copyright">DATN Learning · Đồ án tốt nghiệp</div></footer>
+  </div>
+
+  <div id="login-view" class="login-shell" hidden>
     <section class="login-intro" aria-labelledby="intro-title">
       <a class="brand brand-light" href="#" aria-label="DATN Learning">
         <span class="brand-mark">D</span>
@@ -17,7 +57,7 @@
       <div class="intro-copy">
         <p class="eyebrow">ĐỒ ÁN TỐT NGHIỆP 2026</p>
         <h1 id="intro-title">Học đúng phần yếu,<br>ôn đúng tài liệu.</h1>
-        <p>Hệ thống học tập JavaScript tích hợp RAG, giúp câu trả lời bám sát học liệu và luôn đi kèm nguồn tham chiếu.</p>
+        <p>Hệ thống học tập trực tuyến tích hợp RAG, hỗ trợ trả lời câu hỏi dựa trên học liệu và cung cấp nguồn tham khảo.</p>
         <div class="intro-features" aria-label="Tính năng chính">
           <div><span>01</span><p>Học liệu được tổ chức theo 10 chủ đề</p></div>
           <div><span>02</span><p>Theo dõi tiến độ theo từng bài học</p></div>
@@ -29,6 +69,7 @@
 
     <main class="login-panel">
       <div class="login-card">
+        <button class="link-button auth-back" type="button" id="back-to-landing">← Về trang chủ</button>
         <div class="mobile-brand">
           <span class="brand-mark">D</span>
           <strong>DATN Learning</strong>
@@ -40,7 +81,7 @@
         <form id="login-form" class="form-stack" novalidate>
           <label>
             <span>Email</span>
-            <input id="login-email" type="email" autocomplete="username" placeholder="hocvien@datn.local" required>
+            <input id="login-email" type="email" autocomplete="username" placeholder="Nhập email của bạn" required>
           </label>
           <label>
             <span>Mật khẩu</span>
@@ -55,14 +96,29 @@
           </button>
         </form>
 
-        <div class="demo-box">
-          <p><strong>Tài khoản demo cục bộ</strong></p>
-          <div class="demo-buttons">
-            <button type="button" data-demo-role="student">Học viên</button>
-            <button type="button" data-demo-role="teacher">Giảng viên</button>
-            <button type="button" data-demo-role="admin">Quản trị</button>
-          </div>
-        </div>
+        <p id="forgot-toggle-line"><button type="button" class="link-button" id="show-forgot-password">Quên mật khẩu?</button></p>
+        <form id="forgot-password-form" class="form-stack" hidden>
+          <label><span>Email đã đăng ký</span><input name="email" type="email" autocomplete="email" required></label>
+          <p id="forgot-password-message" class="muted" role="status"></p>
+          <button class="button button-secondary" type="submit">Gửi liên kết đặt lại</button>
+        </form>
+        <form id="reset-password-form" class="form-stack" hidden>
+          <h3>Đặt lại mật khẩu</h3>
+          <label><span>Mật khẩu mới</span><input name="newPassword" type="password" minlength="8" autocomplete="new-password" required></label>
+          <label><span>Nhập lại mật khẩu mới</span><input name="confirmPassword" type="password" minlength="8" autocomplete="new-password" required></label>
+          <p id="reset-password-error" class="form-error" role="alert"></p>
+          <button class="button button-primary" type="submit">Đặt lại mật khẩu</button>
+        </form>
+
+        <p class="muted" id="register-toggle-line">Chưa có tài khoản? <button type="button" class="link-button" id="show-register">Đăng ký học viên</button></p>
+        <form id="register-form" class="form-stack" hidden>
+          <label><span>Họ và tên</span><input name="fullName" required minlength="2" maxlength="120" autocomplete="name"></label>
+          <label><span>Email</span><input name="email" type="email" required autocomplete="email"></label>
+          <label><span>Mật khẩu (ít nhất 8 ký tự)</span><input name="password" type="password" minlength="8" required autocomplete="new-password"></label>
+          <p id="register-error" class="form-error" role="alert"></p>
+          <button class="button button-primary" type="submit">Tạo tài khoản học viên</button>
+        </form>
+
       </div>
     </main>
   </div>
@@ -76,7 +132,7 @@
       <nav id="main-navigation" class="main-nav" aria-label="Điều hướng chính"></nav>
       <div class="sidebar-note">
         <span class="status-dot"></span>
-        <div><strong>RAG sẵn sàng</strong><small>74 đoạn học liệu</small></div>
+        <div><strong>Học tập theo chủ đề</strong><small>Tra cứu trong học liệu</small></div>
       </div>
       <button id="logout-button" class="logout-button" type="button"><span>↪</span> Đăng xuất</button>
     </aside>
@@ -103,6 +159,28 @@
   </div>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/js/core.js" defer></script>
+  <script src="/js/landing.js" defer></script>
+  <script src="/js/dashboard.js" defer></script>
+  <script src="/js/courses.js" defer></script>
+  <script src="/js/classes.js" defer></script>
+  <script src="/js/users.js" defer></script>
+  <script src="/js/rag.js" defer></script>
+  <script src="/js/management.js" defer></script>
+  <script src="/js/quiz.js" defer></script>
+  <script src="/js/review.js" defer></script>
+  <script src="/js/javascript-practice.js" defer></script>
+  <script src="/js/question-reports.js" defer></script>
+  <script src="/js/learning-paths.js" defer></script>
+  <script src="/js/assignments.js" defer></script>
+  <script src="/js/course-reviews.js" defer></script>
+  <script src="/js/lesson-revisions.js" defer></script>
+  <script src="/js/support.js" defer></script>
+  <script src="/js/announcements.js" defer></script>
+  <script src="/js/personal-ai-lessons.js" defer></script>
+  <script src="/js/audit.js" defer></script>
+  <script src="/js/categories.js" defer></script>
+  <script src="/js/ai-practice.js" defer></script>
   <script src="/js/app.js" defer></script>
 </body>
 </html>

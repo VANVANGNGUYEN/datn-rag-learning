@@ -1,4 +1,5 @@
 const { tokenize } = require("../lib/text");
+const { embedGemini } = require("./gemini-service");
 
 function hashToken(token) {
   let hash = 2166136261;
@@ -75,6 +76,20 @@ async function apiEmbeddings(texts, config) {
 function createEmbeddingService(config) {
   const provider = config.provider;
 
+  if (provider === "gemini") {
+    return {
+      info: { provider: "gemini", model: config.gemini.embeddingModel, dimensions: config.gemini.dimensions },
+      embedMany: async texts => {
+        const vectors = [];
+        for (let index = 0; index < texts.length; index += 8) {
+          vectors.push(...await embedGemini(texts.slice(index, index + 8), config.gemini, "RETRIEVAL_DOCUMENT"));
+        }
+        return vectors;
+      },
+      embedOne: async text => (await embedGemini([text], config.gemini, "RETRIEVAL_QUERY"))[0]
+    };
+  }
+
   if (provider === "local") {
     return {
       info: {
@@ -90,7 +105,13 @@ function createEmbeddingService(config) {
   if (provider === "api") {
     return {
       info: { provider: "api", model: config.model, dimensions: null },
-      embedMany: async texts => apiEmbeddings(texts, config),
+      embedMany: async texts => {
+        const vectors = [];
+        for (let index = 0; index < texts.length; index += 8) {
+          vectors.push(...await apiEmbeddings(texts.slice(index, index + 8), config));
+        }
+        return vectors;
+      },
       embedOne: async text => (await apiEmbeddings([text], config))[0]
     };
   }

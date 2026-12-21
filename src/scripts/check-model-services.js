@@ -3,8 +3,8 @@ const { createEmbeddingService } = require("../services/embedding-service");
 const { requestLlm } = require("../services/llm-service");
 
 async function main() {
-  if (config.embedding.provider !== "api") {
-    throw new Error("Đặt EMBEDDING_PROVIDER=api trong .env để kiểm tra mô hình embedding thật.");
+  if (!["api", "gemini"].includes(config.embedding.provider)) {
+    throw new Error("Chưa cấu hình mô hình embedding qua API.");
   }
 
   const embeddingService = createEmbeddingService(config.embedding);

@@ -1,0 +1,1422 @@
+﻿"test_id","mode","question","generated_answer","gold_answer","gold_source","manual_correctness_0_2","manual_groundedness_0_2","manual_completeness_0_2","manual_note"
+"RT-01-01","baseline","Trong JavaScript, “let” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, `let` được dùng để khai báo biến với các đặc điểm chính sau:
+
+1.  **Phạm vi khối (Block Scope):** Biến khai báo bằng `let` chỉ tồn tại trong cặp ngoặc nhọn `{ }` nơi nó được tạo ra (ví dụ: trong `if`, `for`, hoặc hàm).
+2.  **Không thể khai báo lại:** Bạn không thể khai báo cùng một tên biến hai lần trong cùng một phạm vi (ví dụ: `let x = 1; let x = 2;` sẽ gây lỗi).
+3.  **Có thể gán lại giá trị:** Bạn có thể thay đổi giá trị của biến sau khi đã khai báo (ví dụ: `let x = 1; x = 2;` là hợp lệ).
+4.  **Không bị ""hoisting"" như `var`:** Bạn không thể sử dụng biến trước khi dòng lệnh khai báo nó được thực thi (nếu cố tình, bạn sẽ gặp lỗi `ReferenceError`).
+
+**Tóm lại:** `let` là lựa chọn thay thế hiện đại và an toàn hơn cho `var` khi bạn cần một biến có thể thay đổi giá trị.","let khai báo biến có phạm vi khối và cho phép gán lại giá trị.","documents/01-bien-va-kieu-du-lieu.md","","","",""
+"RT-01-01","rag","Trong JavaScript, “let” có ý nghĩa hoặc hoạt động như thế nào?","Dựa trên các tài liệu được cung cấp, `let` trong JavaScript có các đặc điểm sau:
+
+*   **Phạm vi khối:** Biến khai báo bằng `let` chỉ tồn tại trong cặp ngoặc nhọn `{}` chứa nó.
+*   **Cho phép gán lại:** Bạn có thể thay đổi giá trị của biến sau khi đã khai báo.
+*   **Temporal Dead Zone (Vùng chết tạm thời):** Nếu bạn cố gắng truy cập biến `let` trước dòng khai báo trong cùng một khối, chương trình sẽ báo lỗi `ReferenceError`.
+*   **Khác biệt với `var`:** `let` có phạm vi khối (thay vì phạm vi hàm như `var`), giúp hạn chế lỗi thay đổi biến ngoài ý muốn và tránh các vấn đề liên quan đến cơ chế hoisting của `var`.","let khai báo biến có phạm vi khối và cho phép gán lại giá trị.","documents/01-bien-va-kieu-du-lieu.md","","","",""
+"RT-01-02","baseline","Trong JavaScript, “var” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, `var` là từ khóa dùng để khai báo biến. Dưới đây là 3 đặc điểm chính bạn cần nhớ:
+
+1.  **Phạm vi (Scope):** `var` có phạm vi là **hàm (function scope)**. Nếu khai báo bên trong một hàm, nó chỉ tồn tại trong hàm đó. Nếu khai báo ngoài hàm, nó trở thành biến toàn cục. Nó **không** bị giới hạn trong khối `{}` (như `if` hay `for`).
+2.  **Hoisting (Kéo lên):** Các biến khai báo bằng `var` được ""đưa lên đầu"" phạm vi của chúng trước khi mã thực thi. Bạn có thể gọi biến trước khi khai báo, nhưng giá trị của nó sẽ là `undefined`.
+3.  **Khai báo lại:** Bạn có thể khai báo lại cùng một tên biến nhiều lần với `var` mà không bị lỗi, điều này dễ gây nhầm lẫn trong code lớn.
+
+**Lời khuyên:** Trong lập trình hiện đại (ES6 trở đi), bạn nên ưu tiên dùng `let` và `const` thay vì `var` để tránh các lỗi logic không mong muốn.","var có phạm vi hàm, cho phép khai báo lại và thường được hạn chế trong mã JavaScript hiện đại.","documents/01-bien-va-kieu-du-lieu.md","","","",""
+"RT-01-02","rag","Trong JavaScript, “var” có ý nghĩa hoặc hoạt động như thế nào?","Dựa trên tài liệu được cung cấp, `var` có các đặc điểm sau:
+
+*   **Phạm vi:** Có phạm vi hàm (function scope).
+*   **Đặc điểm:** Cho phép khai báo lại biến.
+*   **Cơ chế:** Có cơ chế *hoisting* dễ gây nhầm lẫn.
+*   **Khuyến nghị:** Mã JavaScript hiện đại thường hạn chế sử dụng `var`.","var có phạm vi hàm, cho phép khai báo lại và thường được hạn chế trong mã JavaScript hiện đại.","documents/01-bien-va-kieu-du-lieu.md","","","",""
+"RT-01-03","baseline","Trong JavaScript, “kiểu nguyên thủy” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, **kiểu nguyên thủy (primitive type)** là những giá trị cơ bản nhất, không phải là đối tượng và không có phương thức riêng.
+
+Dưới đây là các đặc điểm chính:
+
+1.  **Các kiểu dữ liệu:** Có 7 kiểu nguyên thủy: `String`, `Number`, `BigInt`, `Boolean`, `Undefined`, `Symbol`, và `Null`.
+2.  **Tính bất biến (Immutable):** Giá trị nguyên thủy không thể bị thay đổi. Khi bạn gán lại một biến, thực chất là bạn đang trỏ biến đó đến một giá trị mới trong bộ nhớ, chứ không phải sửa đổi giá trị cũ.
+3.  **So sánh theo giá trị:** Khi so sánh hai biến nguyên thủy, JavaScript so sánh trực tiếp giá trị của chúng.
+    *   Ví dụ: `let a = 5; let b = 5;` thì `a === b` là `true`.
+4.  **Lưu trữ:** Các giá trị này được lưu trực tiếp trong **Stack** (vùng nhớ ngăn xếp), giúp việc truy cập rất nhanh.
+
+**Lưu ý:** Mặc dù kiểu nguyên thủy không phải là đối tượng, nhưng JavaScript có cơ chế ""tự động đóng gói"" (autoboxing) cho phép bạn gọi các phương thức (như `.toUpperCase()` trên chuỗi) bằng cách tạm thời chuyển đổi chúng thành đối tượng tương ứng.","Các kiểu nguyên thủy gồm string, number, boolean, undefined, null, bigint và symbol.","documents/01-bien-va-kieu-du-lieu.md","","","",""
+"RT-01-03","rag","Trong JavaScript, “kiểu nguyên thủy” có ý nghĩa hoặc hoạt động như thế nào?","Dựa trên các tài liệu đã cung cấp, kiểu nguyên thủy trong JavaScript có các đặc điểm sau:
+
+*   **Các kiểu dữ liệu:** Bao gồm `string`, `number`, `boolean`, `undefined`, `null`, `bigint` và `symbol`.
+*   **Cách hoạt động:** Các kiểu nguyên thủy được **sao chép theo giá trị** (khác với đối tượng và mảng được quản lý qua tham chiếu).
+*   **Đặc điểm riêng:**
+    *   `number`: Dùng cho cả số nguyên và số thực.
+    *   `bigint`: Dùng cho các số nguyên vượt quá giới hạn an toàn của `number`.
+    *   `undefined`: Thường là giá trị mặc định khi biến chưa được gán.
+    *   `null`: Được lập trình viên chủ động gán để biểu diễn trạng thái không có dữ liệu (lưu ý: `typeof null` trả về `""object""` do đặc điểm lịch sử).
+    *   `NaN`: Là kết quả không phải số hợp lệ, nhưng `typeof NaN` vẫn trả về `""number""`. Nên dùng `Number.isNaN()` để kiểm tra.","Các kiểu nguyên thủy gồm string, number, boolean, undefined, null, bigint và symbol.","documents/01-bien-va-kieu-du-lieu.md","","","",""
+"RT-01-04","baseline","Trong JavaScript, “null” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, **`null`** là một giá trị đặc biệt biểu thị **sự trống rỗng có chủ đích** hoặc **không có giá trị nào cả**.
+
+Dưới đây là các điểm chính:
+
+1.  **Ý nghĩa:** Bạn dùng `null` khi muốn gán cho một biến giá trị ""không có gì"" (ví dụ: khi bạn muốn xóa dữ liệu của một biến hoặc khởi tạo một biến mà chưa có giá trị cụ thể).
+2.  **Kiểu dữ liệu:** Khi kiểm tra bằng toán tử `typeof`, kết quả trả về là `'object'`. Đây là một lỗi lịch sử (bug) trong JavaScript từ những ngày đầu tiên nhưng vẫn được giữ lại để đảm bảo tính tương thích.
+3.  **So sánh:**
+    *   `null == undefined` là `true` (vì cả hai đều đại diện cho sự thiếu vắng giá trị).
+    *   `null === undefined` là `false` (vì chúng thuộc hai kiểu dữ liệu khác nhau).
+4.  **Khác biệt với `undefined`:**
+    *   `undefined`: Là giá trị mặc định của một biến khi vừa khai báo nhưng chưa được gán giá trị (hệ thống tự gán).
+    *   `null`: Là giá trị do lập trình viên chủ động gán vào.
+
+**Tóm tắt:** Hãy dùng `null` khi bạn muốn thể hiện rõ ràng rằng ""biến này hiện tại không chứa giá trị nào"".","null là giá trị được gán chủ động để biểu diễn không có dữ liệu.","documents/01-bien-va-kieu-du-lieu.md","","","",""
+"RT-01-04","rag","Trong JavaScript, “null” có ý nghĩa hoặc hoạt động như thế nào?","Dựa trên tài liệu cung cấp, `null` trong JavaScript có các đặc điểm sau:
+
+*   **Ý nghĩa:** Là giá trị do lập trình viên chủ động gán để biểu diễn trạng thái ""không có dữ liệu"".
+*   **Kiểm tra kiểu:** Do đặc điểm lịch sử, `typeof null` trả về chuỗi `""object""`. Vì vậy, khi muốn kiểm tra `null`, bạn nên so sánh trực tiếp (ví dụ: `value === null`) thay vì dùng `typeof`.","null là giá trị được gán chủ động để biểu diễn không có dữ liệu.","documents/01-bien-va-kieu-du-lieu.md","","","",""
+"RT-01-05","baseline","Trong JavaScript, “so sánh nghiêm ngặt” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, **so sánh nghiêm ngặt** (strict equality) được thực hiện bằng toán tử **`===`**.
+
+Cách hoạt động của nó như sau:
+
+1.  **Kiểm tra giá trị:** Nó so sánh giá trị của hai toán hạng.
+2.  **Kiểm tra kiểu dữ liệu:** Nó yêu cầu cả hai toán hạng phải **cùng kiểu dữ liệu**.
+
+**Điểm khác biệt chính:**
+*   Nếu hai giá trị khác kiểu dữ liệu (ví dụ: số `5` và chuỗi `""5""`), toán tử `===` sẽ trả về **`false`**.
+*   Ngược lại, toán tử so sánh thông thường (`==`) sẽ tự động chuyển đổi kiểu dữ liệu (ép kiểu) trước khi so sánh, dẫn đến kết quả `true` trong trường hợp trên.
+
+**Ví dụ:**
+*   `5 === 5` → `true`
+*   `5 === ""5""` → `false` (vì một bên là số, một bên là chuỗi)
+
+**Lời khuyên:** Bạn nên luôn ưu tiên sử dụng `===` thay vì `==` để tránh các lỗi logic không mong muốn do việc tự động ép kiểu của JavaScript gây ra.","Toán tử === so sánh cả giá trị và kiểu mà không tự chuyển kiểu trước khi so sánh.","documents/01-bien-va-kieu-du-lieu.md","","","",""
+"RT-01-05","rag","Trong JavaScript, “so sánh nghiêm ngặt” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, ""so sánh nghiêm ngặt"" được thực hiện thông qua toán tử `===` và `!==`.
+
+Cách hoạt động của nó như sau:
+*   **So sánh cả giá trị và kiểu dữ liệu:** Nó kiểm tra xem hai giá trị có cùng kiểu dữ liệu và cùng giá trị hay không.
+*   **Không tự động chuyển kiểu:** Khác với toán tử `==` (có thể tự chuyển kiểu trước khi so sánh), toán tử nghiêm ngặt không thực hiện việc này.
+
+**Lời khuyên:** Bạn nên ưu tiên sử dụng `===` và `!==` trong hầu hết các trường hợp để tránh các kết quả bất ngờ do việc tự động chuyển kiểu gây ra.","Toán tử === so sánh cả giá trị và kiểu mà không tự chuyển kiểu trước khi so sánh.","documents/01-bien-va-kieu-du-lieu.md","","","",""
+"RT-02-01","baseline","Trong JavaScript, “if” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, `if` là một **câu lệnh điều kiện**. Nó giúp chương trình đưa ra quyết định dựa trên việc một điều kiện là đúng (`true`) hay sai (`false`).
+
+**Cách hoạt động:**
+*   Nếu điều kiện trong ngoặc đơn `()` là `true`, đoạn mã bên trong dấu ngoặc nhọn `{}` sẽ được thực thi.
+*   Nếu điều kiện là `false`, đoạn mã đó sẽ bị bỏ qua.
+
+**Cấu trúc cơ bản:**
+```javascript
+if (điều_kiện) {
+  // Mã thực thi nếu điều kiện đúng
+}
+```
+
+**Ví dụ:**
+```javascript
+let tuoi = 20;
+
+if (tuoi >= 18) {
+  console.log(""Bạn đã đủ tuổi trưởng thành."");
+}
+```
+
+**Mở rộng:**
+*   Bạn có thể dùng `else` để thực thi mã khi điều kiện là `false`.
+*   Bạn có thể dùng `else if` để kiểm tra thêm nhiều điều kiện khác.","if chạy khối lệnh khi biểu thức điều kiện được chuyển thành true.","documents/02-cau-lenh-dieu-kien.md","","","",""
+"RT-02-01","rag","Trong JavaScript, “if” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, `if` là câu lệnh điều kiện dùng để thực thi một khối mã nếu biểu thức điều kiện có giá trị đúng (truthy).
+
+Cách hoạt động:
+*   Nếu điều kiện trong `if` đúng, khối lệnh bên trong sẽ chạy.
+*   Bạn có thể kết hợp với `else if` để kiểm tra thêm các điều kiện khác và `else` để xử lý trường hợp còn lại.
+*   **Lưu ý:** Nên sắp xếp các điều kiện từ cụ thể đến tổng quát và luôn sử dụng ngoặc nhọn `{}` để mã nguồn dễ đọc và tránh lỗi.","if chạy khối lệnh khi biểu thức điều kiện được chuyển thành true.","documents/02-cau-lenh-dieu-kien.md","","","",""
+"RT-02-02","baseline","Trong JavaScript, “truthy” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, **""truthy""** là những giá trị được coi là **`true`** khi đặt trong một ngữ cảnh cần giá trị logic (như câu lệnh `if`).
+
+**Cách hoạt động:**
+Khi bạn sử dụng một giá trị trong điều kiện `if (giá trị)`, JavaScript sẽ tự động chuyển đổi giá trị đó sang kiểu Boolean. Nếu giá trị đó là ""truthy"", khối lệnh bên trong `if` sẽ được thực thi.
+
+**Các giá trị ""truthy"" bao gồm:**
+*   Mọi số khác 0 (ví dụ: `1`, `-1`, `3.14`).
+*   Mọi chuỗi khác rỗng (ví dụ: `""hello""`, `"" ""`, `""false""`).
+*   Các đối tượng (`{}`), mảng (`[]`).
+*   Giá trị `true`.
+
+**Ngược lại:**
+Tất cả các giá trị không phải ""truthy"" được gọi là **""falsy""**. Chỉ có 7 giá trị falsy trong JavaScript:
+`false`, `0`, `-0`, `0n` (BigInt), `""""` (chuỗi rỗng), `null`, `undefined`, và `NaN`.
+
+**Ví dụ:**
+```javascript
+if (""Xin chào"") {
+  console.log(""Đây là truthy!""); // Kết quả: In ra dòng này
+}
+
+if (0) {
+  console.log(""Đây là falsy""); // Không in ra gì cả
+}
+```
+
+**Tóm lại:** Nếu một giá trị không nằm trong danh sách 7 giá trị ""falsy"" kể trên, thì nó chắc chắn là ""truthy"".","Giá trị truthy là giá trị được chuyển thành true khi đặt trong ngữ cảnh boolean.","documents/02-cau-lenh-dieu-kien.md","","","",""
+"RT-02-02","rag","Trong JavaScript, “truthy” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, **truthy** là các giá trị được coi là `true` khi đặt trong điều kiện (như `if`).
+
+Các đặc điểm chính:
+* **Cách hoạt động:** Khi đặt trong điều kiện, JavaScript tự động chuyển đổi giá trị đó sang kiểu boolean.
+* **Giá trị truthy:** Hầu hết các giá trị đều là truthy, bao gồm cả chuỗi `""0""`, mảng rỗng `[]` và đối tượng rỗng `{}`.
+* **Lưu ý:** Ngược lại với truthy là các giá trị **falsy** (gồm `false`, `0`, `-0`, `0n`, chuỗi rỗng `""""`, `null`, `undefined`, và `NaN`).
+* **Lời khuyên:** Không nên dùng kiểm tra truthy nếu số `0` hoặc chuỗi rỗng là dữ liệu hợp lệ trong chương trình của bạn; thay vào đó, hãy so sánh rõ ràng với `null` hoặc `undefined`.","Giá trị truthy là giá trị được chuyển thành true khi đặt trong ngữ cảnh boolean.","documents/02-cau-lenh-dieu-kien.md","","","",""
+"RT-02-03","baseline","Trong JavaScript, “toán tử &&” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, toán tử `&&` (AND logic) hoạt động như sau:
+
+1. **Ý nghĩa:** Trả về giá trị dựa trên hai toán hạng. Nó chỉ trả về `true` nếu **cả hai** toán hạng đều là giá trị ""đúng"" (truthy).
+
+2. **Cơ chế ""đoản mạch"" (Short-circuit):**
+   - Nếu toán hạng đầu tiên là **falsy** (như `false`, `0`, `null`, `undefined`, `""""`, `NaN`), nó sẽ trả về ngay giá trị đó mà không cần kiểm tra toán hạng thứ hai.
+   - Nếu toán hạng đầu tiên là **truthy**, nó sẽ trả về giá trị của toán hạng thứ hai.
+
+**Ví dụ:**
+* `true && ""Xin chào""` → kết quả là `""Xin chào""`
+* `false && ""Xin chào""` → kết quả là `false`
+* `0 && 10` → kết quả là `0`
+
+**Ứng dụng phổ biến:** Thường dùng để kiểm tra điều kiện trước khi thực hiện một hành động (ví dụ: `user && user.name` để tránh lỗi khi `user` là null).","Toán tử && trả toán hạng falsy đầu tiên hoặc toán hạng cuối nếu tất cả đều truthy.","documents/02-cau-lenh-dieu-kien.md","","","",""
+"RT-02-03","rag","Trong JavaScript, “toán tử &&” có ý nghĩa hoặc hoạt động như thế nào?","Dựa trên tài liệu cung cấp, toán tử `&&` hoạt động như sau:
+
+*   **Cách hoạt động:** Nó trả về toán hạng **falsy** đầu tiên mà nó tìm thấy. Nếu tất cả các toán hạng đều là **truthy**, nó sẽ trả về toán hạng cuối cùng.
+*   **Lưu ý:** Toán tử này không nhất thiết trả về giá trị kiểu boolean.","Toán tử && trả toán hạng falsy đầu tiên hoặc toán hạng cuối nếu tất cả đều truthy.","documents/02-cau-lenh-dieu-kien.md","","","",""
+"RT-02-04","baseline","Trong JavaScript, “toán tử ??” có ý nghĩa hoặc hoạt động như thế nào?","Toán tử `??` được gọi là **Nullish Coalescing Operator** (Toán tử gộp null).
+
+**Cách hoạt động:**
+Nó trả về giá trị ở vế phải nếu vế trái là `null` hoặc `undefined`. Ngược lại, nó trả về vế trái.
+
+**Cú pháp:**
+`giá trị_trái ?? giá trị_phải`
+
+**Ví dụ:**
+```javascript
+const a = null;
+console.log(a ?? ""Mặc định""); // Kết quả: ""Mặc định""
+
+const b = 0;
+console.log(b ?? 10); // Kết quả: 0 (vì 0 không phải là null hay undefined)
+```
+
+**Điểm khác biệt quan trọng:**
+Khác với toán tử `||` (OR), toán tử `??` chỉ kiểm tra `null` hoặc `undefined`. Nó không coi các giá trị ""falsy"" khác (như `0`, `""""` - chuỗi rỗng, hoặc `false`) là điều kiện để lấy giá trị mặc định.","Toán tử ?? chỉ lấy vế phải khi vế trái là null hoặc undefined.","documents/02-cau-lenh-dieu-kien.md","","","",""
+"RT-02-04","rag","Trong JavaScript, “toán tử ??” có ý nghĩa hoặc hoạt động như thế nào?","Toán tử `??` (Nullish coalescing operator) hoạt động như sau:
+
+*   **Cách hoạt động:** Nó chỉ trả về giá trị bên phải nếu giá trị bên trái là `null` hoặc `undefined`.
+*   **Điểm khác biệt:** Khác với toán tử `||`, toán tử `??` vẫn giữ lại các giá trị falsy như `0`, `false` hoặc chuỗi rỗng (`""""`) nếu chúng xuất hiện ở bên trái.
+*   **Ví dụ:** `const pageSize = inputSize ?? 20;` (Nếu `inputSize` là `null` hoặc `undefined`, `pageSize` sẽ nhận giá trị `20`).","Toán tử ?? chỉ lấy vế phải khi vế trái là null hoặc undefined.","documents/02-cau-lenh-dieu-kien.md","","","",""
+"RT-02-05","baseline","Trong JavaScript, “toán tử ba ngôi” có ý nghĩa hoặc hoạt động như thế nào?","Toán tử ba ngôi (ternary operator) trong JavaScript là một cách viết tắt của câu lệnh `if...else`. Nó cho phép bạn kiểm tra một điều kiện và trả về giá trị dựa trên kết quả đó.
+
+### Cú pháp:
+```javascript
+điều_kiện ? giá_trị_nếu_đúng : giá_trị_nếu_sai;
+```
+
+### Cách hoạt động:
+1. **Điều kiện**: Được kiểm tra trước.
+2. **Dấu `?`**: Nếu điều kiện đúng (`true`), biểu thức sẽ trả về giá trị nằm ngay sau dấu `?`.
+3. **Dấu `:`**: Nếu điều kiện sai (`false`), biểu thức sẽ trả về giá trị nằm sau dấu `:`.
+
+### Ví dụ:
+Thay vì viết:
+```javascript
+let age = 20;
+let status;
+if (age >= 18) {
+  status = ""Người lớn"";
+} else {
+  status = ""Trẻ em"";
+}
+```
+
+Bạn có thể viết ngắn gọn bằng toán tử ba ngôi:
+```javascript
+let status = (age >= 18) ? ""Người lớn"" : ""Trẻ em"";
+```
+
+**Lưu ý:** Chỉ nên dùng toán tử này cho các biểu thức đơn giản để code dễ đọc hơn. Nếu logic quá phức tạp, bạn nên dùng `if...else` thông thường.","Toán tử điều kiện có dạng condition ? valueIfTrue : valueIfFalse và phù hợp cho lựa chọn ngắn.","documents/02-cau-lenh-dieu-kien.md","","","",""
+"RT-02-05","rag","Trong JavaScript, “toán tử ba ngôi” có ý nghĩa hoặc hoạt động như thế nào?","Dựa trên tài liệu cung cấp, toán tử ba ngôi (`condition ? valueIfTrue : valueIfFalse`) có ý nghĩa và cách hoạt động như sau:
+
+*   **Ý nghĩa:** Dùng để chọn một trong hai giá trị dựa trên một điều kiện cho trước.
+*   **Cách hoạt động:** Nếu điều kiện đúng, nó trả về giá trị thứ nhất; nếu sai, nó trả về giá trị thứ hai.
+*   **Lưu ý:** Chỉ nên dùng cho các giá trị ngắn. Tránh lồng nhiều toán tử ba ngôi vì sẽ làm mã nguồn khó đọc.
+
+**Ví dụ:**
+```javascript
+const status = score >= 5 ? ""Đạt"" : ""Chưa đạt"";
+```","Toán tử điều kiện có dạng condition ? valueIfTrue : valueIfFalse và phù hợp cho lựa chọn ngắn.","documents/02-cau-lenh-dieu-kien.md","","","",""
+"RT-03-01","baseline","Trong JavaScript, “for” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, vòng lặp **`for`** được dùng để lặp lại một khối mã nhiều lần dựa trên một điều kiện nhất định.
+
+Cấu trúc cơ bản:
+```javascript
+for (khởi_tạo; điều_kiện; cập_nhật) {
+  // Khối mã thực thi
+}
+```
+
+**Cách hoạt động:**
+1. **Khởi tạo:** Thiết lập biến đếm (ví dụ: `let i = 0`). Chỉ chạy một lần duy nhất lúc bắt đầu.
+2. **Điều kiện:** Kiểm tra trước mỗi lần lặp. Nếu đúng (`true`), khối mã bên trong sẽ chạy. Nếu sai (`false`), vòng lặp dừng lại.
+3. **Khối mã:** Các lệnh bên trong `{}` được thực thi.
+4. **Cập nhật:** Thay đổi biến đếm (ví dụ: `i++`). Sau đó quay lại bước 2.
+
+**Ví dụ:**
+```javascript
+for (let i = 0; i < 5; i++) {
+  console.log(i); // In ra các số từ 0 đến 4
+}
+```
+
+**Tóm tắt:** `for` giúp bạn tự động hóa các công việc lặp đi lặp lại mà không cần viết code nhiều lần.","Vòng lặp for phù hợp khi cần phần khởi tạo, điều kiện dừng và bước cập nhật rõ ràng.","documents/03-vong-lap.md","","","",""
+"RT-03-01","rag","Trong JavaScript, “for” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, `for` là cấu trúc dùng để lặp lại một khối mã. Dựa trên học liệu, có 3 biến thể chính:
+
+1.  **`for` (cơ bản):** Dùng khi bạn biết rõ số lần lặp (thông qua khởi tạo, điều kiện dừng và bước cập nhật). Cần lưu ý dùng `<` thay vì `<=` để tránh lỗi truy cập ngoài mảng.
+2.  **`for...of`:** Dùng để duyệt qua các giá trị của đối tượng có thể lặp (iterable) như mảng, chuỗi, `Map`, `Set`. Đây là cách viết dễ đọc khi bạn chỉ cần lấy từng phần tử.
+3.  **`for...in`:** Dùng để duyệt qua các tên thuộc tính (key) của một đối tượng. Không nên dùng cho mảng vì có thể gây lỗi.
+
+Ngoài ra, bạn có thể điều khiển vòng lặp bằng `break` (kết thúc vòng lặp) hoặc `continue` (bỏ qua lần lặp hiện tại). Hãy luôn đảm bảo có điều kiện dừng để tránh vòng lặp vô hạn.","Vòng lặp for phù hợp khi cần phần khởi tạo, điều kiện dừng và bước cập nhật rõ ràng.","documents/03-vong-lap.md","","","",""
+"RT-03-02","baseline","Trong JavaScript, “do...while” có ý nghĩa hoặc hoạt động như thế nào?","Vòng lặp **`do...while`** trong JavaScript được dùng để thực thi một khối mã **ít nhất một lần**, sau đó mới kiểm tra điều kiện để quyết định có tiếp tục lặp lại hay không.
+
+### Cấu trúc:
+```javascript
+do {
+  // Khối mã cần thực thi
+} while (điều kiện);
+```
+
+### Cách hoạt động:
+1. **Thực thi:** Khối mã bên trong `do` sẽ chạy ngay lập tức.
+2. **Kiểm tra:** Sau khi chạy xong, chương trình kiểm tra `điều kiện` trong `while`.
+   - Nếu điều kiện là **`true`**: Vòng lặp quay lại bước 1.
+   - Nếu điều kiện là **`false`**: Vòng lặp kết thúc.
+
+### Điểm khác biệt quan trọng:
+*   **`do...while`**: Luôn chạy ít nhất **1 lần** (vì kiểm tra điều kiện ở cuối).
+*   **`while`**: Có thể không chạy lần nào (vì kiểm tra điều kiện ngay từ đầu).
+
+**Ví dụ:**
+```javascript
+let i = 5;
+
+do {
+  console.log(i); // In ra 5
+  i++;
+} while (i < 5); // Điều kiện sai ngay, nhưng khối mã đã chạy 1 lần rồi.
+```","do...while chạy phần thân ít nhất một lần rồi mới kiểm tra điều kiện.","documents/03-vong-lap.md","","","",""
+"RT-03-02","rag","Trong JavaScript, “do...while” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, vòng lặp `do...while` hoạt động như sau:
+
+*   **Cách hoạt động:** Nó thực hiện phần thân của vòng lặp ít nhất một lần trước, sau đó mới kiểm tra điều kiện.
+*   **Ý nghĩa:** Nếu điều kiện đúng, nó sẽ tiếp tục lặp lại; nếu sai, nó sẽ dừng. Điều này đảm bảo mã bên trong `do` luôn được chạy ít nhất một lần, ngay cả khi điều kiện ngay từ đầu đã là sai.","do...while chạy phần thân ít nhất một lần rồi mới kiểm tra điều kiện.","documents/03-vong-lap.md","","","",""
+"RT-03-03","baseline","Trong JavaScript, “for...in” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, vòng lặp **`for...in`** được dùng để **duyệt qua các thuộc tính (key)** của một đối tượng (object).
+
+### Cách hoạt động:
+*   Nó lặp qua tất cả các thuộc tính có thể liệt kê (enumerable) của đối tượng, bao gồm cả các thuộc tính kế thừa từ nguyên mẫu (prototype).
+*   Với mỗi lần lặp, biến khai báo sẽ nhận giá trị là **tên thuộc tính** (key) dưới dạng chuỗi.
+
+### Ví dụ:
+```javascript
+const sinhVien = { ten: ""An"", tuoi: 20 };
+
+for (let key in sinhVien) {
+  console.log(key); // In ra: ""ten"", ""tuoi""
+  console.log(sinhVien[key]); // In ra: ""An"", 20
+}
+```
+
+### Lưu ý quan trọng:
+1.  **Không dùng cho mảng (Array):** Mặc dù `for...in` có thể duyệt mảng, nhưng nó sẽ trả về **chỉ số (index)** dưới dạng chuỗi và có thể duyệt cả các thuộc tính mở rộng. Để duyệt mảng, bạn nên dùng `for...of` hoặc `.forEach()`.
+2.  **Thứ tự:** Thứ tự duyệt không phải lúc nào cũng được đảm bảo (tùy thuộc vào trình duyệt và loại thuộc tính).
+3.  **Hiệu năng:** Nó chậm hơn các vòng lặp thông thường (`for`, `for...of`) vì nó phải kiểm tra cả chuỗi nguyên mẫu.","for...in duyệt tên thuộc tính có thể liệt kê của đối tượng.","documents/03-vong-lap.md","","","",""
+"RT-03-03","rag","Trong JavaScript, “for...in” có ý nghĩa hoặc hoạt động như thế nào?","Dựa trên tài liệu được cung cấp, `for...in` hoạt động như sau:
+
+*   **Cách hoạt động:** Nó duyệt qua các tên thuộc tính (khóa) có thể liệt kê của một đối tượng.
+*   **Lưu ý quan trọng:** Không nên dùng `for...in` để duyệt giá trị của mảng, vì khóa nhận được sẽ là chuỗi và có thể bao gồm cả các thuộc tính bổ sung không mong muốn.","for...in duyệt tên thuộc tính có thể liệt kê của đối tượng.","documents/03-vong-lap.md","","","",""
+"RT-03-04","baseline","Trong JavaScript, “continue” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, từ khóa **`continue`** được dùng trong các vòng lặp (`for`, `while`, `do...while`) với ý nghĩa:
+
+*   **Bỏ qua** lần lặp hiện tại.
+*   **Nhảy ngay** đến lần lặp tiếp theo của vòng lặp đó.
+
+**Ví dụ:**
+```javascript
+for (let i = 1; i <= 5; i++) {
+  if (i === 3) {
+    continue; // Khi i bằng 3, bỏ qua lệnh console.log bên dưới
+  }
+  console.log(i);
+}
+// Kết quả in ra: 1, 2, 4, 5 (số 3 bị bỏ qua)
+```
+
+**Tóm tắt:** `continue` không dừng hẳn vòng lặp (như `break`), nó chỉ ""bỏ qua"" phần còn lại của lượt chạy hiện tại để bắt đầu lượt mới.","continue bỏ qua phần còn lại của lần lặp hiện tại và chuyển sang lần tiếp theo.","documents/03-vong-lap.md","","","",""
+"RT-03-04","rag","Trong JavaScript, “continue” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, `continue` được dùng để bỏ qua phần còn lại của lần lặp hiện tại và chuyển ngay sang lần lặp tiếp theo của vòng lặp.","continue bỏ qua phần còn lại của lần lặp hiện tại và chuyển sang lần tiếp theo.","documents/03-vong-lap.md","","","",""
+"RT-03-05","baseline","Trong JavaScript, “vòng lặp lồng nhau” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, **vòng lặp lồng nhau (nested loop)** là một vòng lặp nằm bên trong thân của một vòng lặp khác.
+
+### Cách hoạt động:
+1. **Vòng lặp ngoài (outer loop):** Chạy một lần.
+2. **Vòng lặp trong (inner loop):** Chạy toàn bộ số lần của nó cho **mỗi một lần** lặp của vòng lặp ngoài.
+
+### Ví dụ minh họa:
+```javascript
+for (let i = 1; i <= 3; i++) {       // Vòng lặp ngoài
+  for (let j = 1; j <= 2; j++) {     // Vòng lặp trong
+    console.log(`i: ${i}, j: ${j}`);
+  }
+}
+```
+
+**Kết quả:**
+* Khi `i = 1`, `j` chạy từ 1 đến 2.
+* Khi `i = 2`, `j` chạy từ 1 đến 2.
+* Khi `i = 3`, `j` chạy từ 1 đến 2.
+
+### Lưu ý quan trọng:
+* **Độ phức tạp:** Vòng lặp lồng nhau làm tăng đáng kể số lượng phép tính. Nếu vòng lặp ngoài chạy $N$ lần và vòng lặp trong chạy $M$ lần, tổng số lần thực thi là $N \times M$.
+* **Ứng dụng:** Thường dùng để xử lý mảng 2 chiều (ma trận) hoặc các cấu trúc dữ liệu phân cấp.
+* **Hiệu năng:** Cần cẩn thận khi lồng quá nhiều vòng lặp vì có thể làm chậm chương trình (độ phức tạp thời gian tăng lên $O(n^2), O(n^3),...$).","Hai vòng lặp mỗi vòng chạy n lần có thể tạo gần n bình phương lượt xử lý.","documents/03-vong-lap.md","","","",""
+"RT-03-05","rag","Trong JavaScript, “vòng lặp lồng nhau” có ý nghĩa hoặc hoạt động như thế nào?","Dựa trên học liệu, vòng lặp lồng nhau trong JavaScript có ý nghĩa và hoạt động như sau:
+
+*   **Mục đích:** Được sử dụng khi cần xử lý dữ liệu hai chiều hoặc so sánh các cặp phần tử.
+*   **Cách hoạt động:** Một vòng lặp được đặt bên trong một vòng lặp khác. Nếu vòng ngoài chạy `n` lần và vòng trong cũng chạy `n` lần, tổng số thao tác có thể lên tới `n²`.
+*   **Lưu ý:** Với dữ liệu lớn, bạn nên cân nhắc sử dụng `Map` hoặc `Set` để tối ưu hóa tốc độ tra cứu thay vì dùng vòng lặp lồng nhau.","Hai vòng lặp mỗi vòng chạy n lần có thể tạo gần n bình phương lượt xử lý.","documents/03-vong-lap.md","","","",""
+"RT-04-01","baseline","Trong JavaScript, “function declaration” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, **Function Declaration** (khai báo hàm) là cách định nghĩa một hàm bằng từ khóa `function` theo cú pháp chuẩn.
+
+### Đặc điểm chính:
+
+1.  **Cú pháp:**
+    ```javascript
+    function tenHam(thamSo) {
+      // Nội dung hàm
+    }
+    ```
+
+2.  **Hoisting (Cơ chế nâng):** Đây là đặc điểm quan trọng nhất. Các hàm được khai báo bằng cách này sẽ được ""đưa lên đầu"" phạm vi (scope) của nó. Điều này có nghĩa là **bạn có thể gọi hàm trước khi định nghĩa nó** trong mã nguồn.
+
+    *Ví dụ:*
+    ```javascript
+    chaoHoi(); // Vẫn chạy bình thường dù gọi trước khi khai báo
+
+    function chaoHoi() {
+      console.log(""Xin chào!"");
+    }
+    ```
+
+3.  **Phạm vi:** Hàm được khai báo theo cách này có phạm vi là khối (block scope) hoặc phạm vi hàm (function scope) tùy vào nơi nó được đặt.
+
+**Tóm lại:** Function Declaration là cách khai báo hàm truyền thống, có tính năng **Hoisting** giúp mã nguồn linh hoạt hơn trong việc sắp xếp thứ tự gọi hàm.","Function declaration được hoisting nên có thể được gọi trước dòng khai báo trong cùng phạm vi.","documents/04-ham.md","","","",""
+"RT-04-01","rag","Trong JavaScript, “function declaration” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, **function declaration** (khai báo hàm) có các đặc điểm sau:
+
+*   **Có tên:** Hàm được định nghĩa với một tên cụ thể.
+*   **Hoisting:** Hàm được đưa lên đầu phạm vi thực thi, do đó bạn có thể gọi hàm trước cả dòng khai báo nó trong mã nguồn.
+
+Ví dụ:
+```js
+function calculateAverage(a, b) { 
+  return (a + b) / 2; 
+}
+```","Function declaration được hoisting nên có thể được gọi trước dòng khai báo trong cùng phạm vi.","documents/04-ham.md","","","",""
+"RT-04-02","baseline","Trong JavaScript, “arrow function” có ý nghĩa hoặc hoạt động như thế nào?","Arrow function (hàm mũi tên) là một cách viết hàm ngắn gọn hơn trong JavaScript (từ ES6).
+
+**Đặc điểm chính:**
+
+1.  **Cú pháp ngắn gọn:**
+    *   Hàm thông thường: `function(a, b) { return a + b; }`
+    *   Arrow function: `(a, b) => a + b;`
+    *   Nếu chỉ có 1 tham số, có thể bỏ dấu ngoặc đơn: `x => x * 2;`
+
+2.  **Từ khóa `this`:**
+    *   Arrow function không có `this` riêng. Nó kế thừa `this` từ phạm vi (scope) bao quanh nó. Đây là điểm khác biệt lớn nhất so với hàm thông thường.
+
+3.  **Không có `arguments`:**
+    *   Arrow function không có đối tượng `arguments` cục bộ.
+
+4.  **Không dùng làm constructor:**
+    *   Bạn không thể dùng `new` với arrow function.
+
+**Khi nào nên dùng:**
+*   Dùng cho các hàm callback (như trong `.map()`, `.filter()`, `.forEach()`).
+*   Khi muốn giữ nguyên ngữ cảnh của `this` từ hàm cha.","Arrow function có cú pháp ngắn và không tạo this riêng.","documents/04-ham.md","","","",""
+"RT-04-02","rag","Trong JavaScript, “arrow function” có ý nghĩa hoặc hoạt động như thế nào?","Dựa trên các học liệu được cung cấp, ""arrow function"" trong JavaScript có các đặc điểm sau:
+
+*   **Cú pháp:** Ngắn gọn (ví dụ: `const square = number => number * number;`).
+*   **Đặc điểm về `this`:** Không tạo `this` riêng, do đó không nên dùng làm method nếu method đó cần `this` động của đối tượng.
+*   **Ứng dụng:** Rất phù hợp để làm callback và các hàm biến đổi dữ liệu (như trong `reduce`, `map`, `filter`).","Arrow function có cú pháp ngắn và không tạo this riêng.","documents/04-ham.md","","","",""
+"RT-04-03","baseline","Trong JavaScript, “rest parameter” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, **rest parameter** (tham số còn lại) cho phép một hàm nhận một số lượng đối số không xác định dưới dạng một **mảng**.
+
+### Cách sử dụng:
+Bạn đặt dấu ba chấm (`...`) trước tên tham số cuối cùng trong danh sách tham số của hàm.
+
+### Ví dụ:
+```javascript
+function tinhTong(...numbers) {
+  return numbers.reduce((total, num) => total + num, 0);
+}
+
+console.log(tinhTong(1, 2, 3)); // Kết quả: 6
+```
+
+### Các điểm cần lưu ý:
+1. **Luôn là tham số cuối cùng:** `...rest` phải nằm ở vị trí cuối cùng trong danh sách tham số. Nếu đặt ở giữa, JavaScript sẽ báo lỗi.
+2. **Chỉ có một:** Mỗi hàm chỉ được phép có duy nhất một rest parameter.
+3. **Kiểu dữ liệu:** Biến nhận giá trị từ rest parameter luôn là một **Array** (mảng), vì vậy bạn có thể sử dụng các phương thức như `.map()`, `.filter()`, `.reduce()`,... trên đó.
+
+**Tóm lại:** Rest parameter giúp hàm của bạn linh hoạt hơn khi xử lý số lượng tham số đầu vào không cố định.","Rest parameter dùng ... để gom các đối số còn lại thành một mảng.","documents/04-ham.md","","","",""
+"RT-04-03","rag","Trong JavaScript, “rest parameter” có ý nghĩa hoặc hoạt động như thế nào?","Dựa trên tài liệu được cung cấp, ""rest parameter"" (ký hiệu là `...values`) có ý nghĩa và hoạt động như sau:
+
+*   **Chức năng:** Nó gom các đối số còn lại được truyền vào hàm thành một mảng thật.
+*   **Ví dụ:**
+    ```js
+    function sum(...values) { 
+      return values.reduce((total, value) => total + value, 0); 
+    }
+    ```
+    Trong ví dụ này, tất cả các đối số truyền vào hàm `sum` sẽ được gom lại thành mảng `values` để thực hiện tính toán.","Rest parameter dùng ... để gom các đối số còn lại thành một mảng.","documents/04-ham.md","","","",""
+"RT-04-04","baseline","Trong JavaScript, “closure” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, **Closure** (bao đóng) là khả năng một hàm có thể ""ghi nhớ"" và truy cập vào các biến ở phạm vi bên ngoài nó, ngay cả khi hàm đó được thực thi bên ngoài phạm vi nơi nó được tạo ra.
+
+### Cách hoạt động:
+1. Một hàm được định nghĩa bên trong một hàm khác.
+2. Hàm bên trong sử dụng biến của hàm bên ngoài.
+3. Ngay cả khi hàm bên ngoài đã thực thi xong, hàm bên trong vẫn giữ được quyền truy cập vào các biến đó.
+
+### Ví dụ:
+```javascript
+function taoBoDem() {
+  let dem = 0; // Biến ở phạm vi bên ngoài
+  return function() {
+    dem++; // Hàm bên trong truy cập biến 'dem'
+    console.log(dem);
+  };
+}
+
+const demNguoc = taoBoDem();
+demNguoc(); // 1
+demNguoc(); // 2
+```
+
+**Tại sao nó quan trọng?**
+* **Tính đóng gói:** Giúp bảo vệ dữ liệu, không cho phép truy cập trực tiếp từ bên ngoài (tạo biến ""private"").
+* **Duy trì trạng thái:** Giúp lưu trữ giá trị giữa các lần gọi hàm mà không cần dùng biến toàn cục (global).","Closure cho phép hàm ghi nhớ và truy cập môi trường từ vựng nơi nó được tạo.","documents/04-ham.md","","","",""
+"RT-04-04","rag","Trong JavaScript, “closure” có ý nghĩa hoặc hoạt động như thế nào?","Dựa trên tài liệu được cung cấp, **closure** trong JavaScript được hiểu như sau:
+
+*   **Định nghĩa:** Là sự kết hợp giữa một hàm và môi trường từ vựng nơi hàm đó được tạo ra.
+*   **Cách hoạt động:** Hàm bên trong có thể truy cập các biến của hàm bên ngoài. Nhờ closure, các biến của hàm bên ngoài vẫn được ""ghi nhớ"" và duy trì giá trị ngay cả khi hàm bên ngoài đó đã thực thi xong.
+
+**Ví dụ:**
+```js
+function createCounter() { 
+  let count = 0; 
+  return () => { 
+    count += 1; 
+    return count; 
+  }; 
+}
+```
+Trong ví dụ này, hàm con được trả về vẫn ghi nhớ biến `count` của `createCounter` dù hàm `createCounter` đã kết thúc.","Closure cho phép hàm ghi nhớ và truy cập môi trường từ vựng nơi nó được tạo.","documents/04-ham.md","","","",""
+"RT-04-05","baseline","Trong JavaScript, “hàm bậc cao” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, **hàm bậc cao (Higher-Order Function)** là hàm thỏa mãn ít nhất một trong hai điều kiện sau:
+
+1. **Nhận hàm khác làm tham số:** (Ví dụ: các hàm xử lý mảng như `.map()`, `.filter()`, `.reduce()`).
+2. **Trả về một hàm khác:** (Ví dụ: các hàm tạo closure hoặc hàm factory).
+
+**Tại sao gọi là ""bậc cao""?**
+Vì trong JavaScript, hàm được coi là ""công dân hạng nhất"" (first-class citizens), nghĩa là hàm có thể được gán vào biến, truyền đi như dữ liệu hoặc trả về từ hàm khác giống như các kiểu dữ liệu thông thường (số, chuỗi, object).
+
+**Ví dụ minh họa:**
+
+*   **Nhận hàm làm tham số:**
+    ```javascript
+    function thucHien(fn) {
+      fn(); // Gọi hàm được truyền vào
+    }
+    thucHien(() => console.log(""Xin chào!""));
+    ```
+
+*   **Trả về một hàm:**
+    ```javascript
+    function taoHamChao(ten) {
+      return () => console.log(""Chào "" + ten);
+    }
+    const chaoNam = taoHamChao(""Nam"");
+    chaoNam(); // Kết quả: Chào Nam
+    ```
+
+**Tóm lại:** Hàm bậc cao giúp code của bạn linh hoạt, ngắn gọn và dễ tái sử dụng hơn bằng cách trừu tượng hóa các hành động.","Hàm bậc cao nhận hàm làm đối số hoặc trả về một hàm.","documents/04-ham.md","","","",""
+"RT-04-05","rag","Trong JavaScript, “hàm bậc cao” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, **hàm bậc cao** (higher-order function) là hàm có một trong hai đặc điểm sau:
+
+1. **Nhận hàm khác làm đối số** (ví dụ: `map`, `filter`, `setTimeout`).
+2. **Trả về một hàm** (ví dụ: hàm `createCounter` trong tài liệu).
+
+Các hàm này cho phép bạn truyền logic vào hàm khác hoặc tạo ra các hàm mới dựa trên môi trường hiện tại.","Hàm bậc cao nhận hàm làm đối số hoặc trả về một hàm.","documents/04-ham.md","","","",""
+"RT-05-01","baseline","Trong JavaScript, “length” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, thuộc tính `.length` được dùng để **đo độ dài hoặc số lượng phần tử** của một đối tượng. Cách hoạt động phụ thuộc vào kiểu dữ liệu:
+
+1.  **Với Chuỗi (String):** Trả về số lượng ký tự có trong chuỗi.
+    *   Ví dụ: `""Hello"".length` trả về `5`.
+2.  **Với Mảng (Array):** Trả về số lượng phần tử có trong mảng.
+    *   Ví dụ: `[1, 2, 3].length` trả về `3`.
+    *   *Đặc biệt:* Nếu bạn thay đổi giá trị `.length` của mảng, bạn có thể cắt ngắn hoặc mở rộng mảng đó.
+3.  **Với Hàm (Function):** Trả về số lượng tham số (arguments) được định nghĩa trong hàm đó.
+
+**Lưu ý:** `.length` là một thuộc tính (property), không phải là một phương thức (method), nên bạn không cần dùng dấu ngoặc đơn `()` phía sau nó.","Thuộc tính length cho biết số phần tử của mảng.","documents/05-mang.md","","","",""
+"RT-05-01","rag","Trong JavaScript, “length” có ý nghĩa hoặc hoạt động như thế nào?","Dựa trên tài liệu được cung cấp, thuộc tính `length` trong mảng JavaScript có ý nghĩa và hoạt động như sau:
+
+*   **Ý nghĩa:** Nó cho biết tổng số phần tử hiện có trong mảng.
+*   **Cách hoạt động:** Bạn có thể truy cập thuộc tính này thông qua cú pháp `tên_mảng.length` (ví dụ: `topics.length`).","Thuộc tính length cho biết số phần tử của mảng.","documents/05-mang.md","","","",""
+"RT-05-02","baseline","Trong JavaScript, “shift và unshift” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, `shift()` và `unshift()` là các phương thức dùng để thao tác với **phần tử đầu tiên** của mảng:
+
+1.  **`shift()`**: Loại bỏ phần tử đầu tiên ra khỏi mảng và trả về giá trị của phần tử đó. Mảng gốc sẽ bị thay đổi (độ dài giảm đi 1).
+    *   *Ví dụ:* `[1, 2, 3].shift()` -> kết quả là `1`, mảng còn lại `[2, 3]`.
+
+2.  **`unshift(phần_tử)`**: Thêm một hoặc nhiều phần tử vào **đầu** mảng và trả về độ dài mới của mảng. Mảng gốc sẽ bị thay đổi (độ dài tăng lên).
+    *   *Ví dụ:* `[2, 3].unshift(1)` -> mảng trở thành `[1, 2, 3]`.
+
+**Tóm tắt:**
+*   `shift`: Lấy ra từ đầu (xóa).
+*   `unshift`: Thêm vào đầu.","shift xóa phần tử đầu, còn unshift thêm phần tử vào đầu mảng.","documents/05-mang.md","","","",""
+"RT-05-02","rag","Trong JavaScript, “shift và unshift” có ý nghĩa hoặc hoạt động như thế nào?","Dựa trên tài liệu được cung cấp, `shift` và `unshift` hoạt động như sau:
+
+*   **`unshift`**: Thêm phần tử vào **đầu** mảng.
+*   **`shift`**: Xóa phần tử ở **đầu** mảng.
+
+Cả hai phương thức này đều làm **thay đổi mảng gốc**.","shift xóa phần tử đầu, còn unshift thêm phần tử vào đầu mảng.","documents/05-mang.md","","","",""
+"RT-05-03","baseline","Trong JavaScript, “splice” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, phương thức `.splice()` được dùng để **thêm, xóa hoặc thay thế** các phần tử trong một mảng.
+
+**Đặc điểm quan trọng:** Nó làm thay đổi trực tiếp mảng gốc (mutate).
+
+### Cú pháp:
+`array.splice(start, deleteCount, item1, item2, ...)`
+
+*   **`start`**: Vị trí bắt đầu (index).
+*   **`deleteCount`**: Số lượng phần tử muốn xóa (nếu để là 0 thì không xóa).
+*   **`item1, item2...`**: Các phần tử muốn thêm vào tại vị trí `start`.
+
+---
+
+### Ví dụ:
+
+1.  **Xóa phần tử:**
+    ```javascript
+    let arr = [1, 2, 3, 4];
+    arr.splice(1, 2); // Bắt đầu từ index 1, xóa 2 phần tử
+    // arr bây giờ là [1, 4]
+    ```
+
+2.  **Thêm phần tử:**
+    ```javascript
+    let arr = [""a"", ""b"", ""c""];
+    arr.splice(1, 0, ""x""); // Tại index 1, xóa 0 phần tử, thêm ""x""
+    // arr bây giờ là [""a"", ""x"", ""b"", ""c""]
+    ```
+
+3.  **Thay thế phần tử:**
+    ```javascript
+    let arr = [10, 20, 30];
+    arr.splice(1, 1, 99); // Tại index 1, xóa 1 phần tử, thay bằng 99
+    // arr bây giờ là [10, 99, 30]
+    ```
+
+**Lưu ý:** `.splice()` trả về một mảng chứa các phần tử đã bị xóa. Nếu không có phần tử nào bị xóa, nó trả về mảng rỗng `[]`.","splice thay đổi mảng gốc bằng cách xóa hoặc chèn phần tử tại vị trí xác định.","documents/05-mang.md","","","",""
+"RT-05-03","rag","Trong JavaScript, “splice” có ý nghĩa hoặc hoạt động như thế nào?","Dựa trên tài liệu được cung cấp, phương thức `splice(start, deleteCount, ...items)` có các đặc điểm sau:
+
+*   **Chức năng:** Dùng để xóa hoặc chèn phần tử vào mảng.
+*   **Tác động:** Làm thay đổi trực tiếp mảng gốc.
+*   **Tham số:**
+    *   `start`: Vị trí bắt đầu thực hiện thay đổi.
+    *   `deleteCount`: Số lượng phần tử muốn xóa.
+    *   `...items`: Các phần tử muốn chèn thêm vào mảng (nếu có).","splice thay đổi mảng gốc bằng cách xóa hoặc chèn phần tử tại vị trí xác định.","documents/05-mang.md","","","",""
+"RT-05-04","baseline","Trong JavaScript, “filter” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, phương thức `.filter()` được dùng để **tạo ra một mảng mới** chứa các phần tử thỏa mãn một điều kiện nhất định từ mảng ban đầu.
+
+**Đặc điểm chính:**
+1. **Không thay đổi mảng gốc:** Mảng ban đầu vẫn giữ nguyên.
+2. **Trả về mảng mới:** Nếu không có phần tử nào thỏa mãn, nó trả về một mảng rỗng `[]`.
+3. **Cách hoạt động:** Nó duyệt qua từng phần tử, kiểm tra điều kiện (trả về `true` hoặc `false`). Nếu `true`, phần tử đó được giữ lại.
+
+**Cú pháp:**
+```javascript
+const mangMoi = mangCu.filter(phanTu => điều_kiện);
+```
+
+**Ví dụ:**
+Lọc ra các số lớn hơn 5 từ một mảng:
+```javascript
+const numbers = [2, 5, 8, 1, 10];
+const result = numbers.filter(num => num > 5);
+
+console.log(result); // Kết quả: [8, 10]
+```
+
+Bạn có muốn mình giải thích thêm về cách kết hợp `filter` với các phương thức khác như `map` không?","filter tạo mảng mới chỉ gồm các phần tử làm callback trả về true.","documents/05-mang.md","","","",""
+"RT-05-04","rag","Trong JavaScript, “filter” có ý nghĩa hoặc hoạt động như thế nào?","Dựa trên tài liệu, `filter` hoạt động như sau:
+
+*   **Ý nghĩa:** Tạo ra một mảng mới chỉ chứa các phần tử thỏa mãn điều kiện nhất định từ mảng ban đầu.
+*   **Ví dụ:** 
+    ```js
+    const scores = [6, 8, 9];
+    const passed = scores.filter(score => score >= 5); // Kết quả: [6, 8, 9]
+    ```","filter tạo mảng mới chỉ gồm các phần tử làm callback trả về true.","documents/05-mang.md","","","",""
+"RT-05-05","baseline","Trong JavaScript, “find” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, phương thức `.find()` được dùng để **tìm kiếm phần tử đầu tiên** trong mảng thỏa mãn một điều kiện nhất định.
+
+### Cách hoạt động:
+1. Nó duyệt qua từng phần tử của mảng.
+2. Nó kiểm tra từng phần tử với một hàm điều kiện (callback).
+3. **Kết quả:**
+   - Nếu tìm thấy: Trả về **giá trị** của phần tử đầu tiên thỏa mãn điều kiện.
+   - Nếu không tìm thấy: Trả về `undefined`.
+
+### Cú pháp:
+```javascript
+const ketQua = mang.find(phanTu => phanTu > 10);
+```
+
+### Ví dụ:
+```javascript
+const numbers = [5, 12, 8, 130, 44];
+
+const found = numbers.find(num => num > 10);
+
+console.log(found); // Kết quả: 12 (vì 12 là số đầu tiên > 10)
+```
+
+**Lưu ý quan trọng:**
+* `.find()` chỉ trả về **một phần tử duy nhất** (phần tử đầu tiên tìm thấy).
+* Nếu bạn muốn tìm tất cả các phần tử thỏa mãn, hãy dùng `.filter()`.","find trả về phần tử đầu tiên thỏa điều kiện hoặc undefined nếu không tìm thấy.","documents/05-mang.md","","","",""
+"RT-05-05","rag","Trong JavaScript, “find” có ý nghĩa hoặc hoạt động như thế nào?","Dựa trên tài liệu cung cấp, phương thức `find` trong JavaScript hoạt động như sau:
+
+*   **Chức năng:** Tìm kiếm và trả về **phần tử đầu tiên** trong mảng thỏa mãn điều kiện được đưa ra.
+*   **Kết quả trả về:** Trả về phần tử đó nếu tìm thấy, hoặc trả về `undefined` nếu không có phần tử nào thỏa mãn điều kiện.","find trả về phần tử đầu tiên thỏa điều kiện hoặc undefined nếu không tìm thấy.","documents/05-mang.md","","","",""
+"RT-06-01","baseline","Trong JavaScript, “object literal” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, **Object Literal** là cách nhanh nhất và phổ biến nhất để tạo một đối tượng (object) bằng cách sử dụng cặp dấu ngoặc nhọn `{}`.
+
+### Cách hoạt động:
+Bạn định nghĩa các thuộc tính (properties) dưới dạng cặp **khóa: giá trị** (key: value) ngay bên trong dấu ngoặc nhọn.
+
+**Ví dụ:**
+```javascript
+const sinhVien = {
+  ten: ""An"",
+  tuoi: 20,
+  chaoHoi: function() {
+    console.log(""Xin chào!"");
+  }
+};
+```
+
+### Các đặc điểm chính:
+1. **Cú pháp ngắn gọn:** Không cần dùng từ khóa `new Object()` hay các class phức tạp.
+2. **Cấu trúc linh hoạt:** Bạn có thể thêm, sửa hoặc xóa thuộc tính bất cứ lúc nào sau khi tạo.
+3. **Dữ liệu đa dạng:** Giá trị của thuộc tính có thể là chuỗi, số, mảng, hoặc thậm chí là một hàm (phương thức).
+4. **Truy cập:** Bạn có thể truy cập dữ liệu bằng dấu chấm (`sinhVien.ten`) hoặc dấu ngoặc vuông (`sinhVien['ten']`).
+
+Tóm lại, Object Literal giống như một ""cái hộp"" chứa dữ liệu có tổ chức, giúp bạn quản lý thông tin liên quan đến một đối tượng cụ thể một cách trực quan.","Object literal dùng cặp ngoặc nhọn để tạo đối tượng gồm các cặp khóa và giá trị.","documents/06-doi-tuong.md","","","",""
+"RT-06-01","rag","Trong JavaScript, “object literal” có ý nghĩa hoặc hoạt động như thế nào?","Dựa trên học liệu, ""object literal"" trong JavaScript có các đặc điểm sau:
+
+*   **Cách tạo:** Sử dụng cặp ngoặc nhọn `{}` để tạo đối tượng.
+*   **Cấu trúc:** Lưu trữ dữ liệu dưới dạng các cặp **khóa–giá trị**.
+*   **Giá trị:** Thuộc tính có thể là kiểu nguyên thủy, mảng, đối tượng khác hoặc hàm.
+*   **Mục đích:** Phù hợp để lưu trữ dữ liệu đơn giản.
+*   **Cách truy cập:**
+    *   Dùng **dấu chấm (`.`)**: Khi biết trước tên thuộc tính hợp lệ.
+    *   Dùng **ngoặc vuông (`[]`)**: Khi tên thuộc tính nằm trong biến, có khoảng trắng hoặc được tạo động.","Object literal dùng cặp ngoặc nhọn để tạo đối tượng gồm các cặp khóa và giá trị.","documents/06-doi-tuong.md","","","",""
+"RT-06-02","baseline","Trong JavaScript, “ngoặc vuông” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, ""ngoặc vuông"" `[]` có 3 công dụng chính:
+
+1. **Khai báo mảng (Array):** Dùng để tạo một danh sách các giá trị.
+   * Ví dụ: `let fruits = [""Táo"", ""Chuối"", ""Cam""];`
+
+2. **Truy cập phần tử (Property Accessor):** Dùng để lấy hoặc gán giá trị dựa trên chỉ số (index) hoặc tên thuộc tính.
+   * Chỉ số (mảng): `fruits[0]` (lấy phần tử đầu tiên).
+   * Thuộc tính (đối tượng): `obj[""tên thuộc tính""]` (hữu ích khi tên thuộc tính chứa khoảng trắng hoặc là một biến).
+
+3. **Cú pháp tính toán (Computed Property Names):** Dùng trong đối tượng để đặt tên thuộc tính dựa trên giá trị của một biến.
+   * Ví dụ: `let key = ""name""; let user = { [key]: ""An"" };`
+
+Bạn có muốn mình giải thích kỹ hơn về trường hợp nào không?","Cú pháp ngoặc vuông dùng khi tên thuộc tính nằm trong biến hoặc được tạo động.","documents/06-doi-tuong.md","","","",""
+"RT-06-02","rag","Trong JavaScript, “ngoặc vuông” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, ngoặc vuông `[]` được dùng để truy cập thuộc tính của đối tượng trong các trường hợp sau:
+
+*   **Tên thuộc tính nằm trong biến:** Khi bạn lưu tên thuộc tính vào một biến, bạn phải dùng ngoặc vuông để truy xuất giá trị của nó.
+*   **Tên thuộc tính đặc biệt:** Dùng khi tên thuộc tính có chứa khoảng trắng hoặc các ký tự không hợp lệ với dấu chấm.
+*   **Tên thuộc tính được tạo động:** Dùng khi tên thuộc tính được xác định trong quá trình chạy chương trình.
+
+**Ví dụ:**
+```javascript
+const field = ""score""; 
+console.log(student[field]); // Truy cập thuộc tính thông qua biến 'field'
+```","Cú pháp ngoặc vuông dùng khi tên thuộc tính nằm trong biến hoặc được tạo động.","documents/06-doi-tuong.md","","","",""
+"RT-06-03","baseline","Trong JavaScript, “this” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, `this` là một từ khóa đặc biệt, giá trị của nó **không cố định** mà phụ thuộc vào **cách hàm được gọi**.
+
+Dưới đây là các trường hợp phổ biến nhất:
+
+1.  **Trong phương thức của đối tượng (Object Method):** `this` trỏ đến đối tượng chứa phương thức đó.
+    *   Ví dụ: `obj.func()` thì `this` là `obj`.
+2.  **Trong hàm thông thường (Regular Function):**
+    *   Ở chế độ nghiêm ngặt (`'use strict'`): `this` là `undefined`.
+    *   Ở chế độ thông thường: `this` là đối tượng toàn cục (`window` trong trình duyệt).
+3.  **Trong hàm mũi tên (Arrow Function):** `this` không có giá trị riêng. Nó kế thừa `this` từ phạm vi bao quanh nó (lexical scoping).
+4.  **Trong sự kiện (Event Listener):** `this` trỏ đến phần tử HTML đã kích hoạt sự kiện đó.
+5.  **Trong Constructor (hàm khởi tạo):** `this` trỏ đến đối tượng mới được tạo ra.
+
+**Tóm tắt:** Hãy luôn tự hỏi ""Ai là người gọi hàm này?"" để xác định `this` là gì. Nếu dùng Arrow Function, hãy nhìn ra phạm vi bên ngoài nó.","Trong lời gọi object.method(), this của method thông thường thường là object đứng trước dấu chấm.","documents/06-doi-tuong.md","","","",""
+"RT-06-03","rag","Trong JavaScript, “this” có ý nghĩa hoặc hoạt động như thế nào?","Dựa trên tài liệu được cung cấp, `this` trong JavaScript có các đặc điểm sau:
+
+*   **Tham chiếu:** Trong một method (hàm nằm trong đối tượng), `this` thường tham chiếu đến đối tượng đứng trước dấu chấm (ví dụ: `student.introduce()`).
+*   **Phụ thuộc vào cách gọi:** Giá trị của `this` không phụ thuộc vào nơi khai báo mà phụ thuộc vào cách hàm được gọi.
+*   **Lưu ý với Arrow Function:** Arrow function không có `this` riêng, vì vậy không nên dùng làm method nếu bạn cần truy cập đối tượng thông qua `this`.
+*   **Mất ngữ cảnh:** Khi truyền method làm callback riêng lẻ, `this` có thể bị mất ngữ cảnh. Để khắc phục, bạn có thể sử dụng `bind` hoặc bao bọc bằng một arrow function.","Trong lời gọi object.method(), this của method thông thường thường là object đứng trước dấu chấm.","documents/06-doi-tuong.md","","","",""
+"RT-06-04","baseline","Trong JavaScript, “object spread” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, **object spread** (sử dụng toán tử `...`) được dùng để sao chép các thuộc tính từ một object này sang một object khác.
+
+### Cách hoạt động:
+Toán tử `...` sẽ ""trải"" (spread) tất cả các cặp key-value của object nguồn vào object mới.
+
+### Ví dụ:
+```javascript
+const user = { name: 'An', age: 20 };
+const updatedUser = { ...user, city: 'Hanoi' };
+
+console.log(updatedUser); 
+// Kết quả: { name: 'An', age: 20, city: 'Hanoi' }
+```
+
+### Các đặc điểm chính:
+1. **Sao chép nông (Shallow copy):** Nó tạo ra một object mới với các giá trị từ object cũ. Nếu object cũ có chứa object con, nó chỉ sao chép tham chiếu (reference).
+2. **Ghi đè thuộc tính:** Nếu bạn spread một object và sau đó thêm một thuộc tính đã tồn tại, giá trị mới sẽ ghi đè giá trị cũ.
+   ```javascript
+   const obj = { a: 1, b: 2 };
+   const newObj = { ...obj, a: 10 }; // a sẽ là 10
+   ```
+3. **Kết hợp nhiều object:** Bạn có thể gộp nhiều object lại với nhau một cách dễ dàng:
+   ```javascript
+   const obj1 = { a: 1 };
+   const obj2 = { b: 2 };
+   const combined = { ...obj1, ...obj2 }; // { a: 1, b: 2 }
+   ```
+
+**Tóm lại:** Object spread là cách ngắn gọn và hiện đại để sao chép hoặc cập nhật dữ liệu trong object mà không làm thay đổi object gốc (tính bất biến - immutability).","Cú pháp {...source} tạo bản sao nông nên đối tượng lồng nhau vẫn có thể dùng chung tham chiếu.","documents/06-doi-tuong.md","","","",""
+"RT-06-04","rag","Trong JavaScript, “object spread” có ý nghĩa hoặc hoạt động như thế nào?","Dựa trên các nguồn tài liệu, ""object spread"" (`...`) có ý nghĩa và hoạt động như sau:
+
+*   **Sao chép đối tượng:** Dùng để tạo một bản sao nông (shallow copy) của đối tượng. Các thuộc tính ở lớp ngoài sẽ được sao chép sang đối tượng mới, nhưng các đối tượng lồng nhau bên trong vẫn dùng chung tham chiếu với đối tượng gốc.
+*   **Kết hợp/Ghi đè:** Cho phép tạo đối tượng mới bằng cách kết hợp các thuộc tính từ đối tượng cũ và thêm hoặc ghi đè giá trị mới (ví dụ: `{ ...student, score: 9 }`).
+*   **Rest property:** Khi dùng trong destructuring, cú pháp `...` (rest property) giúp gom các thuộc tính còn lại của đối tượng vào một đối tượng mới (ví dụ: `const { id, ...profile } = student`).","Cú pháp {...source} tạo bản sao nông nên đối tượng lồng nhau vẫn có thể dùng chung tham chiếu.","documents/06-doi-tuong.md","","","",""
+"RT-06-05","baseline","Trong JavaScript, “Object.entries” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, `Object.entries()` là một phương thức dùng để **chuyển đổi một đối tượng (object) thành một mảng các cặp [key, value]**.
+
+### Cách hoạt động:
+Nó nhận vào một đối tượng và trả về một mảng chứa các mảng con, trong đó mỗi mảng con gồm 2 phần tử:
+1. Phần tử thứ nhất là **key** (tên thuộc tính).
+2. Phần tử thứ hai là **value** (giá trị tương ứng).
+
+### Ví dụ:
+```javascript
+const user = { name: ""An"", age: 20 };
+
+const entries = Object.entries(user);
+
+console.log(entries); 
+// Kết quả: [ [""name"", ""An""], [""age"", 20] ]
+```
+
+### Tại sao nên dùng?
+* **Dễ dàng duyệt qua đối tượng:** Bạn có thể dùng vòng lặp `for...of` để lấy cả key và value một cách gọn gàng.
+* **Chuyển đổi dữ liệu:** Rất hữu ích khi bạn muốn biến một object thành một cấu trúc dữ liệu khác (như Map) hoặc lọc dữ liệu bằng các phương thức của mảng (`filter`, `map`, `reduce`).
+
+**Lưu ý:** Thứ tự các cặp [key, value] trong mảng trả về sẽ giống với thứ tự khi bạn dùng vòng lặp `for...in` trên đối tượng đó.","Object.entries trả về mảng các cặp [key, value] của thuộc tính trực tiếp có thể liệt kê.","documents/06-doi-tuong.md","","","",""
+"RT-06-05","rag","Trong JavaScript, “Object.entries” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, `Object.entries(object)` trả về một mảng chứa các cặp `[key, value]` của đối tượng đó. Bạn có thể kết hợp phương thức này với vòng lặp `for...of` để duyệt qua các thuộc tính của đối tượng.","Object.entries trả về mảng các cặp [key, value] của thuộc tính trực tiếp có thể liệt kê.","documents/06-doi-tuong.md","","","",""
+"RT-07-01","baseline","Trong JavaScript, “class” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, **`class`** là một ""cú pháp rút gọn"" (syntactic sugar) giúp bạn tạo ra các đối tượng (objects) một cách dễ dàng và có cấu trúc hơn.
+
+Dưới đây là các điểm chính:
+
+1.  **Bản chất:** Dù dùng từ khóa `class`, JavaScript vẫn hoạt động dựa trên **nguyên mẫu (prototype)**. `class` chỉ là cách viết đẹp hơn để thay thế cho các hàm khởi tạo (constructor functions) truyền thống.
+2.  **Cấu trúc:** Một `class` thường bao gồm:
+    *   **`constructor`**: Phương thức đặc biệt để khởi tạo giá trị cho đối tượng.
+    *   **Methods (Phương thức)**: Các hàm định nghĩa hành vi của đối tượng.
+3.  **Cách dùng:**
+    ```javascript
+    class SinhVien {
+      constructor(ten) {
+        this.ten = ten;
+      }
+      chao() {
+        console.log(""Xin chào, mình là "" + this.ten);
+      }
+    }
+
+    const sv1 = new SinhVien(""An"");
+    sv1.chao(); // Kết quả: Xin chào, mình là An
+    ```
+4.  **Tính năng chính:**
+    *   **Kế thừa (`extends`)**: Cho phép một lớp con kế thừa các thuộc tính và phương thức từ lớp cha.
+    *   **Tính đóng gói**: Hỗ trợ các thuộc tính riêng tư (private) bằng cách thêm dấu `#` phía trước tên biến (ví dụ: `#tuoi`).
+
+**Tóm lại:** `class` giúp mã nguồn của bạn gọn gàng, dễ đọc và dễ quản lý hơn khi làm việc với lập trình hướng đối tượng (OOP).","class mô tả cách tạo các đối tượng có cùng dữ liệu và hành vi.","documents/07-lop-va-huong-doi-tuong.md","","","",""
+"RT-07-01","rag","Trong JavaScript, “class” có ý nghĩa hoặc hoạt động như thế nào?","Dựa trên các tài liệu được cung cấp, `class` trong JavaScript có các đặc điểm chính sau:
+
+*   **Định nghĩa:** Là cú pháp dùng để mô tả cách tạo ra các đối tượng có cùng dữ liệu và hành vi.
+*   **Khởi tạo:** Sử dụng `constructor` để gán các thuộc tính ban đầu khi tạo đối tượng mới bằng từ khóa `new`.
+*   **Phương thức (Method):** Các method được đặt trên `prototype`, giúp các đối tượng (instance) dùng chung thay vì tạo bản sao riêng lẻ.
+*   **Kế thừa:** Sử dụng `extends` để lớp con kế thừa từ lớp cha. Trong constructor của lớp con, bắt buộc phải gọi `super()` trước khi sử dụng `this`.
+*   **Tính bảo mật:** Có thể tạo các trường dữ liệu riêng tư (private field) bằng cách đặt tên bắt đầu bằng dấu `#`, giúp che giấu trạng thái nội bộ của đối tượng.","class mô tả cách tạo các đối tượng có cùng dữ liệu và hành vi.","documents/07-lop-va-huong-doi-tuong.md","","","",""
+"RT-07-02","baseline","Trong JavaScript, “new” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, từ khóa `new` được dùng để tạo ra một **đối tượng (object)** mới từ một **hàm khởi tạo (constructor function)** hoặc **class**.
+
+Khi bạn gọi `new TênHàm()`, JavaScript thực hiện 4 bước sau:
+
+1.  **Tạo một đối tượng rỗng:** Một đối tượng mới `{}` được tạo ra.
+2.  **Liên kết nguyên mẫu (Prototype):** Đối tượng mới này được liên kết với `prototype` của hàm khởi tạo.
+3.  **Gán `this`:** Từ khóa `this` bên trong hàm được trỏ đến đối tượng mới vừa tạo.
+4.  **Trả về đối tượng:** Hàm tự động trả về đối tượng đó (trừ khi bạn chủ động trả về một đối tượng khác).
+
+**Ví dụ:**
+
+```javascript
+function Xe(ten) {
+  this.ten = ten; // 'this' trỏ vào đối tượng mới tạo
+}
+
+const xeCuaToi = new Xe(""VinFast"");
+console.log(xeCuaToi.ten); // ""VinFast""
+```
+
+**Tóm lại:** `new` giúp bạn tạo ra nhiều đối tượng có cùng cấu trúc một cách nhanh chóng và chuẩn hóa.","Toán tử new tạo instance, liên kết prototype và gọi constructor của class.","documents/07-lop-va-huong-doi-tuong.md","","","",""
+"RT-07-02","rag","Trong JavaScript, “new” có ý nghĩa hoặc hoạt động như thế nào?","Dựa trên tài liệu được cung cấp, từ khóa `new` có ý nghĩa và hoạt động như sau:
+
+*   **Khởi tạo đối tượng:** `new` được dùng để tạo ra một instance (đối tượng cụ thể) từ một `class`.
+*   **Kích hoạt constructor:** Khi bạn sử dụng `new`, phương thức `constructor` của lớp đó sẽ được gọi để thực hiện các thiết lập ban đầu, ví dụ như gán giá trị cho các thuộc tính của đối tượng.
+
+Ví dụ: `const javascriptCourse = new Course(1, ""JavaScript cơ bản"");` sẽ tạo ra một đối tượng mới dựa trên lớp `Course` với các giá trị khởi tạo tương ứng.","Toán tử new tạo instance, liên kết prototype và gọi constructor của class.","documents/07-lop-va-huong-doi-tuong.md","","","",""
+"RT-07-03","baseline","Trong JavaScript, “extends” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, từ khóa **`extends`** được sử dụng trong lập trình hướng đối tượng để tạo ra một lớp (class) con kế thừa từ một lớp cha.
+
+Dưới đây là các điểm chính:
+
+1.  **Kế thừa:** Lớp con sẽ nhận được tất cả các thuộc tính và phương thức (methods) của lớp cha.
+2.  **Tái sử dụng:** Giúp bạn không phải viết lại code đã có ở lớp cha, chỉ cần thêm hoặc ghi đè (override) các tính năng mới.
+3.  **`super()`:** Khi sử dụng `extends`, nếu lớp con có hàm `constructor`, bạn **bắt buộc** phải gọi `super()` trước khi sử dụng từ khóa `this`. `super()` dùng để gọi constructor của lớp cha.
+
+**Ví dụ ngắn gọn:**
+
+```javascript
+class DongVat {
+  an() { console.log(""Đang ăn...""); }
+}
+
+class Cho extends DongVat {
+  sua() { console.log(""Gâu gâu!""); }
+}
+
+const myDog = new Cho();
+myDog.an();  // Kế thừa từ DongVat
+myDog.sua(); // Phương thức riêng của Cho
+```
+
+**Tóm lại:** `extends` giúp thiết lập mối quan hệ ""là một"" (ví dụ: Chó *là một* Động vật), giúp code gọn gàng và có tính hệ thống hơn.","extends tạo lớp con kế thừa hành vi từ lớp cha.","documents/07-lop-va-huong-doi-tuong.md","","","",""
+"RT-07-03","rag","Trong JavaScript, “extends” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, `extends` được dùng để tạo lớp con kế thừa từ lớp cha. Ý nghĩa và cách hoạt động cụ thể như sau:
+
+*   **Mối quan hệ:** Dùng để thiết lập quan hệ ""là một"" (ví dụ: `Student` là một `User`).
+*   **Kế thừa:** Lớp con sẽ kế thừa các phương thức từ lớp cha.
+*   **Constructor:** Trong constructor của lớp con, bạn **bắt buộc** phải gọi `super(...)` trước khi sử dụng từ khóa `this`.
+*   **Mở rộng hành vi:** Bạn có thể sử dụng `super.method()` để gọi phương thức của lớp cha khi muốn mở rộng hoặc tùy chỉnh thêm hành vi cho lớp con.","extends tạo lớp con kế thừa hành vi từ lớp cha.","documents/07-lop-va-huong-doi-tuong.md","","","",""
+"RT-07-04","baseline","Trong JavaScript, “static” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, từ khóa **`static`** được dùng để định nghĩa các phương thức (methods) hoặc thuộc tính (properties) thuộc về **chính lớp (class)** đó, thay vì thuộc về các đối tượng (instances) được tạo ra từ lớp đó.
+
+Dưới đây là các điểm chính:
+
+1.  **Không cần khởi tạo:** Bạn không thể gọi phương thức `static` từ một đối tượng (ví dụ: `new MyClass().myStaticMethod()` sẽ báo lỗi). Bạn phải gọi trực tiếp thông qua tên lớp: `MyClass.myStaticMethod()`.
+2.  **Mục đích sử dụng:** Thường dùng cho các hàm tiện ích (utility functions) hoặc các hàm hỗ trợ không cần truy cập vào dữ liệu riêng của từng đối tượng cụ thể.
+3.  **Ví dụ:**
+
+```javascript
+class MathHelper {
+  static PI = 3.14;
+
+  static tinhTong(a, b) {
+    return a + b;
+  }
+}
+
+// Cách gọi:
+console.log(MathHelper.PI);           // 3.14
+console.log(MathHelper.tinhTong(1, 2)); // 3
+```
+
+**Tóm lại:** Hãy dùng `static` khi bạn muốn tạo một chức năng liên quan đến lớp nhưng không cần dùng đến dữ liệu của các đối tượng cụ thể.","Thành viên static thuộc về class và được gọi qua tên class thay vì qua instance.","documents/07-lop-va-huong-doi-tuong.md","","","",""
+"RT-07-04","rag","Trong JavaScript, “static” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, `static` có ý nghĩa và hoạt động như sau:
+
+*   **Thuộc về class:** Các thành viên `static` (thuộc tính hoặc phương thức) thuộc về chính class đó, không thuộc về từng instance (đối tượng cụ thể) được tạo ra từ class.
+*   **Cách gọi:** Bạn gọi trực tiếp thông qua tên class (ví dụ: `Score.isValid(8)`), không gọi thông qua một instance.
+*   **Mục đích sử dụng:** Thường dùng cho các hàm tiện ích (utility functions) hoặc các phương thức hỗ trợ tạo đối tượng.","Thành viên static thuộc về class và được gọi qua tên class thay vì qua instance.","documents/07-lop-va-huong-doi-tuong.md","","","",""
+"RT-07-05","baseline","Trong JavaScript, “getter và setter” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, **getter** và **setter** là các phương thức đặc biệt cho phép bạn truy cập và thay đổi giá trị của một thuộc tính (property) như thể nó là một biến bình thường, nhưng thực tế bạn đang gọi một hàm.
+
+### 1. Getter (`get`)
+*   **Mục đích:** Dùng để lấy giá trị của một thuộc tính.
+*   **Đặc điểm:** Khi gọi, bạn không cần dùng dấu ngoặc đơn `()`.
+
+### 2. Setter (`set`)
+*   **Mục đích:** Dùng để gán giá trị cho một thuộc tính.
+*   **Đặc điểm:** Nó cho phép bạn kiểm tra dữ liệu (validation) trước khi gán giá trị mới.
+
+---
+
+### Ví dụ minh họa:
+
+```javascript
+const user = {
+  firstName: ""Nguyen"",
+  lastName: ""Van A"",
+
+  // Getter: tạo ra thuộc tính ảo 'fullName'
+  get fullName() {
+    return `${this.firstName} ${this.lastName}`;
+  },
+
+  // Setter: kiểm tra dữ liệu trước khi gán
+  set fullName(value) {
+    const parts = value.split("" "");
+    this.firstName = parts[0];
+    this.lastName = parts[1];
+  }
+};
+
+// Sử dụng
+console.log(user.fullName); // ""Nguyen Van A"" (gọi getter)
+
+user.fullName = ""Tran B"";   // (gọi setter)
+console.log(user.firstName); // ""Tran""
+```
+
+### Tại sao nên dùng?
+1.  **Tính đóng gói:** Bạn có thể ẩn đi logic xử lý dữ liệu bên trong.
+2.  **Kiểm soát:** Bạn có thể chặn việc gán các giá trị không hợp lệ (ví dụ: tuổi không được âm).
+3.  **Tính linh hoạt:** Bạn có thể tạo ra các thuộc tính ""ảo"" (như `fullName` ở trên) dựa trên các thuộc tính có sẵn mà không làm thay đổi cấu trúc dữ liệu gốc.","Getter và setter kiểm soát cách đọc hoặc gán một giá trị theo cú pháp thuộc tính.","documents/07-lop-va-huong-doi-tuong.md","","","",""
+"RT-07-05","rag","Trong JavaScript, “getter và setter” có ý nghĩa hoặc hoạt động như thế nào?","Dựa trên tài liệu cung cấp, getter và setter trong JavaScript hoạt động như sau:
+
+*   **Getter:** Cho phép bạn đọc một giá trị (thường là giá trị tính toán) giống như cách truy cập một thuộc tính thông thường. Lưu ý: Không nên để getter gây ra các tác dụng phụ khó đoán.
+*   **Setter:** Dùng để kiểm soát quá trình gán giá trị cho một thuộc tính.
+
+Ví dụ từ tài liệu:
+```js
+class Counter {
+  #value = 0;
+
+  increase() { this.#value += 1; }
+
+  get value() { return this.#value; } // Getter
+}
+```","Getter và setter kiểm soát cách đọc hoặc gán một giá trị theo cú pháp thuộc tính.","documents/07-lop-va-huong-doi-tuong.md","","","",""
+"RT-08-01","baseline","Trong JavaScript, “event loop” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, **Event Loop** (Vòng lặp sự kiện) là cơ chế giúp ngôn ngữ này thực hiện các tác vụ bất đồng bộ (asynchronous) dù chỉ có một luồng xử lý duy nhất (single-threaded).
+
+Cách hoạt động đơn giản như sau:
+
+1.  **Call Stack (Ngăn xếp):** Nơi chứa các đoạn mã đang được thực thi. JavaScript thực hiện từng lệnh một theo thứ tự từ trên xuống dưới.
+2.  **Web APIs:** Khi gặp các tác vụ tốn thời gian (như `setTimeout`, gọi API, đọc file), JavaScript đẩy chúng sang Web APIs để xử lý bên ngoài luồng chính.
+3.  **Callback Queue (Hàng đợi):** Sau khi Web APIs xử lý xong, kết quả (callback) sẽ được đưa vào hàng đợi này.
+4.  **Event Loop:** Đây là ""người giám sát"". Nó liên tục kiểm tra:
+    *   Nếu **Call Stack** trống, nó sẽ lấy callback từ **Callback Queue** đẩy vào **Call Stack** để thực thi.
+
+**Tóm lại:** Event Loop đảm bảo rằng các tác vụ nặng không làm ""đứng"" chương trình bằng cách đẩy chúng ra ngoài, đợi xử lý xong rồi mới đưa kết quả trở lại luồng chính khi nó đã sẵn sàng.","Event loop đưa callback sẵn sàng vào thực thi khi call stack đã trống.","documents/08-bat-dong-bo.md","","","",""
+"RT-08-01","rag","Trong JavaScript, “event loop” có ý nghĩa hoặc hoạt động như thế nào?","Dựa trên tài liệu, **Event Loop** trong JavaScript hoạt động như sau:
+
+*   **Vai trò:** Nó giúp JavaScript xử lý các tác vụ bất đồng bộ (như gọi API, hẹn giờ) mà không làm chặn luồng chạy của mã đồng bộ.
+*   **Cách hoạt động:** Khi các tác vụ bất đồng bộ hoàn thành, Event Loop sẽ đưa các hàm callback sẵn sàng vào hàng đợi. Sau đó, nó sẽ kiểm tra và đưa các callback này vào **Call Stack** để thực thi ngay khi Call Stack đang trống (tức là sau khi mã đồng bộ đã chạy xong).","Event loop đưa callback sẵn sàng vào thực thi khi call stack đã trống.","documents/08-bat-dong-bo.md","","","",""
+"RT-08-02","baseline","Trong JavaScript, “Promise” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, **Promise** là một đối tượng đại diện cho kết quả của một thao tác bất đồng bộ (asynchronous) chưa hoàn thành nhưng sẽ hoàn thành trong tương lai.
+
+### 1. Ý nghĩa
+Hãy tưởng tượng bạn đặt món ăn tại nhà hàng:
+*   **Promise:** Là ""phiếu chờ"" bạn nhận được. Nó chưa phải là món ăn, nhưng đảm bảo bạn sẽ nhận được món ăn (hoặc thông báo lỗi nếu nhà hàng hết nguyên liệu).
+
+### 2. Các trạng thái (States)
+Một Promise luôn nằm trong 1 trong 3 trạng thái:
+*   **Pending (Đang chờ):** Trạng thái ban đầu, chưa thành công cũng chưa thất bại.
+*   **Fulfilled (Thành công):** Thao tác đã hoàn thành, trả về kết quả.
+*   **Rejected (Thất bại):** Thao tác gặp lỗi.
+
+### 3. Cách hoạt động
+*   **Tạo Promise:** Sử dụng `new Promise((resolve, reject) => { ... })`.
+    *   Gọi `resolve(data)` khi thành công.
+    *   Gọi `reject(error)` khi thất bại.
+*   **Sử dụng kết quả:**
+    *   `.then()`: Xử lý khi Promise thành công.
+    *   `.catch()`: Xử lý khi Promise thất bại.
+    *   `.finally()`: Chạy dù thành công hay thất bại.
+
+**Ví dụ ngắn gọn:**
+```javascript
+const myPromise = new Promise((resolve, reject) => {
+  let success = true;
+  if (success) resolve(""Thành công!"");
+  else reject(""Có lỗi xảy ra!"");
+});
+
+myPromise
+  .then(res => console.log(res))
+  .catch(err => console.error(err));
+```
+
+**Tóm lại:** Promise giúp bạn quản lý các tác vụ mất thời gian (như gọi API, đọc file) một cách sạch sẽ hơn, tránh tình trạng ""Callback Hell"" (lồng ghép các hàm gọi lại quá sâu).","Promise biểu diễn kết quả tương lai của một thao tác bất đồng bộ.","documents/08-bat-dong-bo.md","","","",""
+"RT-08-02","rag","Trong JavaScript, “Promise” có ý nghĩa hoặc hoạt động như thế nào?","Dựa trên tài liệu, **Promise** trong JavaScript có ý nghĩa và hoạt động như sau:
+
+*   **Ý nghĩa:** Là công cụ giúp biểu diễn kết quả của một tác vụ trong tương lai một cách rõ ràng, thay thế cho việc dùng nhiều tầng callback lồng nhau gây khó đọc và khó bắt lỗi.
+*   **Trạng thái:** Có 3 trạng thái cố định: `pending` (đang chờ), `fulfilled` (thành công) và `rejected` (thất bại). Sau khi đã chuyển sang `fulfilled` hoặc `rejected`, trạng thái sẽ không thay đổi nữa.
+*   **Cách hoạt động:**
+    *   `.then()`: Xử lý kết quả khi thành công.
+    *   `.catch()`: Xử lý khi có lỗi xảy ra.
+    *   `.finally()`: Chạy sau cùng bất kể kết quả thành công hay thất bại.
+    *   **Chuỗi xử lý:** Mỗi lần gọi `.then()` sẽ trả về một Promise mới, cho phép bạn kết nối các bước xử lý lại với nhau.","Promise biểu diễn kết quả tương lai của một thao tác bất đồng bộ.","documents/08-bat-dong-bo.md","","","",""
+"RT-08-03","baseline","Trong JavaScript, “then catch finally” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, `then`, `catch` và `finally` là các phương thức dùng để xử lý **Promise** (bất đồng bộ). Bạn có thể hiểu đơn giản như sau:
+
+1.  **`.then()`**: Được thực thi khi Promise **thành công** (resolved). Nó nhận kết quả trả về từ thao tác trước đó.
+2.  **`.catch()`**: Được thực thi khi Promise **thất bại** (rejected). Nó dùng để bắt lỗi hoặc xử lý các vấn đề xảy ra trong quá trình thực hiện.
+3.  **`.finally()`**: Được thực thi **dù kết quả là thành công hay thất bại**. Nó thường dùng để dọn dẹp (ví dụ: tắt biểu tượng ""đang tải"" - loading spinner).
+
+**Ví dụ minh họa:**
+
+```javascript
+fetch('https://api.example.com/data')
+  .then(response => console.log(""Thành công:"", response))
+  .catch(error => console.error(""Có lỗi xảy ra:"", error))
+  .finally(() => console.log(""Kết thúc quá trình.""));
+```
+
+**Tóm tắt:**
+*   `then`: Xử lý dữ liệu đúng.
+*   `catch`: Xử lý lỗi.
+*   `finally`: Luôn chạy cuối cùng.","then xử lý thành công, catch xử lý lỗi và finally chạy sau cùng dù thành công hay thất bại.","documents/08-bat-dong-bo.md","","","",""
+"RT-08-03","rag","Trong JavaScript, “then catch finally” có ý nghĩa hoặc hoạt động như thế nào?","Dựa trên tài liệu, `then`, `catch` và `finally` là các phương thức dùng để xử lý kết quả của một **Promise**:
+
+*   **`then`**: Xử lý kết quả khi Promise thành công (`fulfilled`). Mỗi lần gọi `then` sẽ trả về một Promise mới, cho phép bạn tạo chuỗi xử lý liên tiếp.
+*   **`catch`**: Xử lý khi Promise gặp lỗi hoặc bị từ chối (`rejected`).
+*   **`finally`**: Chạy đoạn mã cuối cùng sau khi Promise đã hoàn thành, bất kể kết quả là thành công hay thất bại.
+
+Cấu trúc này giúp luồng xử lý bất đồng bộ trở nên rõ ràng và dễ quản lý hơn so với việc dùng callback lồng nhau.","then xử lý thành công, catch xử lý lỗi và finally chạy sau cùng dù thành công hay thất bại.","documents/08-bat-dong-bo.md","","","",""
+"RT-08-04","baseline","Trong JavaScript, “await” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, từ khóa **`await`** được dùng để tạm dừng việc thực thi của một hàm `async` cho đến khi một **Promise** được giải quyết (resolved) hoặc bị từ chối (rejected).
+
+Dưới đây là các điểm chính:
+
+1.  **Tạm dừng:** Khi gặp `await`, hàm sẽ dừng lại tại đó và chờ kết quả từ Promise.
+2.  **Giải phóng luồng:** Trong khi chờ, JavaScript không bị ""đơ"" mà vẫn có thể thực hiện các tác vụ khác.
+3.  **Lấy giá trị:** Sau khi Promise hoàn thành, `await` sẽ trả về giá trị kết quả của Promise đó.
+4.  **Điều kiện:** `await` chỉ có thể được sử dụng bên trong một hàm đã được khai báo với từ khóa `async`.
+
+**Ví dụ:**
+```javascript
+async function layDuLieu() {
+  let ketQua = await fetch('https://api.example.com/data'); // Dừng lại chờ fetch xong
+  let duLieu = await ketQua.json(); // Dừng lại chờ chuyển đổi sang JSON
+  console.log(duLieu);
+}
+```
+
+**Tóm lại:** `await` giúp code bất đồng bộ (asynchronous) trông giống như code tuần tự (synchronous), giúp dễ đọc và dễ quản lý hơn so với việc dùng `.then()`.","await chờ một Promise bên trong hàm async và ném lỗi nếu Promise bị từ chối.","documents/08-bat-dong-bo.md","","","",""
+"RT-08-04","rag","Trong JavaScript, “await” có ý nghĩa hoặc hoạt động như thế nào?","Dựa trên học liệu, `await` trong JavaScript có ý nghĩa và hoạt động như sau:
+
+*   **Tạm dừng:** `await` tạm dừng việc thực thi bên trong hàm `async` cho đến khi Promise hoàn thành.
+*   **Trả về giá trị:** Sau khi Promise hoàn thành, `await` trả về giá trị kết quả của Promise đó.
+*   **Xử lý lỗi:** Nếu Promise bị từ chối (reject), `await` sẽ ném ra một lỗi.
+*   **Thứ tự:** Hai `await` liên tiếp sẽ chạy tuần tự (tác vụ sau đợi tác vụ trước xong mới bắt đầu).
+*   **Lưu ý:** Nếu quên dùng `await`, bạn sẽ nhận được một Promise thay vì dữ liệu thực tế.","await chờ một Promise bên trong hàm async và ném lỗi nếu Promise bị từ chối.","documents/08-bat-dong-bo.md","","","",""
+"RT-08-05","baseline","Trong JavaScript, “Promise.allSettled” có ý nghĩa hoặc hoạt động như thế nào?","`Promise.allSettled` được dùng để thực thi nhiều Promise cùng lúc và **chờ đợi tất cả chúng hoàn thành**, bất kể kết quả là thành công hay thất bại.
+
+**Đặc điểm chính:**
+*   **Không dừng lại khi có lỗi:** Khác với `Promise.all` (sẽ bị ngắt ngay nếu có một Promise lỗi), `allSettled` sẽ đợi tất cả các Promise chạy xong.
+*   **Kết quả trả về:** Một mảng các đối tượng mô tả trạng thái của từng Promise:
+    *   Nếu thành công: `{ status: 'fulfilled', value: ... }`
+    *   Nếu thất bại: `{ status: 'rejected', reason: ... }`
+
+**Ví dụ:**
+```javascript
+const p1 = Promise.resolve(""Xong"");
+const p2 = Promise.reject(""Lỗi rồi"");
+
+Promise.allSettled([p1, p2]).then((results) => console.log(results));
+
+/* Kết quả:
+[
+  { status: 'fulfilled', value: 'Xong' },
+  { status: 'rejected', reason: 'Lỗi rồi' }
+]
+*/
+```
+
+**Khi nào nên dùng?**
+Dùng khi bạn muốn thực hiện nhiều tác vụ độc lập (ví dụ: gọi nhiều API cùng lúc) và muốn biết kết quả của từng cái, dù có cái nào đó bị lỗi cũng không ảnh hưởng đến các cái còn lại.","Promise.allSettled chờ tất cả Promise và trả trạng thái của từng tác vụ.","documents/08-bat-dong-bo.md","","","",""
+"RT-08-05","rag","Trong JavaScript, “Promise.allSettled” có ý nghĩa hoặc hoạt động như thế nào?","Dựa trên tài liệu cung cấp, `Promise.allSettled` hoạt động như sau:
+
+*   **Cách hoạt động:** Nó chờ cho tất cả các tác vụ (promise) hoàn thành, bất kể kết quả là thành công hay thất bại.
+*   **Kết quả:** Nó trả về trạng thái của từng tác vụ một.
+*   **Mục đích:** Phù hợp sử dụng trong trường hợp bạn vẫn cần kết quả của các tác vụ còn lại ngay cả khi có một tác vụ bị lỗi.","Promise.allSettled chờ tất cả Promise và trả trạng thái của từng tác vụ.","documents/08-bat-dong-bo.md","","","",""
+"RT-09-01","baseline","Trong JavaScript, “module” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, **module** là cách chia nhỏ mã nguồn thành các tệp riêng biệt để dễ quản lý, tái sử dụng và bảo trì.
+
+Cơ chế hoạt động chính của module (ES Modules) gồm 2 phần:
+
+1.  **`export` (Xuất):** Dùng để chia sẻ các biến, hàm hoặc lớp từ tệp này sang tệp khác.
+    *   Ví dụ: `export const tinhTong = (a, b) => a + b;`
+2.  **`import` (Nhập):** Dùng để sử dụng các thành phần đã được xuất từ tệp khác.
+    *   Ví dụ: `import { tinhTong } from './math.js';`
+
+**Đặc điểm quan trọng:**
+*   **Tính đóng gói:** Các biến/hàm bên trong một module là ""riêng tư"" (private) trừ khi bạn chủ động `export` chúng.
+*   **Chế độ nghiêm ngặt:** Các module mặc định chạy trong `strict mode` (chế độ nghiêm ngặt).
+*   **Tải tệp:** Để sử dụng module trong trình duyệt, bạn cần thêm thuộc tính `type=""module""` vào thẻ `<script>`:
+    `<script type=""module"" src=""main.js""></script>`
+
+Tóm lại: Module giúp bạn tổ chức code thành các ""khối"" độc lập, tránh xung đột tên biến và giúp dự án lớn trở nên gọn gàng hơn.","Module chia chương trình thành các file có trách nhiệm rõ và phạm vi riêng.","documents/09-module.md","","","",""
+"RT-09-01","rag","Trong JavaScript, “module” có ý nghĩa hoặc hoạt động như thế nào?","Dựa trên các tài liệu được cung cấp, module trong JavaScript có các đặc điểm chính sau:
+
+*   **Tổ chức mã nguồn:** Module giúp tổ chức mã thành các tệp riêng biệt, không tự động trở thành biến toàn cục, giúp quản lý sự phụ thuộc giữa các tệp rõ ràng hơn.
+*   **Xuất và nhập (Export/Import):**
+    *   **Named export:** Cho phép xuất nhiều giá trị từ một file. Khi import, bạn phải dùng đúng tên (có thể đổi tên bằng `as`).
+    *   **Re-export:** Một module có thể xuất lại giá trị từ module khác. Việc tạo ""file tổng hợp"" giúp import ngắn gọn hơn nhưng cần cẩn thận để tránh vòng lặp phụ thuộc.
+*   **Dynamic import (`import()`):** Cho phép tải module khi thực sự cần thiết (trả về một Promise). Cách này giúp giảm dung lượng mã tải ban đầu hoặc chọn module linh hoạt theo tình huống.","Module chia chương trình thành các file có trách nhiệm rõ và phạm vi riêng.","documents/09-module.md","","","",""
+"RT-09-02","baseline","Trong JavaScript, “import” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, **`import`** là từ khóa dùng để nhập các hàm, đối tượng hoặc biến từ một tệp (module) khác vào tệp hiện tại.
+
+### Cách hoạt động chính:
+1. **Chia nhỏ mã nguồn:** Giúp bạn tách code thành nhiều tệp nhỏ để dễ quản lý và tái sử dụng.
+2. **Cơ chế:** Nó hoạt động dựa trên hệ thống **ES Modules (ESM)**. Khi bạn `import`, trình duyệt hoặc môi trường Node.js sẽ tìm đến tệp đích, thực thi nó và lấy các thành phần được `export` ra.
+3. **Tính chất:** Các tệp được `import` mặc định ở chế độ `strict mode` và chỉ được thực thi một lần duy nhất (dù bạn có import nhiều lần).
+
+### Các cú pháp phổ biến:
+
+*   **Import mặc định (Default import):** Dùng khi tệp kia xuất ra một giá trị duy nhất.
+    ```javascript
+    import tenHam from './file.js';
+    ```
+
+*   **Import có tên (Named import):** Dùng khi tệp kia xuất ra nhiều thành phần.
+    ```javascript
+    import { hamA, hamB } from './file.js';
+    ```
+
+*   **Import tất cả:** Nhập mọi thứ từ tệp đó vào một đối tượng.
+    ```javascript
+    import * as Utils from './file.js';
+    ```
+
+**Lưu ý:** Để sử dụng `import`, bạn cần đảm bảo tệp HTML của bạn có thuộc tính `type=""module""` trong thẻ `<script>`:
+`<script type=""module"" src=""main.js""></script>`","import khai báo phụ thuộc và lấy giá trị được export từ module khác.","documents/09-module.md","","","",""
+"RT-09-02","rag","Trong JavaScript, “import” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, `import` được sử dụng để kết nối các module với nhau. Dựa trên tài liệu, có các cách hoạt động chính sau:
+
+1.  **Named import (Nhập có tên):** Cho phép nhập các giá trị cụ thể từ một file khác. Bạn phải dùng đúng tên đã xuất, hoặc có thể đổi tên bằng từ khóa `as`.
+    *   *Ví dụ:* `import { calculateAverage, passingScore as minimum } from ""./score.js"";`
+2.  **Dynamic import (Nhập động):** Sử dụng hàm `import()` để tải module khi thực sự cần thiết (trả về một Promise). Cách này giúp giảm dung lượng mã tải ban đầu hoặc tải module theo tình huống.
+    *   *Ví dụ:* `const reportModule = await import(""./report.js"");`
+3.  **Quản lý phụ thuộc:** Việc khai báo `import` giúp xác định rõ một file phụ thuộc vào những file nào, thay vì sử dụng các biến toàn cục.
+4.  **Re-export (Xuất lại):** Một module có thể nhập giá trị từ module khác rồi xuất lại, giúp tạo các file tổng hợp để việc import trở nên ngắn gọn hơn.","import khai báo phụ thuộc và lấy giá trị được export từ module khác.","documents/09-module.md","","","",""
+"RT-09-03","baseline","Trong JavaScript, “default export” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript (ES Modules), **default export** được dùng để xuất một giá trị duy nhất từ một module.
+
+Dưới đây là các đặc điểm chính:
+
+1.  **Số lượng:** Mỗi file chỉ được phép có **duy nhất một** `export default`.
+2.  **Cách sử dụng:**
+    *   **Khi xuất:** Bạn có thể xuất trực tiếp một giá trị, hàm hoặc class.
+        ```javascript
+        export default function sayHello() { console.log(""Hi!""); }
+        ```
+    *   **Khi nhập (import):** Bạn có thể đặt **bất kỳ tên nào** cho giá trị đó mà không cần dùng dấu ngoặc nhọn `{}`.
+        ```javascript
+        import myFunc from './myFile.js'; // Tên 'myFunc' do bạn tự đặt
+        ```
+3.  **So sánh với Named Export:**
+    *   *Named export:* Cần dùng dấu ngoặc nhọn `{}` và tên khi import phải khớp chính xác với tên khi export.
+    *   *Default export:* Không cần ngoặc nhọn, tên khi import linh hoạt.
+
+**Tóm lại:** Dùng `default export` khi bạn muốn module đó tập trung vào một chức năng hoặc đối tượng chính duy nhất.","Mỗi module có tối đa một default export và bên import có thể tự đặt tên.","documents/09-module.md","","","",""
+"RT-09-03","rag","Trong JavaScript, “default export” có ý nghĩa hoặc hoạt động như thế nào?","Dựa trên học liệu, ""default export"" trong JavaScript có các đặc điểm sau:
+
+*   **Số lượng:** Mỗi module chỉ được phép có tối đa một `default export`.
+*   **Cách sử dụng:** Phù hợp khi file chỉ có một thành phần chính (ví dụ: một class hoặc một hàm chủ đạo).
+*   **Khi import:** Bạn có thể đặt tên tùy ý cho thành phần được import mà không cần dùng dấu ngoặc nhọn `{}` hay từ khóa `as`.
+
+Ví dụ:
+```js
+// Xuất mặc định
+export default class CourseService {}
+
+// Import với tên tùy ý
+import CourseService from ""./course-service.js"";
+```","Mỗi module có tối đa một default export và bên import có thể tự đặt tên.","documents/09-module.md","","","",""
+"RT-09-04","baseline","Trong JavaScript, “ES module trong Node.js” có ý nghĩa hoặc hoạt động như thế nào?","Trong Node.js, **ES Modules (ESM)** là hệ thống module chuẩn của JavaScript (sử dụng cú pháp `import` và `export`), thay thế cho hệ thống cũ là CommonJS (`require` và `module.exports`).
+
+Dưới đây là các điểm chính:
+
+1.  **Cách kích hoạt:**
+    *   Cách 1: Thêm `""type"": ""module""` vào file `package.json` của dự án.
+    *   Cách 2: Đổi đuôi file từ `.js` thành `.mjs`.
+
+2.  **Cú pháp:**
+    *   **Xuất:** `export const tenBien = ...;` hoặc `export default ...;`
+    *   **Nhập:** `import { tenBien } from './file.js';`
+
+3.  **Đặc điểm quan trọng:**
+    *   **Bất đồng bộ:** ESM được tải theo cơ chế bất đồng bộ (asynchronous), giúp tối ưu hóa hiệu năng hơn so với CommonJS.
+    *   **Strict Mode:** Mặc định các file ESM luôn chạy ở chế độ nghiêm ngặt (`'use strict'`).
+    *   **Không có biến toàn cục:** Các biến như `__dirname` hay `__filename` không tồn tại sẵn trong ESM (bạn phải tự tạo chúng thông qua `import.meta.url`).
+    *   **Phần mở rộng file:** Khi `import` file nội bộ, bạn **bắt buộc** phải ghi rõ đuôi file (ví dụ: `./utils.js`), nếu không Node.js sẽ báo lỗi.
+
+**Tóm lại:** ESM là tiêu chuẩn hiện đại, giúp code của bạn đồng nhất giữa trình duyệt và server (Node.js).","Node.js nhận ES module qua đuôi .mjs hoặc package.json có type là module.","documents/09-module.md","","","",""
+"RT-09-04","rag","Trong JavaScript, “ES module trong Node.js” có ý nghĩa hoặc hoạt động như thế nào?","Trong Node.js, ES module hoạt động theo các quy tắc sau:
+
+*   **Cách kích hoạt:** Bạn cần đặt đuôi file là `.mjs` hoặc thiết lập `""type"": ""module""` trong file `package.json`.
+*   **Lưu ý quan trọng:** Không nên trộn lẫn ES module với CommonJS (sử dụng `require`/`module.exports`) trong cùng một dự án để tránh xung đột.
+*   **Thực tế sử dụng:** Hiện tại, backend thường ưu tiên dùng CommonJS để đảm bảo tính thống nhất cho các lệnh Node.js.","Node.js nhận ES module qua đuôi .mjs hoặc package.json có type là module.","documents/09-module.md","","","",""
+"RT-09-05","baseline","Trong JavaScript, “dynamic import” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, **dynamic import** (sử dụng hàm `import()`) cho phép bạn tải các module một cách linh hoạt khi chương trình đang chạy, thay vì phải tải tất cả ngay từ đầu.
+
+Dưới đây là các điểm chính:
+
+1.  **Cú pháp:** Nó trả về một **Promise**.
+    ```javascript
+    import('./module.js')
+      .then((module) => {
+        // Sử dụng module tại đây
+      })
+      .catch((err) => {
+        // Xử lý lỗi nếu không tìm thấy file
+      });
+    ```
+    Hoặc dùng với `async/await`:
+    ```javascript
+    const module = await import('./module.js');
+    ```
+
+2.  **Tại sao nên dùng?**
+    *   **Tối ưu hiệu năng:** Chỉ tải code khi thực sự cần (ví dụ: khi người dùng nhấn nút).
+    *   **Tiết kiệm bộ nhớ:** Không tải những phần code không dùng đến.
+    *   **Xử lý điều kiện:** Có thể tải module dựa trên logic (ví dụ: `if (user.isAdmin) { import('./admin.js') }`).
+
+3.  **Khác biệt với `import` tĩnh:**
+    *   `import` tĩnh (ví dụ: `import x from './y.js'`) luôn được tải ngay khi file bắt đầu chạy và phải đặt ở đầu file.
+    *   `import()` có thể đặt ở bất cứ đâu (trong hàm, trong câu lệnh `if`,...) và chỉ tải khi dòng lệnh đó được thực thi.
+
+**Tóm lại:** Dynamic import giúp ứng dụng của bạn nhẹ hơn và tải nhanh hơn bằng cách ""chia nhỏ"" việc tải code.","import() trả về Promise và tải module khi chương trình cần đến.","documents/09-module.md","","","",""
+"RT-09-05","rag","Trong JavaScript, “dynamic import” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, **dynamic import** (`import()`) có ý nghĩa và hoạt động như sau:
+
+*   **Cách hoạt động:** Nó trả về một `Promise` và chỉ tải module khi mã nguồn thực sự cần đến (thay vì tải tất cả ngay từ đầu).
+*   **Mục đích:** 
+    *   Giảm dung lượng mã tải ban đầu (giúp trang web tải nhanh hơn).
+    *   Cho phép chọn module để tải dựa trên tình huống cụ thể.
+*   **Ví dụ:**
+    ```js
+    const reportModule = await import(""./report.js"");
+    reportModule.createReport();
+    ```","import() trả về Promise và tải module khi chương trình cần đến.","documents/09-module.md","","","",""
+"RT-10-01","baseline","Trong JavaScript, “DOM” có ý nghĩa hoặc hoạt động như thế nào?","**DOM** (Document Object Model - Mô hình Đối tượng Tài liệu) là cách JavaScript tương tác với trang web của bạn.
+
+Dưới đây là 3 điểm chính để hiểu về nó:
+
+1.  **Cấu trúc cây:** Khi trình duyệt tải trang HTML, nó chuyển đổi toàn bộ mã HTML thành một cấu trúc dạng cây (gọi là cây DOM). Mỗi thẻ HTML (như `<div>`, `<h1>`, `<p>`) trở thành một **đối tượng (node)** trong cây đó.
+2.  **Cầu nối:** DOM đóng vai trò là cầu nối giữa mã JavaScript và nội dung trang web. Nhờ có DOM, JavaScript có thể ""nhìn thấy"" và thay đổi mọi thứ trên trang.
+3.  **Khả năng hoạt động:** Thông qua DOM, JavaScript có thể:
+    *   **Thay đổi:** Sửa nội dung, màu sắc, hoặc kiểu dáng (CSS) của các phần tử.
+    *   **Thêm/Xóa:** Tạo mới hoặc xóa bỏ các thẻ HTML.
+    *   **Lắng nghe:** Phản hồi lại các hành động của người dùng (như click chuột, gõ phím).
+
+**Ví dụ đơn giản:**
+Nếu bạn muốn đổi chữ của một thẻ có `id=""title""`, bạn dùng DOM như sau:
+```javascript
+document.getElementById(""title"").innerText = ""Chào bạn!"";
+```
+Ở đây, `document` chính là điểm truy cập vào cây DOM.","DOM biểu diễn tài liệu HTML thành cây đối tượng mà JavaScript có thể đọc và thay đổi.","documents/10-dom-va-su-kien.md","","","",""
+"RT-10-01","rag","Trong JavaScript, “DOM” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, **DOM** (Document Object Model) là mô hình biểu diễn tài liệu HTML dưới dạng một **cây đối tượng**.
+
+Cách hoạt động của nó như sau:
+* **Kết nối:** DOM cho phép JavaScript đọc và thay đổi nội dung, cấu trúc của trang web.
+* **Điểm bắt đầu:** Đối tượng `document` là điểm khởi đầu để bạn truy cập vào các phần tử trong cây.
+* **Truy xuất:** Bạn có thể tìm kiếm phần tử bằng các phương thức như `querySelector` (trả về phần tử đầu tiên khớp) hoặc `querySelectorAll` (trả về danh sách tất cả phần tử khớp).
+* **Thao tác:** Bạn có thể tạo mới phần tử bằng `document.createElement`, thay đổi nội dung bằng `textContent`, hoặc thêm phần tử vào cây bằng `append`.","DOM biểu diễn tài liệu HTML thành cây đối tượng mà JavaScript có thể đọc và thay đổi.","documents/10-dom-va-su-kien.md","","","",""
+"RT-10-02","baseline","Trong JavaScript, “querySelectorAll” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, `querySelectorAll` là một phương thức dùng để **tìm kiếm và chọn tất cả các phần tử** trong tài liệu HTML khớp với một bộ chọn (selector) CSS nhất định.
+
+Dưới đây là các điểm chính:
+
+*   **Cách hoạt động:** Nó trả về một danh sách các phần tử (dưới dạng `NodeList`). Nếu không tìm thấy phần tử nào, nó trả về một danh sách rỗng.
+*   **Cú pháp:** `document.querySelectorAll('selector')`
+    *   `selector` có thể là tên thẻ (`'p'`), class (`'.my-class'`), ID (`'#my-id'`), hoặc các bộ chọn phức tạp khác giống như trong CSS.
+*   **Đặc điểm quan trọng:**
+    *   `NodeList` trả về là **tĩnh** (static), nghĩa là nó không tự cập nhật nếu DOM thay đổi sau đó.
+    *   Bạn có thể duyệt qua danh sách này bằng vòng lặp `forEach`.
+
+**Ví dụ:**
+```javascript
+// Chọn tất cả các thẻ <p> có class là ""text""
+const elements = document.querySelectorAll('p.text');
+
+// Duyệt qua danh sách và đổi màu chữ
+elements.forEach(el => {
+  el.style.color = 'blue';
+});
+```
+
+**Lưu ý:** Nếu bạn chỉ muốn chọn **phần tử đầu tiên** tìm thấy, hãy sử dụng `querySelector` thay vì `querySelectorAll`.","querySelectorAll trả NodeList gồm tất cả phần tử khớp selector.","documents/10-dom-va-su-kien.md","","","",""
+"RT-10-02","rag","Trong JavaScript, “querySelectorAll” có ý nghĩa hoặc hoạt động như thế nào?","Dựa trên tài liệu được cung cấp, `querySelectorAll` hoạt động như sau:
+
+*   **Ý nghĩa:** Dùng để tìm kiếm tất cả các phần tử trong tài liệu HTML khớp với CSS selector được chỉ định.
+*   **Kết quả trả về:** Trả về một `NodeList` chứa tất cả các phần tử tìm thấy.
+*   **Ví dụ:**
+    ```javascript
+    const lessonItems = document.querySelectorAll("".lesson-item"");
+    ```","querySelectorAll trả NodeList gồm tất cả phần tử khớp selector.","documents/10-dom-va-su-kien.md","","","",""
+"RT-10-03","baseline","Trong JavaScript, “innerHTML” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, **`innerHTML`** là một thuộc tính cho phép bạn lấy hoặc thay đổi nội dung HTML bên trong một phần tử (element).
+
+### Cách hoạt động:
+1. **Lấy nội dung (Get):** Trả về toàn bộ mã HTML nằm bên trong phần tử đó dưới dạng một chuỗi (string).
+2. **Thay đổi nội dung (Set):** Ghi đè toàn bộ nội dung cũ bằng nội dung mới mà bạn cung cấp.
+
+### Ví dụ:
+Giả sử bạn có một thẻ `div`: `<div id=""demo""><h1>Xin chào</h1></div>`
+
+*   **Lấy nội dung:**
+    ```javascript
+    let content = document.getElementById(""demo"").innerHTML;
+    console.log(content); // Kết quả: ""<h1>Xin chào</h1>""
+    ```
+
+*   **Thay đổi nội dung:**
+    ```javascript
+    document.getElementById(""demo"").innerHTML = ""<p>Nội dung mới</p>"";
+    // Thẻ div bây giờ sẽ chứa: <p>Nội dung mới</p>
+    ```
+
+### Lưu ý quan trọng:
+*   **Bảo mật:** Không nên sử dụng `innerHTML` để chèn dữ liệu do người dùng nhập vào trực tiếp, vì nó có thể dẫn đến lỗ hổng bảo mật **XSS (Cross-Site Scripting)**.
+*   **Hiệu năng:** Mỗi khi bạn gán giá trị cho `innerHTML`, trình duyệt phải phân tích cú pháp (parse) lại toàn bộ chuỗi HTML đó, nên nếu dùng quá nhiều trong vòng lặp sẽ làm chậm trang web.","innerHTML phân tích chuỗi thành HTML và có rủi ro chèn mã nếu dùng dữ liệu chưa làm sạch.","documents/10-dom-va-su-kien.md","","","",""
+"RT-10-03","rag","Trong JavaScript, “innerHTML” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, `innerHTML` được dùng để đọc hoặc gán nội dung HTML cho một phần tử.
+
+Khi bạn gán giá trị cho `innerHTML`, trình duyệt sẽ phân tích chuỗi đó thành các phần tử HTML. Tuy nhiên, bạn cần lưu ý: nếu chuỗi chứa dữ liệu từ người dùng mà không được làm sạch, nó có nguy cơ bị chèn mã độc. Vì vậy, nếu chỉ cần hiển thị văn bản thuần, bạn nên ưu tiên sử dụng `textContent` để đảm bảo an toàn.","innerHTML phân tích chuỗi thành HTML và có rủi ro chèn mã nếu dùng dữ liệu chưa làm sạch.","documents/10-dom-va-su-kien.md","","","",""
+"RT-10-04","baseline","Trong JavaScript, “addEventListener” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, `addEventListener` là một phương thức dùng để **lắng nghe và phản hồi** các sự kiện (như click chuột, nhấn phím, tải trang) xảy ra trên một phần tử HTML.
+
+### Cách hoạt động:
+Nó ""gắn"" một hàm (gọi là *event handler* hoặc *callback*) vào một phần tử. Khi sự kiện đó xảy ra, hàm này sẽ tự động được thực thi.
+
+### Cú pháp:
+```javascript
+element.addEventListener(event, function, useCapture);
+```
+
+*   **`event`**: Tên sự kiện (ví dụ: `'click'`, `'mouseover'`, `'keydown'`).
+*   **`function`**: Hàm sẽ chạy khi sự kiện xảy ra.
+*   **`useCapture`** (tùy chọn): Giá trị boolean (`true`/`false`) xác định thứ tự lan truyền sự kiện (thường để mặc định là `false`).
+
+### Ví dụ:
+```javascript
+const button = document.querySelector('button');
+
+button.addEventListener('click', function() {
+  alert('Bạn đã nhấn nút!');
+});
+```
+
+### Tại sao nên dùng `addEventListener`?
+1.  **Không ghi đè:** Bạn có thể gắn nhiều hàm khác nhau cho cùng một sự kiện trên một phần tử (trong khi thuộc tính `onclick` chỉ cho phép một hàm duy nhất).
+2.  **Kiểm soát tốt:** Dễ dàng thêm hoặc xóa sự kiện bằng `removeEventListener`.
+3.  **Tách biệt:** Giúp tách biệt mã JavaScript với cấu trúc HTML, giúp code sạch và dễ bảo trì hơn.","addEventListener đăng ký hàm xử lý sự kiện mà không ghi đè listener khác.","documents/10-dom-va-su-kien.md","","","",""
+"RT-10-04","rag","Trong JavaScript, “addEventListener” có ý nghĩa hoặc hoạt động như thế nào?","Dựa trên tài liệu cung cấp, `addEventListener` có ý nghĩa và hoạt động như sau:
+
+*   **Chức năng:** Dùng để đăng ký một hàm xử lý sự kiện cho phần tử.
+*   **Ưu điểm:** Cho phép đăng ký nhiều hàm xử lý trên cùng một sự kiện mà không ghi đè lên các listener đã có trước đó.
+*   **Đối tượng event:** Khi sự kiện xảy ra, hàm xử lý sẽ nhận được đối tượng `event` chứa thông tin:
+    *   `event.target`: Phần tử trực tiếp phát sinh sự kiện.
+    *   `event.currentTarget`: Phần tử đang chạy hàm xử lý sự kiện đó.
+*   **Lưu ý:** Để gỡ bỏ một listener đã đăng ký, bạn cần sử dụng `removeEventListener` với đúng tham chiếu của hàm đã dùng khi đăng ký.","addEventListener đăng ký hàm xử lý sự kiện mà không ghi đè listener khác.","documents/10-dom-va-su-kien.md","","","",""
+"RT-10-05","baseline","Trong JavaScript, “preventDefault” có ý nghĩa hoặc hoạt động như thế nào?","Trong JavaScript, `preventDefault()` là một phương thức dùng để **ngăn chặn hành vi mặc định** của một sự kiện (event) xảy ra trên trình duyệt.
+
+**Cách hoạt động:**
+Khi bạn gọi `event.preventDefault()` bên trong một hàm xử lý sự kiện, trình duyệt sẽ không thực hiện hành động mặc định vốn có của phần tử đó.
+
+**Các ví dụ phổ biến:**
+1.  **Thẻ `<a>`:** Ngăn trình duyệt chuyển hướng đến đường dẫn trong thuộc tính `href`.
+2.  **Thẻ `<form>`:** Ngăn trình duyệt tải lại trang (submit) khi người dùng nhấn nút gửi.
+3.  **Checkbox:** Ngăn việc tích hoặc bỏ tích khi người dùng click vào.
+
+**Ví dụ minh họa:**
+```javascript
+const link = document.querySelector('a');
+
+link.addEventListener('click', function(event) {
+  event.preventDefault(); // Link sẽ không được mở
+  console.log('Đã chặn hành động mặc định!');
+});
+```
+
+**Tóm lại:** Nó giúp bạn kiểm soát hoàn toàn hành vi của trang web thay vì để trình duyệt tự động xử lý theo mặc định.","preventDefault ngăn hành vi mặc định của sự kiện như gửi form hoặc mở liên kết.","documents/10-dom-va-su-kien.md","","","",""
+"RT-10-05","rag","Trong JavaScript, “preventDefault” có ý nghĩa hoặc hoạt động như thế nào?","Dựa trên học liệu được cung cấp, `preventDefault()` có ý nghĩa và hoạt động như sau:
+
+*   **Ý nghĩa:** Dùng để ngăn chặn hành vi mặc định của trình duyệt đối với một sự kiện (ví dụ: ngăn form tự động gửi đi hoặc ngăn liên kết mở trang mới).
+*   **Cách hoạt động:** Khi được gọi trong hàm xử lý sự kiện, nó sẽ chặn hành động mặc định đó xảy ra. 
+*   **Ví dụ:** Trong xử lý form, bạn nên dùng `preventDefault()` sau khi lắng nghe sự kiện `submit` để có thể tự xử lý dữ liệu (ví dụ dùng `FormData`) thay vì để trình duyệt tải lại trang.","preventDefault ngăn hành vi mặc định của sự kiện như gửi form hoặc mở liên kết.","documents/10-dom-va-su-kien.md","","","",""
