@@ -21,6 +21,7 @@ test('lưu và khôi phục tài liệu từ kho tệp; từ chối đường d�
     await cloud.save(key, Buffer.from('hello'));
     assert.equal(uploaded.Key, key);
     await assert.rejects(cloud.save('../bad', Buffer.from('x')), /không hợp lệ/);
+    await assert.rejects(cloud.save('documents/uploads/..', Buffer.from('x')), /không hợp lệ/);
     await cloud.restore();
     assert.equal(await fs.readFile(destination, 'utf8'), 'hello');
   } finally {

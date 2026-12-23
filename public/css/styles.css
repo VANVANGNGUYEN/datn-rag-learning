@@ -1178,3 +1178,7 @@ body { background:#eef5f6; }
   .assignment-controls { flex: none; width: 100%; align-items: stretch; flex-wrap: wrap; }
   .assignment-toolbar .assignment-search, .assignment-sort { flex: 1 1 100%; width: 100%; max-width: none; }
 }
+
+/* Giữ khung hỏi đáp vừa màn hình nhỏ, kể cả khi tiêu đề hội thoại dài. */
+.chat-layout > * { min-width: 0; }
+@media (max-width: 1100px) { .chat-layout { grid-template-columns: minmax(0, 1fr); } }

@@ -245,10 +245,11 @@ function attemptQuestion(answer, index, student, attemptId) {
 
 function attemptSummary(attempt, answers, student) {
   const correct = answers.filter(answer => Number(answer.isCorrect) === 1).length;
+  const hasDetails = answers.length > 0;
   const name = student ? 'Kết quả của bạn' : (attempt.studentName || 'Học viên');
   const attemptLabel = Number(attempt.attemptNumber) > 0 ? ` · Lần ${Number(attempt.attemptNumber)}` : '';
   return `<div class="attempt-hero"><div><span class="attempt-eyebrow">KẾT QUẢ BÀI KIỂM TRA</span><h2>${escapeHtml(attempt.quizTitle)}</h2><p>${escapeHtml(name)}${attemptLabel}</p></div><div class="attempt-score"><strong>${Number(attempt.score)}/${Number(attempt.maxScore)}</strong><span>điểm</span></div></div>
-    <div class="attempt-overview"><div><strong>${answers.length}</strong><span>Câu hỏi</span></div><div><strong>${correct}</strong><span>Trả lời đúng</span></div><div><strong>${answers.length - correct}</strong><span>Chưa đúng</span></div></div>`;
+    <div class="attempt-overview"><div><strong>${hasDetails ? answers.length : '—'}</strong><span>Câu hỏi</span></div><div><strong>${hasDetails ? correct : '—'}</strong><span>Trả lời đúng</span></div><div><strong>${hasDetails ? answers.length - correct : '—'}</strong><span>Chưa đúng</span></div></div>`;
 }
 
 async function showCourseAttempt(courseId, attemptId) {

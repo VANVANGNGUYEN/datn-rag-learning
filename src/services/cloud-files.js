@@ -9,7 +9,7 @@ let client;
 
 function validKey(key) {
   return key === 'data/vector-store/index.json' ||
-    /^documents\/uploads\/[a-zA-Z0-9._-]+$/.test(key) ||
+    /^documents\/uploads\/[a-zA-Z0-9_][a-zA-Z0-9._-]*$/.test(key) ||
     /^data\/assignment-files\/[a-f0-9-]{36}$/.test(key);
 }
 

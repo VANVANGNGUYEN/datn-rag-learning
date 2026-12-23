@@ -83,3 +83,11 @@
 @media(max-width:1050px) { .landing-nav { gap:14px; }.landing-hero { gap:45px; }.landing-floating { right:-15px; } }
 @media(max-width:800px) { .landing-wrap { width:min(100% - 36px,680px); }.landing-header-inner { min-height:70px; }.landing-menu-toggle { display:block; }.landing-nav { display:none; position:absolute; top:70px; left:0; right:0; padding:20px; flex-direction:column; align-items:stretch; gap:16px; background:#fff; box-shadow:0 15px 20px rgba(0,0,0,.08); }.landing-nav.open { display:flex; }.landing-link { text-align:left; }.landing-hero { grid-template-columns:1fr; gap:45px; min-height:0; padding-top:60px; padding-bottom:75px; }.landing-visual { max-width:520px; }.landing-benefits-grid { grid-template-columns:1fr; }.landing-benefits-grid > div,.landing-benefits-grid > div:first-child { padding:22px 0; border-right:0; border-bottom:1px solid #e9efeb; }.landing-section { padding-top:72px; padding-bottom:75px; }.landing-section-head { align-items:stretch; flex-direction:column; }.landing-course-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }.landing-steps { grid-template-columns:1fr; }.landing-ai { grid-template-columns:1fr; gap:30px; padding-top:75px; padding-bottom:75px; }.landing-about { grid-template-columns:1fr; gap:10px; }.landing-footer-inner { grid-template-columns:1fr 1fr; }.landing-footer-inner > div:first-child { grid-column:1/-1; } }
 @media(max-width:500px) { .landing-hero h1 { font-size:43px; }.landing-visual-body { padding:26px 22px; }.landing-floating { right:-8px; bottom:-20px; }.landing-course-grid { grid-template-columns:1fr; }.landing-footer-inner { grid-template-columns:1fr; }.landing-footer-inner > div:first-child { grid-column:auto; } }
+
+/* Căn chỉnh các thao tác trên màn hình đăng nhập. */
+#login-form .button-large { position: relative; justify-content: center; }
+#login-form .button-large span[aria-hidden="true"] { position: absolute; right: 18px; }
+#forgot-toggle-line, #register-toggle-line { text-align: right; }
+
+/* Giữ phần trang trí trang chủ trong khung màn hình điện thoại. */
+@media (max-width: 500px) { .landing-visual::before { inset: -12px -8px 26px 30px; transform: none; } }

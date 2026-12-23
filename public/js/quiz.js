@@ -48,7 +48,7 @@ async function renderQuizzes(courseId) {
 
 async function showAttempt(attemptId) {
   const { attempt, answers } = await api(`/quizzes/history/${attemptId}`);
-  elements.pageContent.innerHTML = `<section class="panel attempt-page"><button class="back-button" data-back-quizzes>← Quay lại lịch sử</button>${attemptSummary(attempt, answers, true)}<div class="attempt-section-heading"><div><h3>Chi tiết câu trả lời</h3><p>Xem đáp án và phần giải thích theo từng câu.</p></div><button class="button button-secondary" data-view="review">Xem chủ đề cần ôn</button></div>${answers.map((answer, i) => attemptQuestion(answer, i, true, attempt.attemptId)).join('') || '<p class="muted">Không có câu trả lời.</p>'}</section>`;
+  elements.pageContent.innerHTML = `<section class="panel attempt-page"><button class="back-button" data-back-quizzes>← Quay lại lịch sử</button>${attemptSummary(attempt, answers, true)}<div class="attempt-section-heading"><div><h3>Chi tiết câu trả lời</h3><p>Xem đáp án và phần giải thích theo từng câu.</p></div><button class="button button-secondary" data-view="review">Xem chủ đề cần ôn</button></div>${answers.map((answer, i) => attemptQuestion(answer, i, true, attempt.attemptId)).join('') || '<p class="muted">Không có dữ liệu chi tiết câu trả lời cho lượt làm này.</p>'}</section>`;
   document.querySelectorAll('.review-question').forEach((article, index) => {
     const button = document.createElement('button');
     button.type = 'button'; button.className = 'link-button'; button.textContent = 'Báo lỗi câu hỏi';
