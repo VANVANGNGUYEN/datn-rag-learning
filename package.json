@@ -27,7 +27,7 @@
     "test": "npm run setup && npm run eval:retrieval"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22"
   },
   "license": "UNLICENSED",
   "dependencies": {
@@ -41,6 +41,7 @@
     "nodemailer": "^10.6.3",
     "pdf-parse": "^1.1.1",
     "pdfkit": "^0.21.0",
+    "railway": "^3.26.0",
     "saxes": "^6.0.0",
     "yauzl": "^3.4.0"
   }
